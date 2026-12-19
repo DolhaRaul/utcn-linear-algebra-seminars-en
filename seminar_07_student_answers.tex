@@ -1,0 +1,572 @@
+\chapter{Subspaces, Direct Sums and Change of Basis}
+
+% Selected source exercises: Seminar 6, 4.11(a) including its extension;
+% Seminar 8, M8.1(a)--(d); Seminar 7, 4.14(a)--(b).
+% Renumbered 1--3 as requested. Problem 2(d) remains Proposed.
+
+\section*{Worked problems}
+
+\par\addvspace{8pt}
+\Needspace{20\baselineskip}
+\subsection*{Preliminary Theory for Problem 1}
+A span is a subspace. Its dimension is the rank of a matrix of its generators.
+When generators are columns, the pivot columns select a basis from the
+\emph{original} columns. A nonzero minor proves independence of the corresponding vectors.
+For subspaces $U,W$ of the same vector space,
+\[
+U+W=\Span(U\cup W),\qquad
+\dim(U+W)+\dim(U\cap W)=\dim U+\dim W.
+\]
+The union itself need not be a subspace. To find the intersection, express the
+same vector in both subspaces and equate coordinates. Using bases first avoids
+redundant parameters. A complement $Z$ of $U$ in $V$ satisfies
+$V=U+Z$ and $U\cap Z=\{0\}$, written $V=U\oplus Z$.
+Extend a basis of $U$ to a basis of $V$ and span the added vectors to obtain a complement.
+
+\exercise[Worked problem]{1}
+In the real vector space $\R^3$, with the usual operations, consider
+\[
+S_1=\Span\{a_1,a_2,a_3\},\qquad S_2=\Span\{b_1,b_2,b_3\},
+\]
+where
+\[
+\begin{aligned}
+a_1&=(1,2,1),&a_2&=(1,1,-1),&a_3&=(1,3,3),\\
+b_1&=(2,3,-1),&b_2&=(1,2,2),&b_3&=(1,1,-3).
+\end{aligned}
+\]
+Find a basis and the dimension of each of $S_1$, $S_2$, $S_1+S_2$ and
+$S_1\cap S_2$. Verify Grassmann's dimension formula.
+
+\textbf{Extension.} Find a subspace $S_3\subseteq\R^3$ such that
+$\R^3=S_1\oplus S_3$.
+\par\noindent\textbf{R:}
+$\mathcal B_1=\{a_1,a_2\}$, $\mathcal B_2=\{b_1,b_2\}$;
+$\dim S_1=\dim S_2=2$.
+$\mathcal B_+=\{a_1,a_2,b_1\}$, $S_1+S_2=\R^3$, dimension $3$.
+$\mathcal B_{\cap}=\{(3,5,1)\}$, dimension $1$; $3+1=2+2$.
+One complement is $S_3=\Span\{b_1\}$, of dimension $1$.
+
+\clearpage
+\par\addvspace{8pt}
+\Needspace{20\baselineskip}
+\subsection*{Preliminary Theory for Problem 2}
+For ordered bases $E=(e_1,\ldots,e_n)$ and $F=(f_1,\ldots,f_n)$, use
+\[
+M_{EF}=\bigl[\,[f_1]_E\ \cdots\ [f_n]_E\,\bigr],
+\qquad [v]_E=M_{EF}[v]_F.
+\]
+Thus the columns are the coordinates of the \emph{second} basis in the
+\emph{first}; multiplication converts $F$-coordinates into $E$-coordinates.
+Although this is called the change-of-basis matrix from $E$ to $F$ in the source,
+its coordinate-conversion direction is $F\to E$.
+If $B$ is the canonical basis and $C_E,C_F$ contain the basis vectors in columns,
+\[
+M_{EF}=C_E^{-1}C_F,\qquad M_{FE}=M_{EF}^{-1}.
+\]
+A family of $n$ vectors in $\R^n$ is a basis exactly when its column matrix has
+nonzero determinant. Keep the stated order of every basis.
+
+\exercise[Worked problem]{2}
+Work in $\R^3$ over $\R$. Let $B=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$
+be the canonical basis, and consider the ordered families
+\[
+\begin{aligned}
+B'&=(b'_1,b'_2,b'_3)=\bigl((1,1,0),(1,0,1),(1,0,-1)\bigr),\\
+B''&=(b''_1,b''_2,b''_3)=\bigl((1,0,0),(1,1,0),(1,1,1)\bigr).
+\end{aligned}
+\]
+\begin{enumerate}[itemsep=7pt]
+\item Prove that $B'$ and $B''$ are bases of $\R^3$.
+\par\noindent\textbf{R:} Both are bases; $\det M_{BB'}=2$ and $\det M_{BB''}=1$.
+\item Find $M_{BB'}$ and $M_{BB''}$.
+\par\noindent\textbf{R:} \[
+M_{BB'}=\begin{pmatrix}1&1&1\\1&0&0\\0&1&-1\end{pmatrix},\qquad
+M_{BB''}=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+\item Find $M_{B'B''}$ and write the relation between the coordinates of the same vector in $B'$ and $B''$.
+\par\noindent\textbf{R:} \[
+M_{B'B''}=\begin{pmatrix}0&1&1\\\tfrac12&0&\tfrac12\\\tfrac12&0&-\tfrac12\end{pmatrix},
+\qquad [v]_{B'}=M_{B'B''}[v]_{B''}.
+\]
+\item \textbf{Proposed.} Find $M_{B''B'}$ and write the coordinate-transformation relation in the reverse direction.
+\par\noindent\textbf{R:} \[
+M_{B''B'}=\begin{pmatrix}0&1&1\\1&-1&1\\0&1&-1\end{pmatrix},
+\qquad [v]_{B''}=M_{B''B'}[v]_{B'}.
+\]
+\end{enumerate}
+
+\clearpage
+\par\addvspace{8pt}
+\Needspace{20\baselineskip}
+\subsection*{Preliminary Theory for Problem 3}
+For an ordered family $E=(e_1,e_2,e_3)$, form $C_E=[\,e_1\ e_2\ e_3\,]$.
+It is a basis of $\R^3$ precisely when $\det C_E\ne0$.
+The coordinate column $[v]_E=(\alpha,\beta,\gamma)^T$ is determined by
+\[
+v=\alpha e_1+\beta e_2+\gamma e_3,
+\qquad C_E[v]_E=[v]_{\mathrm{can}}.
+\]
+Reduce the augmented matrix, applying each row operation to the right-hand side
+as well. The same elimination can verify the basis and find the coordinates.
+Check the result by reconstructing the original vector.
+
+\exercise[Worked problem]{3}
+In $\R^3$ over $\R$, let
+\[
+e_1=(1,1,1),\qquad e_2=(1,1,2),\qquad e_3=(1,2,3).
+\]
+\begin{enumerate}[itemsep=7pt]
+\item Prove that $E=(e_1,e_2,e_3)$ is a basis of $\R^3$.
+\par\noindent\textbf{R:} $E$ is a basis; $\det C_E=-1\ne0$.
+\item Find the coordinates of $a=(6,2,-7)$ in the ordered basis $E$.
+\par\noindent\textbf{R:} $[a]_E=(15,-5,-4)^T$, so $a=15e_1-5e_2-4e_3$.
+\end{enumerate}
+
+% Additional Proposed sources: 4.12 and 4.15 from Seminar 7; 4.18 from Seminar 8.
+\clearpage
+\section*{Proposed problems}
+
+\Needspace{18\baselineskip}
+\subsection*{Preliminary Theory for Problem 4}
+The solution set of a homogeneous linear equation is a subspace. Parametrize all
+solutions to obtain generators, and verify their independence before calling
+them a basis. An intersection imposes both equations simultaneously.
+For the sum, combine bases and retain independent generators. In finite dimension,
+\[
+\dim(P+Q)+\dim(P\cap Q)=\dim P+\dim Q.
+\]
+
+\exercise[Proposed]{4}
+In the real vector space $\R^3$, consider
+\[
+P=\{(x,y,z):5x-2y+z=0\},\qquad
+Q=\{(x,y,z):x+y-3z=0\}.
+\]
+Find a basis of each of $P$, $Q$, $P\cap Q$ and
+$\Span(P\cup Q)=P+Q$. Give their dimensions and verify Grassmann's formula.
+\par\noindent\textbf{R:}
+$\mathcal B_P=\{(1,0,-5),(0,1,2)\}$,
+$\mathcal B_Q=\{(-1,1,0),(3,0,1)\}$; $\dim P=\dim Q=2$.
+$\mathcal B_{\cap}=\{(5,16,7)\}$, dimension $1$.
+$\mathcal B_+=\{(1,0,-5),(0,1,2),(-1,1,0)\}$;
+$P+Q=\R^3$, dimension $3$. Grassmann's formula: $3+1=2+2$.
+
+\clearpage
+\Needspace{18\baselineskip}
+\subsection*{Preliminary Theory for Problem 5}
+Four vectors form a basis of $\R^4$ exactly when their column matrix has rank $4$.
+For an ordered basis $E$, coordinates satisfy $C_E[b]_E=[b]_{\mathrm{can}}$.
+Reduce the augmented matrix: the coefficient pivots verify the basis, while
+back-substitution yields the coordinates. Check the coordinate order by
+reconstructing $b$.
+
+\exercise[Proposed]{5}
+In $\R^4$ over $\R$, let
+\[
+\begin{aligned}
+e_1&=(1,2,-1,-2),& e_2&=(2,3,0,-1),\\
+e_3&=(1,2,1,4),& e_4&=(1,3,-1,0).
+\end{aligned}
+\]
+\begin{enumerate}[itemsep=7pt]
+\item Prove that $E=(e_1,e_2,e_3,e_4)$ is a basis of $\R^4$.
+\par\noindent\textbf{R:} $E$ is a basis: $\rank C_E=4$, $\det C_E=2\ne0$.
+\item Find the coordinates of $b=(7,14,-1,2)$ in the ordered basis $E$.
+\par\noindent\textbf{R:} $[b]_E=(0,2,1,2)^T$, so $b=2e_2+e_3+2e_4$.
+\end{enumerate}
+
+\clearpage
+\Needspace{18\baselineskip}
+\subsection*{Preliminary Theory for Problem 6}
+The real vector space $\mathcal P_2[X]$ consists of polynomials of degree at most
+$2$, including zero. Its canonical basis is $(1,X,X^2)$ and its dimension is $3$.
+A polynomial's canonical coordinates are its coefficients in this order.
+For ordered bases $B,B'$, expand each vector of $B'$ in $B$ and use these
+coordinate columns to form
+\[
+M_{BB'}=\bigl[\,[b'_1]_B\ [b'_2]_B\ [b'_3]_B\,\bigr],
+\qquad [f]_B=M_{BB'}[f]_{B'}.
+\]
+
+\exercise[Proposed]{6}
+In $\mathcal P_2[X]$ over $\R$, consider the canonical basis
+$B=(1,X,X^2)$ and the ordered basis
+\[
+B'=\bigl(1,X-a,(X-a)^2\bigr),\qquad a\in\R.
+\]
+\begin{enumerate}[itemsep=7pt]
+\item Find the change-of-basis matrix from $B$ to $B'$ in the convention above.
+\par\noindent\textbf{R:} For every $a\in\R$,
+\[
+M_{BB'}=\begin{pmatrix}1&-a&a^2\\0&1&-2a\\0&0&1\end{pmatrix}.
+\]
+\item Find the coordinates of $f=\alpha+\beta X+\gamma X^2$ in $B'$.
+\par\noindent\textbf{R:}
+\[
+[f]_{B'}=\begin{pmatrix}\alpha+a\beta+a^2\gamma\\\beta+2a\gamma\\\gamma\end{pmatrix}.
+\]
+\end{enumerate}
+
+% Proposed Problem 7: source Seminar 8, Exercise 4.20, including its extension.
+\clearpage
+\Needspace{18\baselineskip}
+\subsection*{Preliminary Theory for Problem 7}
+The real vector space $\mathcal P_3[X]$ consists of polynomials of degree at most
+$3$, including zero. Its canonical basis is $(1,X,X^2,X^3)$ and its dimension is $4$.
+Read polynomial coefficients in that order. For ordered bases $E,E'$, the matrix
+$T$ with columns $[p'_j]_E$ satisfies
+\[
+[f]_E=T[f]_{E'},\qquad [f]_{E'}=T^{-1}[f]_E.
+\]
+The proposed family is a basis exactly when $\det T\ne0$.
+The columns of $T^{-1}$ express the canonical basis vectors in the new basis.
+
+\exercise[Proposed]{7}
+In $\mathcal P_3[X]$ over $\R$, consider the ordered families
+\[
+E=(1,X,X^2,X^3),\qquad
+E'=(1-X,\ 1+X^2,\ X^2-X,\ X^3+X^2).
+\]
+\begin{enumerate}[itemsep=7pt]
+\item Prove that both families are bases of $\mathcal P_3[X]$.
+\par\noindent\textbf{R:} $E$ is the canonical basis; $E'$ is a basis with
+$\det M_{EE'}=2\ne0$.
+\item Find $M_{EE'}$ and give the relation between the coordinates of a polynomial
+in the two bases.
+\par\noindent\textbf{R:}
+\[
+T=M_{EE'}=\begin{pmatrix}1&1&0&0\\-1&0&-1&0\\0&1&1&1\\0&0&0&1\end{pmatrix},
+\qquad [f]_E=T[f]_{E'}.
+\]
+\end{enumerate}
+\textbf{Extension.} Express the vectors of the canonical basis $E$ in $E'$,
+find $M_{E'E}$ and deduce the $E'$-coordinates of the arbitrary polynomial
+$f=a_0+a_1X+a_2X^2+a_3X^3$.
+\par\noindent\textbf{R:} The columns of the following matrix are
+$[1]_{E'},[X]_{E'},[X^2]_{E'},[X^3]_{E'}$, respectively:
+\[
+D=M_{E'E}=T^{-1}=\frac12
+\begin{pmatrix}1&-1&-1&1\\1&1&1&-1\\-1&-1&1&-1\\0&0&0&2\end{pmatrix},
+\qquad [f]_{E'}=D[f]_E.
+\]
+\[
+[f]_{E'}=\frac12\begin{pmatrix}
+a_0-a_1-a_2+a_3\\a_0+a_1+a_2-a_3\\-a_0-a_1+a_2-a_3\\2a_3
+\end{pmatrix}.
+\]
+
+\clearpage
+\section*{Solutions to the worked problems}
+
+\answer{1}
+\textbf{Bases of the two subspaces.}
+Each $S_i$ is a subspace because it is a span. First put the generators of $S_1$
+in columns and use Gaussian elimination:
+\begin{align*}
+A_1=\begin{pmatrix}1&1&1\\2&1&3\\1&-1&3\end{pmatrix}
+&\overset{R_2\leftarrow R_2-2R_1}{\sim}
+\begin{pmatrix}1&1&1\\0&-1&1\\1&-1&3\end{pmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3-R_1}{\sim}
+\begin{pmatrix}1&1&1\\0&-1&1\\0&-2&2\end{pmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3-2R_2}{\sim}
+\begin{pmatrix}1&1&1\\0&-1&1\\0&0&0\end{pmatrix}.
+\end{align*}
+The pivot columns are 1 and 2, so we select $a_1,a_2$ from the
+\emph{original} matrix. The rank is $2$. Explicitly,
+\[
+2a_1-a_2=(2-1,4-1,2+1)=(1,3,3)=a_3.
+\]
+For $S_2$, the redundancy is
+\[
+b_1-b_2=(2-1,3-2,-1-2)=(1,1,-3)=b_3.
+\]
+The retained pair is independent: the minor using its first two coordinates is
+\[
+\begin{vmatrix}2&1\\3&2\end{vmatrix}=2\cdot2-1\cdot3=1\ne0.
+\]
+Thus
+\[
+\boxed{\mathcal B_1=\{a_1,a_2\},\quad\mathcal B_2=\{b_1,b_2\},\quad
+\dim S_1=\dim S_2=2.}
+\]
+
+\clearpage
+\textbf{A basis of the sum.}
+Combining the two bases gives
+$S_1+S_2=\Span\{a_1,a_2,b_1,b_2\}$.
+Test the first three generators. Each operation below preserves the determinant:
+\begin{align*}
+D=\begin{vmatrix}1&1&2\\2&1&3\\1&-1&-1\end{vmatrix}
+&\overset{R_2\leftarrow R_2-2R_1}{=}
+\begin{vmatrix}1&1&2\\0&-1&-1\\1&-1&-1\end{vmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3-R_1}{=}
+\begin{vmatrix}1&1&2\\0&-1&-1\\0&-2&-3\end{vmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3-2R_2}{=}
+\begin{vmatrix}1&1&2\\0&-1&-1\\0&0&-1\end{vmatrix}
+=1.
+\end{align*}
+Hence $a_1,a_2,b_1$ are independent. They are three vectors in $\R^3$, so they
+form a basis of $\R^3$. Since all three belong to the sum,
+\[
+\boxed{S_1+S_2=\R^3,\qquad
+\mathcal B_+=\{a_1,a_2,b_1\},\qquad\dim(S_1+S_2)=3.}
+\]
+
+\Needspace{16\baselineskip}
+\textbf{A basis of the intersection.}
+A vector $v$ is in both subspaces precisely when
+\[
+v=\alpha_1a_1+\alpha_2a_2=\beta_1b_1+\beta_2b_2.
+\]
+Equating coordinates gives
+\[
+\begin{cases}
+\alpha_1+\alpha_2-2\beta_1-\beta_2=0,\\
+2\alpha_1+\alpha_2-3\beta_1-2\beta_2=0,\\
+\alpha_1-\alpha_2+\beta_1-2\beta_2=0.
+\end{cases}
+\]
+This system is homogeneous. In the next reduction the omitted right-hand column
+remains zero, and the variable order is
+$(\alpha_1,\alpha_2,\beta_1,\beta_2)$.
+
+\clearpage
+\begin{align*}
+\begin{pmatrix}1&1&-2&-1\\2&1&-3&-2\\1&-1&1&-2\end{pmatrix}
+&\overset{R_2\leftarrow R_2-2R_1}{\sim}
+\begin{pmatrix}1&1&-2&-1\\0&-1&1&0\\1&-1&1&-2\end{pmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3-R_1}{\sim}
+\begin{pmatrix}1&1&-2&-1\\0&-1&1&0\\0&-2&3&-1\end{pmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3-2R_2}{\sim}
+\begin{pmatrix}1&1&-2&-1\\0&-1&1&0\\0&0&1&-1\end{pmatrix}.
+\end{align*}
+The equivalent system is
+\[
+\begin{cases}
+\alpha_1+\alpha_2-2\beta_1-\beta_2=0,\\
+-\alpha_2+\beta_1=0,\\
+\beta_1-\beta_2=0.
+\end{cases}
+\]
+Take the free variable $\beta_2=t$, where $t\in\R$. Back-substitution gives
+\[
+\beta_1=t,\qquad\alpha_2=\beta_1=t,\qquad
+\alpha_1=2\beta_1+\beta_2-\alpha_2=2t.
+\]
+Consequently, every vector in the intersection has the form
+\[
+v=2ta_1+ta_2=t(2a_1+a_2)=t(3,5,1).
+\]
+Conversely,
+\[
+2a_1+a_2=(2+1,4+1,2-1)=(3,5,1)
+=b_1+b_2
+\]
+belongs to both subspaces, and so does every scalar multiple. Therefore
+\[
+\boxed{S_1\cap S_2=\Span\{(3,5,1)\},\quad
+\mathcal B_\cap=\{(3,5,1)\},\quad\dim(S_1\cap S_2)=1.}
+\]
+The generator is nonzero, so the singleton really is a basis. Grassmann's formula
+now reads
+\[
+\underbrace{\dim(S_1+S_2)}_{3}
++\underbrace{\dim(S_1\cap S_2)}_{1}
+=\underbrace{\dim S_1}_{2}+\underbrace{\dim S_2}_{2}.
+\]
+The sum $S_1+S_2$ is not direct, because its intersection is not $\{0\}$.
+
+\clearpage
+\textbf{Extension: a complement of $S_1$.}
+The already verified basis $\{a_1,a_2,b_1\}$ extends a basis of $S_1$ to one of
+$\R^3$. Choose
+\[
+\boxed{S_3=\Span\{b_1\}=\Span\{(2,3,-1)\}.}
+\]
+The basis property gives $S_1+S_3=\R^3$.
+If $v\in S_1\cap S_3$, there are scalars $\alpha,\beta,t$ such that
+\[
+v=\alpha a_1+\beta a_2=tb_1,
+\qquad \alpha a_1+\beta a_2-tb_1=0.
+\]
+Independence of $a_1,a_2,b_1$ forces $\alpha=\beta=t=0$.
+Thus $S_1\cap S_3=\{0\}$ and
+\[
+\boxed{\R^3=S_1\oplus S_3,\qquad\dim S_3=1.}
+\]
+This complement is a line inside $S_2$, but it is not the intersection line.
+Complements need not be unique: any vector outside $S_1$ spans another
+one-dimensional complement.
+
+\clearpage
+\answer{2}
+\textbf{(a) Verifying the two bases.}
+Put the given vectors in columns:
+\[
+A=[\,b'_1\ b'_2\ b'_3\,]
+=\begin{pmatrix}1&1&1\\1&0&0\\0&1&-1\end{pmatrix},\qquad
+C=[\,b''_1\ b''_2\ b''_3\,]
+=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+For $A$, use determinant-preserving row additions:
+\begin{align*}
+\det A=\begin{vmatrix}1&1&1\\1&0&0\\0&1&-1\end{vmatrix}
+&\overset{R_2\leftarrow R_2-R_1}{=}
+\begin{vmatrix}1&1&1\\0&-1&-1\\0&1&-1\end{vmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3+R_2}{=}
+\begin{vmatrix}1&1&1\\0&-1&-1\\0&0&-2\end{vmatrix}
+=2.
+\end{align*}
+The matrix $C$ is upper triangular, so $\det C=1\cdot1\cdot1=1$.
+Each family consists of three independent vectors in $\R^3$; both are bases.
+
+\textbf{(b) Matrices relative to the canonical basis.}
+The coordinates of each vector in $B$ are exactly its displayed components.
+For example,
+\[
+b'_1=\varepsilon_1+\varepsilon_2,
+\qquad [b'_1]_B=(1,1,0)^T.
+\]
+The required matrices are therefore
+\[
+\boxed{M_{BB'}=A,\qquad M_{BB''}=C.}
+\]
+In particular,
+\[
+[v]_B=A[v]_{B'},\qquad [v]_B=C[v]_{B''}.
+\]
+These equations fix the coordinate-conversion directions explicitly.
+
+\clearpage
+\textbf{(c) Coordinates of $B''$ in $B'$.}
+First solve for the $B'$-coordinates of an arbitrary vector $v=(x,y,z)$:
+\[
+(x,y,z)=\lambda_1(1,1,0)+\lambda_2(1,0,1)+\lambda_3(1,0,-1).
+\]
+The coordinate equations are reduced one operation at a time:
+\[
+\begin{cases}
+\lambda_1+\lambda_2+\lambda_3=x,\\
+\lambda_1=y,\\
+\lambda_2-\lambda_3=z
+\end{cases}
+\overset{R_1\leftrightarrow R_2}{\sim}
+\begin{cases}
+\lambda_1=y,\\
+\lambda_1+\lambda_2+\lambda_3=x,\\
+\lambda_2-\lambda_3=z
+\end{cases}
+\]
+\[
+\overset{R_2\leftarrow R_2-R_1}{\sim}
+\begin{cases}
+\lambda_1=y,\\
+\lambda_2+\lambda_3=x-y,\\
+\lambda_2-\lambda_3=z
+\end{cases}
+\overset{R_3\leftarrow R_3-R_2}{\sim}
+\begin{cases}
+\lambda_1=y,\\
+\lambda_2+\lambda_3=x-y,\\
+-2\lambda_3=z-x+y.
+\end{cases}
+\]
+Back-substitution gives
+\[
+\lambda_3=\frac{x-y-z}{2},\qquad
+\lambda_2=x-y-\lambda_3=\frac{x-y+z}{2},\qquad \lambda_1=y.
+\]
+Hence
+\[
+[(x,y,z)]_{B'}=
+\begin{pmatrix}y\\(x-y+z)/2\\(x-y-z)/2\end{pmatrix}.
+\]
+Apply this formula to each vector of $B''$, in its stated order:
+\begin{align*}
+b''_1=(1,0,0)&\quad\Longrightarrow\quad
+[b''_1]_{B'}=\begin{pmatrix}0\\(1-0+0)/2\\(1-0-0)/2\end{pmatrix}
+=\begin{pmatrix}0\\1/2\\1/2\end{pmatrix},\\[3pt]
+b''_2=(1,1,0)&\quad\Longrightarrow\quad
+[b''_2]_{B'}=\begin{pmatrix}1\\(1-1+0)/2\\(1-1-0)/2\end{pmatrix}
+=\begin{pmatrix}1\\0\\0\end{pmatrix},\\[3pt]
+b''_3=(1,1,1)&\quad\Longrightarrow\quad
+[b''_3]_{B'}=\begin{pmatrix}1\\(1-1+1)/2\\(1-1-1)/2\end{pmatrix}
+=\begin{pmatrix}1\\1/2\\-1/2\end{pmatrix}.
+\end{align*}
+
+\clearpage
+Place these three coordinate columns side by side:
+\[
+\boxed{P=M_{B'B''}=
+\begin{pmatrix}0&1&1\\\tfrac12&0&\tfrac12\\\tfrac12&0&-\tfrac12\end{pmatrix},
+\qquad [v]_{B'}=P[v]_{B''}.}
+\]
+If $[v]_{B''}=(\eta_1,\eta_2,\eta_3)^T$, this means
+\[
+[v]_{B'}=
+\begin{pmatrix}\eta_2+\eta_3\\(\eta_1+\eta_3)/2\\(\eta_1-\eta_3)/2\end{pmatrix}.
+\]
+The underlying vector has not changed; only its coordinate column has changed.
+
+For a check without computing an inverse, reconstruct the three vectors:
+\[
+b''_1=\tfrac12b'_2+\tfrac12b'_3=(1,0,0),\qquad
+b''_2=b'_1=(1,1,0),
+\]
+\[
+b''_3=b'_1+\tfrac12b'_2-\tfrac12b'_3=(1,1,1).
+\]
+Equivalently, direct matrix multiplication gives
+\[
+AP=
+\begin{pmatrix}1&1&1\\1&0&0\\0&1&-1\end{pmatrix}
+\begin{pmatrix}0&1&1\\\tfrac12&0&\tfrac12\\\tfrac12&0&-\tfrac12\end{pmatrix}
+=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}=C.
+\]
+Since $A$ is invertible, the identity $AP=C$ also establishes the general
+matrix formula $P=A^{-1}C$.
+
+\clearpage
+\answer{3}
+\textbf{(a)--(b) One elimination for both tasks.}
+Let $a=\alpha e_1+\beta e_2+\gamma e_3$. Equating coordinates gives
+\[
+\begin{cases}
+\alpha+\beta+\gamma=6,\\
+\alpha+\beta+2\gamma=2,\\
+\alpha+2\beta+3\gamma=-7.
+\end{cases}
+\]
+Put the basis candidates in columns and retain the right-hand side throughout:
+\begin{align*}
+\left[\begin{array}{ccc|r}1&1&1&6\\1&1&2&2\\1&2&3&-7\end{array}\right]
+&\overset{R_2\leftarrow R_2-R_1}{\sim}
+\left[\begin{array}{ccc|r}1&1&1&6\\0&0&1&-4\\1&2&3&-7\end{array}\right]\\[3pt]
+&\overset{R_3\leftarrow R_3-R_1}{\sim}
+\left[\begin{array}{ccc|r}1&1&1&6\\0&0&1&-4\\0&1&2&-13\end{array}\right]\\[3pt]
+&\overset{R_2\leftrightarrow R_3}{\sim}
+\left[\begin{array}{ccc|r}1&1&1&6\\0&1&2&-13\\0&0&1&-4\end{array}\right].
+\end{align*}
+The coefficient matrix has three pivots, so $E$ is a basis.
+The two row additions preserve the determinant and the single row swap reverses
+its sign. Thus
+\[
+\det C_E=-\begin{vmatrix}1&1&1\\0&1&2\\0&0&1\end{vmatrix}=-1\ne0.
+\]
+The final system gives, by back-substitution,
+\[
+\gamma=-4,\qquad
+\beta=-13-2\gamma=-13+8=-5,\qquad
+\alpha=6-\beta-\gamma=6+5+4=15.
+\]
+Therefore
+\[
+\boxed{[a]_E=(15,-5,-4)^T.}
+\]
+Reconstruction checks both the arithmetic and the order of the coordinates:
+\[
+15e_1-5e_2-4e_3
+=(15-5-4,\ 15-5-8,\ 15-10-12)
+=(6,2,-7)=a.
+\]

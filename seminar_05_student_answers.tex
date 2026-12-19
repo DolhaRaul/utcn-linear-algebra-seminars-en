@@ -1,0 +1,555 @@
+\chapter{Vector Spaces, Subspaces, Bases and Direct Sums}
+
+% Source exercise numbers and subpart letters are retained.
+% Mixed lists put the selected Worked subparts first, in teaching order.
+
+\section*{Worked problems and mixed exercises}
+
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 1}
+A vector space over a field $\mathbb F$ is a set with vector addition and scalar
+multiplication satisfying the usual linearity axioms. A subset $U\subseteq V$
+is a subspace if $0\in U$ and
+\[
+au+bv\in U\quad\text{for all }u,v\in U\text{ and }a,b\in\mathbb F.
+\]
+To disprove this, one failure suffices: a missing zero, a sum leaving $U$, or a
+scalar multiple leaving $U$. The scalar field matters. Every span is a subspace.
+
+\exercise[Worked / Proposed subparts]{1}
+For every subpart except (c), the ambient vector space is $\R^2$ over $\R$.
+For (c), it is $\C^2$ over $\C$.
+Use the usual coordinatewise addition and scalar multiplication in each case.
+Determine whether each displayed subset is a subspace of its ambient space.
+Answer true or false. For a false statement, give a failed subspace condition
+and a counterexample when needed.
+\begin{enumerate}[leftmargin=9mm,itemsep=4pt]
+\item[(i)] $\{(x,y)\in\R^2:x>0,\ y>0\}$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} False.
+\item[(e)] $\{(x,y)\in\R^2:x-y=0\}$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} True.
+\item[(b)] $\{(x,y)\in\R^2:x^2+y^2\le1\}$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} False.
+\item[(c)] $\{(x,y)\in\C^2:x^2+y^2=0\}$, over $\C$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} False.
+\item[(a)] $\{(x,y)\in\R^2:x^2+y^2=0\}$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} True.
+\item[(d)] $\{(x,y)\in\R^2:x^2-y^2=0\}$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False.
+\item[(f)] $\{(x,y)\in\R^2:x+y=0\}$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} True.
+\item[(g)] $\{(x,y)\in\R^2:xy=0\}$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False.
+\item[(h)] $\{(x,y)\in\R^2:xy\ge0\}$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False.
+\item[(j)] $\{(x,y)\in\R^2:x,y\text{ are integers}\}$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False.
+\item[(k)] $\{(x,y)\in\R^2:x/y=1\}$, with the quotient defined.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False.
+\item[(l)] $\{(x,y)\in\R^2:y=3x\}$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} True.
+\item[(m)] $\{(x,y)\in\R^2:x-y=1\}$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False.
+\end{enumerate}
+
+\clearpage
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 2}
+$\mathcal P[x]=\R[x]$ denotes all real polynomials; $\mathcal P_n[x]$ consists of
+polynomials of degree at most $n$, including the zero polynomial.
+The same subspace test applies as in Problem 1. Polynomial evaluation is linear:
+$(ap+bq)(r)=ap(r)+bq(r)$.
+A homogeneous linear condition on evaluations defines a subspace.
+For nonnegativity, require the inequality for every real $x$.
+
+\exercise[Worked / Proposed subparts]{2}
+Consider $\mathcal P_n[x]$ and $\mathcal P[x]$ over $\R$.
+Decide whether each set is a subspace of the stated ambient space.
+Answer true or false and justify negative answers.
+\begin{enumerate}[leftmargin=9mm,itemsep=4pt]
+\item[(f)] $\{p\in\mathcal P[x]:p(0)=1\}$ in $\mathcal P[x]$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} False.
+\item[(a)] $\{p(x)=ax+b:a,b\in\R\}$ in $\mathcal P_3[x]$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} True.
+\item[(h)] $\{p\in\mathcal P[x]:p(x)\ge0\text{ for every }x\in\R\}$ in $\mathcal P[x]$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} False.
+\item[(g)] $\{p\in\mathcal P[x]:2p(0)=p(1)\}$ in $\mathcal P[x]$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} True.
+\item[(b)] $\{p(x)=ax^2:a\in\R\}$ in $\mathcal P_3[x]$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} True.
+\item[(c)] $\{p(x)=a+x^2:a\in\R\}$ in $\mathcal P_3[x]$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False.
+\item[(d)] $\{p\in\mathcal P[x]:\deg p=3\}$ in $\mathcal P[x]$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False.
+\item[(e)] $\{p\in\mathcal P[x]:p(0)=0\}$ in $\mathcal P[x]$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} True.
+\item[(i)] $\{p\in\mathcal P[x]:p(-x)=p(x)\text{ for all }x\in\R\}$ in $\mathcal P[x]$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} True.
+\item[(j)] $\{p\in\mathcal P[x]:p(-x)=-p(x)\text{ for all }x\in\R\}$ in $\mathcal P[x]$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} True.
+\end{enumerate}
+
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 3}
+The span of vectors consists of all their linear combinations. A basis is an
+independent spanning list, and its length is the dimension. To test independence,
+solve $c_1\alpha_1+\cdots+c_m\alpha_m=0$.
+A nontrivial solution proves dependence. If one vector is a combination of the
+others, remove it without changing the span, then verify independence of the retained list.
+
+\exercise[Worked problem]{3}
+Consider the real vector space $\R^4$. Let
+\[
+\alpha_1=\begin{bmatrix}1\\-3\\0\\2\end{bmatrix},\quad
+\alpha_2=\begin{bmatrix}-2\\1\\1\\1\end{bmatrix},\quad
+\alpha_3=\begin{bmatrix}-1\\-2\\1\\3\end{bmatrix}.
+\]
+Determine whether $\alpha_1,\alpha_2,\alpha_3$ are linearly dependent.
+Find the dimension and a basis of $\Span\{\alpha_1,\alpha_2,\alpha_3\}$.
+\par\noindent\textbf{R:} Dependent: $\alpha_3=\alpha_1+\alpha_2$; basis $\{\alpha_1,\alpha_2\}$; dimension $2$.
+
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 4}
+For vectors given in coordinates, place them in columns of a matrix $A$.
+Then $\dim\Span\{\alpha_1,\ldots,\alpha_m\}=\rank A$.
+A basis can be extracted from the original columns corresponding to pivot columns.
+Alternatively, express redundant generators in terms of a smaller independent list.
+
+\exercise[Worked problem]{4}
+Let $V$ be the subspace of $\R^4$ spanned by
+\[
+\alpha_1=\begin{bmatrix}1\\2\\3\\4\end{bmatrix},\quad
+\alpha_2=\begin{bmatrix}2\\3\\4\\5\end{bmatrix},\quad
+\alpha_3=\begin{bmatrix}3\\4\\5\\6\end{bmatrix},\quad
+\alpha_4=\begin{bmatrix}4\\5\\6\\7\end{bmatrix}.
+\]
+Find a basis of $V$ and $\dim V$.
+\par\noindent\textbf{R:} A basis is $\{\alpha_1,\alpha_2\}$ and $\dim V=2$.
+
+\clearpage
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 5}
+Linear independence means that $\sum_j c_jv_j=0$ has only the solution $c_j=0$.
+To disprove it, exhibit one nontrivial relation.
+If the $\alpha_i$ are independent, comparing coefficients of the $\alpha_i$
+reduces independence of their combinations to a homogeneous linear system.
+Place the coefficients of each new vector in a column; full column rank means independence.
+
+\exercise[Worked / Proposed subparts]{5}
+Let $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ be linearly independent vectors
+in a real vector space. Answer true or false: each of the following lists is linearly independent.
+\begin{enumerate}[leftmargin=9mm,itemsep=4pt]
+\item[(a)] $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4+\alpha_1$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} False; linearly dependent.
+\item[(c)] $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4-\alpha_1$.\hfill{\small\textsf{[Worked]}}
+\par\noindent\textbf{R:} True; linearly independent.
+\item[(b)] $\alpha_1-\alpha_2,\ \alpha_2-\alpha_3,\ \alpha_3-\alpha_4,\ \alpha_4-\alpha_1$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False; linearly dependent.
+\item[(d)] $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3-\alpha_4,\ \alpha_4-\alpha_1$.\hfill{\small\textsf{[Proposed]}}
+\par\noindent\textbf{R:} False; linearly dependent.
+\end{enumerate}
+
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 6}
+For subspaces $U,W$ of a common vector space,
+$U+W=\{u+w:u\in U,\ w\in W\}$.
+To prove equality of sets, prove both inclusions. Every subspace contains zero;
+if $U\subseteq V$, then every vector of $U$ is already a vector of $V$.
+
+\exercise[Worked problem]{6}
+Suppose $U$ is a subspace of $V$. What is $U+V$?
+\par\noindent\textbf{R:} $U+V=V$.
+
+\noindent\begin{minipage}{\linewidth}
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 7}
+To test an implication, either derive its conclusion from the hypothesis or find
+an example where the hypothesis holds and the conclusion fails.
+Compute the sums as sets. Recall from Problem 6 that $U+V=V$ whenever $U\subseteq V$.
+
+\exercise[Worked problem]{7}
+Prove or give a counterexample: if $U_1,U_2,W$ are subspaces of $V$ such that
+\[
+U_1+W=U_2+W,
+\]
+then $U_1=U_2$.
+\par\noindent\textbf{R:} False. For example $V=U_1=W=\R^2$, $U_2=\R\times\{0\}$.
+\end{minipage}
+
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 9}
+To prove $V=U\oplus W$, establish $U+W=V$ and $U\cap W=\{0\}$; equivalently,
+every vector must have a unique decomposition.
+In finite dimension, Grassmann's formula is
+\[
+\dim(U+W)=\dim U+\dim W-\dim(U\cap W).
+\]
+For matrix spaces use entrywise comparison. The transpose is linear and
+$(A^T)^T=A$; symmetry means $A^T=A$.
+
+\exercise[Worked problem]{9}
+Work over $\R$.
+\begin{enumerate}
+\item Show that $M_2(\R)=W_1\oplus W_2$, where
+\[
+W_1=\left\{\begin{bmatrix}a&b\\-b&a\end{bmatrix}:a,b\in\R\right\},\qquad
+W_2=\left\{\begin{bmatrix}c&d\\d&-c\end{bmatrix}:c,d\in\R\right\}.
+\]
+\par\noindent\textbf{R:} $M_2(\R)=W_1\oplus W_2$, with $\dim W_1=\dim W_2=2$.
+\item If $V_1$ is the subspace of all symmetric matrices in $M_n(\R)$,
+find a subspace $V_2$ such that $V_1\oplus V_2=M_n(\R)$.
+\par\noindent\textbf{R:} $V_2=\{A\in M_n(\R):A^T=-A\}$; $A=\frac12(A+A^T)+\frac12(A-A^T)$.
+\end{enumerate}
+
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 10}
+$C(\R)$ is the real vector space of continuous real-valued functions on $\R$,
+with pointwise addition and scalar multiplication.
+Test parity by replacing $x$ with $-x$.
+For a direct sum, prove subspace closure, construct a decomposition of an
+arbitrary function, and show that the intersection contains only the zero function.
+Continuity is preserved by reflection of the argument, addition and scalar multiplication.
+
+\exercise[Worked problem]{10}
+A function $f\in C(\R)$ is even if $f(-x)=f(x)$ for every $x\in\R$, and odd if
+$f(-x)=-f(x)$ for every $x\in\R$.
+Let $W_1$ and $W_2$ be the collections of even and odd continuous functions on
+$\R$, respectively. Show that $W_1,W_2$ are subspaces of $C(\R)$ and that
+$C(\R)=W_1\oplus W_2$.
+\par\noindent\textbf{R:} Both are subspaces; $C(\R)=W_1\oplus W_2$, with $f_e(x)=\frac{f(x)+f(-x)}2$ and $f_o(x)=\frac{f(x)-f(-x)}2$.
+
+\clearpage
+\section*{Proposed problem}
+
+\par\addvspace{8pt}
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 8}
+A complement $W$ of $U$ in $V$ satisfies $V=U\oplus W$:
+one must have $U+W=V$ and $U\cap W=\{0\}$.
+In finite dimension, extend a basis of $U$ to a basis of $V$ and let $W$ be the
+span of the added vectors. Then $\dim W=\dim V-\dim U$.
+Complements need not be unique.
+
+\exercise[Proposed]{8}
+Let $\mathbb F$ be a field and suppose
+\[
+U=\left\{\begin{bmatrix}x\\y\\x+y\\x-y\\2x\end{bmatrix}
+\in\mathbb F^5:x,y\in\mathbb F\right\}.
+\]
+Find a subspace $W$ of $\mathbb F^5$ such that $\mathbb F^5=U\oplus W$.
+\par\noindent\textbf{R:} One choice is $W=\{(0,0,a,b,c)^T:a,b,c\in\mathbb F\}$.
+
+\clearpage
+\section*{Solutions to the worked problems}
+
+\answer{1}
+\begin{enumerate}[leftmargin=9mm,itemsep=7pt]
+\item[(i)] The zero vector $(0,0)$ does not satisfy the strict inequalities. Therefore the set
+is not a subspace. This single failed condition is sufficient.
+\item[(e)] Write $U=\{(t,t):t\in\R\}$. First $(0,0)\in U$.
+For $u=(r,r)$, $v=(s,s)$ in $U$ and any $a,b\in\R$,
+\[
+au+bv=a(r,r)+b(s,s)=(ar+bs,ar+bs)\in U.
+\]
+Thus $U$ contains zero and is closed under arbitrary linear combinations:
+it is a subspace. Equivalently $U=\Span\{(1,1)\}$.
+\item[(b)] The vector $u=(1,0)$ belongs to the set because $1^2+0^2=1$.
+But $2u=(2,0)$ does not, because $2^2+0^2=4>1$.
+The set is not closed under scalar multiplication, although it contains zero.
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=stealth]
+\filldraw[fill=blue!7,draw=blue!55] (0,0) circle (1);
+\draw[->] (-1.3,0)--(2.65,0) node[right] {$x$};
+\draw[->] (0,-1.3)--(0,1.4) node[above] {$y$};
+\draw[->,thick] (0,0)--(1,0);
+\fill (1,0) circle (2pt) node[below right] {$u$};
+\fill (2,0) circle (2pt) node[above] {$2u$};
+\node[font=\small] at (0.6,-1.8) {The disk contains $u$ but not $2u$.};
+\end{tikzpicture}
+\end{center}
+\item[(c)] Let $u=(1,i)$ and $v=(1,-i)$, where $i^2=-1$.
+Both satisfy the defining equation:
+\[
+1^2+i^2=1-1=0,\qquad 1^2+(-i)^2=1-1=0.
+\]
+Their sum is $u+v=(2,0)$, and $2^2+0^2=4\ne0$.
+Hence closure under addition fails. Over $\C$, the equation $x^2+y^2=0$
+does not force $x=y=0$; it must not be replaced by $|x|^2+|y|^2=0$.
+\end{enumerate}
+
+\clearpage
+\answer{2}
+\begin{enumerate}[leftmargin=9mm,itemsep=7pt]
+\item[(f)] The zero polynomial has value zero at $0$, so it is not in the set.
+The set is not a subspace.
+\item[(a)] The set is $\Span\{1,x\}$ inside $\mathcal P_3[x]$.
+It is a subspace by the span theorem.
+\item[(h)] The constant polynomial $p(x)=1$ is nonnegative for every $x$.
+Multiplication by the real scalar $-1$ gives the polynomial $-1$, which is negative
+everywhere. Closure under scalar multiplication fails.
+\item[(g)] The condition is the homogeneous linear constraint $2p(0)-p(1)=0$.
+Apply the homogeneous-evaluation criterion stated in the preliminary theory:
+the set is a subspace.
+\end{enumerate}
+
+\answer{3}
+Adding the first two vectors gives
+\[
+\alpha_1+\alpha_2
+=\begin{bmatrix}1-2\\-3+1\\0+1\\2+1\end{bmatrix}
+=\begin{bmatrix}-1\\-2\\1\\3\end{bmatrix}=\alpha_3.
+\]
+Thus $-\alpha_1-\alpha_2+\alpha_3=0$ is a nontrivial relation:
+the three-vector list is dependent. It also shows
+\[
+\Span\{\alpha_1,\alpha_2,\alpha_3\}=\Span\{\alpha_1,\alpha_2\}.
+\]
+To verify independence of the retained pair, suppose $a\alpha_1+b\alpha_2=0$.
+Coordinate comparison gives
+\[
+\begin{cases}a-2b=0,\\-3a+b=0,\\b=0,\\2a+b=0.\end{cases}
+\]
+The third equation gives $b=0$; the first then gives $a=0$.
+Therefore the pair is independent and spans the required subspace.
+\[
+\boxed{\mathcal B=\{\alpha_1,\alpha_2\},\qquad
+\dim\Span\{\alpha_1,\alpha_2,\alpha_3\}=2.}
+\]
+
+\Needspace{25\baselineskip}
+\answer{4}
+Observe the explicit relations
+\[
+2\alpha_2-\alpha_1
+=\begin{bmatrix}4-1\\6-2\\8-3\\10-4\end{bmatrix}
+=\begin{bmatrix}3\\4\\5\\6\end{bmatrix}=\alpha_3,
+\]
+\[
+3\alpha_2-2\alpha_1
+=\begin{bmatrix}6-2\\9-4\\12-6\\15-8\end{bmatrix}
+=\begin{bmatrix}4\\5\\6\\7\end{bmatrix}=\alpha_4.
+\]
+Consequently $V=\Span\{\alpha_1,\alpha_2\}$.
+The first two coordinates of the retained pair give the minor
+\[
+\begin{vmatrix}1&2\\2&3\end{vmatrix}=1\cdot3-2\cdot2=-1\ne0.
+\]
+Thus the two columns are independent. They are a basis of their span, and the
+relations above show that this span is all of $V$:
+\[
+\boxed{\mathcal B=\{\alpha_1,\alpha_2\},\qquad\dim V=2.}
+\]
+There are four given generators, but only two independent directions.
+
+\clearpage
+\answer{5}
+\begin{enumerate}[leftmargin=9mm,itemsep=7pt]
+\item[(a)] Denote the listed vectors, in order, by $\beta_1,\ldots,\beta_4$.
+The relation
+\begin{align*}
+\beta_1-\beta_2+\beta_3-\beta_4
+&=(\alpha_1+\alpha_2)-(\alpha_2+\alpha_3)
+ +(\alpha_3+\alpha_4)-(\alpha_4+\alpha_1)\\
+&=0
+\end{align*}
+has coefficients $(1,-1,1,-1)$, not all zero.
+Therefore the list is linearly dependent.
+\Needspace{20\baselineskip}
+\item[(c)] Let the listed vectors be $\beta_1,\ldots,\beta_4$.
+Expanding $c_1\beta_1+\cdots+c_4\beta_4=0$ gives
+\[
+(c_1-c_4)\alpha_1+(c_1+c_2)\alpha_2
+ +(c_2+c_3)\alpha_3+(c_3+c_4)\alpha_4=0.
+\]
+Since the $\alpha_i$ are independent, all four coefficients must vanish.
+The coefficient matrix is reduced as follows:
+\begin{align*}
+C=\begin{bmatrix}1&0&0&-1\\1&1&0&0\\0&1&1&0\\0&0&1&1\end{bmatrix}
+&\overset{R_2\leftarrow R_2-R_1}{\sim}
+\begin{bmatrix}1&0&0&-1\\0&1&0&1\\0&1&1&0\\0&0&1&1\end{bmatrix}\\[4pt]
+&\overset{R_3\leftarrow R_3-R_2}{\sim}
+\begin{bmatrix}1&0&0&-1\\0&1&0&1\\0&0&1&-1\\0&0&1&1\end{bmatrix}\\[4pt]
+&\overset{R_4\leftarrow R_4-R_3}{\sim}
+\begin{bmatrix}1&0&0&-1\\0&1&0&1\\0&0&1&-1\\0&0&0&2\end{bmatrix}.
+\end{align*}
+The resulting homogeneous system is
+\[
+\begin{cases}c_1-c_4=0,\\c_2+c_4=0,\\c_3-c_4=0,\\2c_4=0.\end{cases}
+\]
+Over $\R$, $2c_4=0$ gives $c_4=0$, then the first three equations give
+$c_1=c_2=c_3=0$. Thus the list is linearly independent.
+\end{enumerate}
+
+\clearpage
+\answer{6}
+We prove both inclusions.
+If $x\in V$, then $x=0+x$ with $0\in U$ and $x\in V$.
+Hence $x\in U+V$, so $V\subseteq U+V$.
+
+Conversely, if $x\in U+V$, write $x=u+v$ with $u\in U$, $v\in V$.
+Since $U\subseteq V$, both summands are in $V$; addition in $V$ gives $x\in V$.
+Thus $U+V\subseteq V$, and
+\[
+\boxed{U+V=V}.
+\]
+
+\answer{7}
+The assertion is false. Take
+\[
+V=\R^2,\qquad U_1=\R^2,\qquad W=\R^2,\qquad
+U_2=\R\times\{0\}.
+\]
+All four sets are vector spaces or subspaces as required.
+By Problem 6,
+\[
+U_1+W=\R^2=U_2+W.
+\]
+But $U_1\ne U_2$: for example $(0,1)\in U_1$ and $(0,1)\notin U_2$.
+The hypothesis holds while the conclusion fails, giving the required counterexample.
+
+\clearpage
+\answer{9}
+\textbf{(a) The two subspaces of $M_2(\R)$.}
+The parametrizations show
+\[
+W_1=\Span\left\{\begin{bmatrix}1&0\\0&1\end{bmatrix},
+\begin{bmatrix}0&1\\-1&0\end{bmatrix}\right\},\qquad
+W_2=\Span\left\{\begin{bmatrix}1&0\\0&-1\end{bmatrix},
+\begin{bmatrix}0&1\\1&0\end{bmatrix}\right\}.
+\]
+They are subspaces, each of dimension $2$ since its two displayed generators
+are independent by entrywise comparison.
+
+Let $A=\begin{bmatrix}x&y\\z&w\end{bmatrix}$ be arbitrary. To write it as a sum, set
+\[
+\begin{bmatrix}x&y\\z&w\end{bmatrix}
+=\begin{bmatrix}a&b\\-b&a\end{bmatrix}
++\begin{bmatrix}c&d\\d&-c\end{bmatrix}
+=\begin{bmatrix}a+c&b+d\\-b+d&a-c\end{bmatrix}.
+\]
+The entries require $a+c=x$, $a-c=w$, $b+d=y$, $-b+d=z$.
+Add or subtract these scalar identities explicitly:
+\begin{align*}
+2a&=(a+c)+(a-c)=x+w,&
+2c&=(a+c)-(a-c)=x-w,\\
+2b&=(b+d)-(-b+d)=y-z,&
+2d&=(b+d)+(-b+d)=y+z.
+\end{align*}
+Therefore
+\[
+a=\frac{x+w}{2},\quad b=\frac{y-z}{2},\quad
+c=\frac{x-w}{2},\quad d=\frac{y+z}{2}.
+\]
+This gives the explicit decomposition
+\[
+\begin{bmatrix}x&y\\z&w\end{bmatrix}
+=\underbrace{\frac12\begin{bmatrix}x+w&y-z\\z-y&x+w\end{bmatrix}}_{\in W_1}
++\underbrace{\frac12\begin{bmatrix}x-w&y+z\\y+z&w-x\end{bmatrix}}_{\in W_2}.
+\]
+The formulas are valid for every real $x,y,z,w$, so $W_1+W_2=M_2(\R)$.
+
+For the intersection, suppose
+\[
+\begin{bmatrix}a&b\\-b&a\end{bmatrix}
+=\begin{bmatrix}c&d\\d&-c\end{bmatrix}.
+\]
+Then $a=c$ and $a=-c$, so $2a=0$ and $a=c=0$.
+Also $b=d$ and $-b=d$, so $2b=0$ and $b=d=0$.
+Only the zero matrix is in the intersection. Hence
+\[
+\boxed{M_2(\R)=W_1\oplus W_2}.
+\]
+Grassmann's formula checks the dimension: $2+2-0=4=\dim M_2(\R)$.
+
+\Needspace{15\baselineskip}
+\textbf{(b) General symmetric and skew-symmetric splitting.}
+Take
+\[
+\boxed{V_2=\{K\in M_n(\R):K^T=-K\}},
+\]
+the skew-symmetric matrices. It is a subspace: the zero matrix belongs, and
+$(aK+bL)^T=aK^T+bL^T=-(aK+bL)$ for $K,L\in V_2$ and $a,b\in\R$.
+For any matrix $A$, define
+\[
+S=\frac{A+A^T}{2},\qquad K=\frac{A-A^T}{2}.
+\]
+Their transposes are
+\[
+S^T=\frac{A^T+A}{2}=S,\qquad
+K^T=\frac{A^T-A}{2}=-K.
+\]
+Thus $S\in V_1$ and $K\in V_2$, and
+\[
+S+K=\frac{A+A^T+A-A^T}{2}=A.
+\]
+If $H\in V_1\cap V_2$, then $H=H^T=-H$, hence $2H=0$ and $H=0$ over $\R$.
+The decomposition is therefore direct and unique:
+\[
+\boxed{M_n(\R)=V_1\oplus V_2,\qquad
+A=\frac{A+A^T}{2}+\frac{A-A^T}{2}.}
+\]
+For the dimension check, a symmetric matrix has $n$ freely chosen diagonal entries
+and $n(n-1)/2$ freely chosen entries above the diagonal.
+A skew-symmetric matrix has zero diagonal and $n(n-1)/2$ free entries above it.
+Consequently
+\[
+\dim V_1=\frac{n(n+1)}2,\quad\dim V_2=\frac{n(n-1)}2,
+\quad\dim V_1+\dim V_2=n^2.
+\]
+The splitting in (a) is a different decomposition of $M_2(\R)$; its $W_1$ is not
+the space of all symmetric matrices.
+
+\clearpage
+\answer{10}
+\textbf{1. Subspace properties.} The zero function belongs to both sets.
+For even continuous $f,g$ and real $a,b$,
+\[
+(af+bg)(-x)=af(-x)+bg(-x)=af(x)+bg(x)=(af+bg)(x).
+\]
+The combination is continuous and even, so it belongs to $W_1$.
+For odd continuous $f,g$,
+\[
+(af+bg)(-x)=a[-f(x)]+b[-g(x)]=-(af+bg)(x).
+\]
+It is continuous and odd, so it belongs to $W_2$.
+Both sets are therefore subspaces.
+
+\textbf{2. Decomposition of an arbitrary function.} Given $f\in C(\R)$, define
+\[
+\boxed{f_e(x)=\frac{f(x)+f(-x)}2,\qquad
+f_o(x)=\frac{f(x)-f(-x)}2.}
+\]
+Both are continuous. Their parity is checked directly:
+\begin{align*}
+f_e(-x)&=\frac{f(-x)+f(x)}2=f_e(x),\\
+f_o(-x)&=\frac{f(-x)-f(x)}2=-f_o(x).
+\end{align*}
+Moreover
+\[
+f_e(x)+f_o(x)=\frac{f(x)+f(-x)+f(x)-f(-x)}2=f(x).
+\]
+Thus every $f$ lies in $W_1+W_2$, so $C(\R)=W_1+W_2$.
+
+\textbf{3. Intersection and uniqueness.} If $h\in W_1\cap W_2$, then for every $x$,
+\[
+h(x)=h(-x)=-h(x)\quad\Longrightarrow\quad2h(x)=0
+\quad\Longrightarrow\quad h(x)=0.
+\]
+Hence $h$ is the zero function and $W_1\cap W_2=\{0\}$.
+We conclude
+\[
+\boxed{C(\R)=W_1\oplus W_2,\qquad f=f_e+f_o.}
+\]
+For explicit uniqueness, if $f=e+o=e'+o'$ with the indicated parities, then
+$e-e'=o'-o$ belongs to $W_1\cap W_2$, so both sides vanish.
+This proof uses no finite-dimensional counting; $C(\R)$ is not finite dimensional.
+

@@ -1,0 +1,532 @@
+% Seminar 11, revised version: Problem 2 uses Seminar 10, Problem 5.
+% Problem 2(a) and (b) include the corresponding orthogonal complements.
+\chapter{Linear Maps and Diagonalization}
+
+\section*{Worked problems}
+
+% Source: Seminar 10, Problem 7. The canonical matrix is asked for explicitly.
+% Theory: Course 5, slides 12, 15, and 17.
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 1}
+For ordered bases $e$ of the domain and $f$ of the codomain,
+column $j$ of $M_T^{(f,e)}$ is $[T(e_j)]_f$. Thus
+$[T(v)]_f=M_T^{(f,e)}[v]_e$.
+If $C_e$ and $C_f$ have columns $[e'_j]_e$ and $[f'_i]_f$, respectively,
+then $[v]_e=C_e[v]_{e'}$ and $[w]_f=C_f[w]_{f'}$. It follows that
+\[
+M_T^{(f',e')}=C_f^{-1}M_T^{(f,e)}C_e.
+\]
+
+\exercise[Worked problem]{1}
+Let $T:\R^3\to\R^2$ be given by
+\[
+T(x_1,x_2,x_3)=(x_1-x_2-x_3,\,-x_1+x_3).
+\]
+Let $e,f$ be the canonical bases of $\R^3,\R^2$, respectively. Consider
+the ordered bases
+\[
+e'=\big((2,0,0),\,(-1,2,0),\,(1,1,1)\big),\qquad
+f'=\big((0,-1),\,(1,2)\big).
+\]
+\begin{enumerate}
+\item Find the matrix of $T$ in the canonical bases $e,f$.
+\par\noindent\textbf{R:}
+$M_T^{(f,e)}=\begin{pmatrix}1&-1&-1\\-1&0&1\end{pmatrix}$.
+\item Find the matrix of $T$ in the domain basis $e'$ and the codomain basis $f'$.
+\par\noindent\textbf{R:}
+$M_T^{(f',e')}=\begin{pmatrix}6&-7&-2\\2&-3&-1\end{pmatrix}$.
+\end{enumerate}
+
+% Source: Seminar 10, Problem 5; orthogonal complements added to (a) and (b).
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 2}
+The kernel of $T$ is the solution space of $Bv=0$, and its image is the
+column space of the canonical matrix $B$. To find $U^\perp$, impose
+orthogonality to each vector of a basis of $U$.
+A bijective linear map $\R^3\to\R^3$ is an automorphism.
+
+\exercise[Worked problem]{2}
+Consider the linear map $T:\R^3\to\R^3$ defined by
+\[
+T(x,y,z)=(2y+z,\ -x-6y-4z,\ x+8y+6z).
+\]
+Use the standard Euclidean inner product on $\R^3$.
+\begin{enumerate}
+\item Find a basis and the dimension of $\ker T$ and of $(\ker T)^\perp$.
+\par\noindent\textbf{R:} $\ker T=\{0\}$ (empty basis, dim. $0$);
+$(\ker T)^\perp=\R^3$ (canonical basis, dim. $3$).
+\item Find a basis and the dimension of $\operatorname{im}T$
+and of $(\operatorname{im}T)^\perp$.
+\par\noindent\textbf{R:} $\operatorname{im}T=\R^3$ (canonical basis, dim. $3$);
+$(\operatorname{im}T)^\perp=\{0\}$ (empty basis, dim. $0$).
+\item Prove that $T$ is an automorphism.
+\par\noindent\textbf{R:} $T$ is bijective, hence an automorphism.
+\end{enumerate}
+
+% Source: Seminar_11_Poza_1, first (checked) matrix.
+% Theory: Course 6, slides 2--5 and 11--14.
+\Needspace{15\baselineskip}
+\subsection*{Preliminary Theory for Problem 3}
+For $A\in M_n(\R)$, use the course convention
+$p_A(t)=\det(A-tI_n)$. A real root $\lambda$ is an eigenvalue, with algebraic
+multiplicity $m(\lambda)$ equal to its multiplicity as a root.
+The eigenspace $E_\lambda=\ker(A-\lambda I_n)$ has dimension
+$g(\lambda)$, the geometric multiplicity. Its nonzero vectors are eigenvectors.
+A real matrix is diagonalizable over $\R$ exactly when the real eigenspaces
+supply a basis of $\R^n$. In particular, $n$ distinct real eigenvalues suffice.
+If $P$ has an eigenbasis as its columns and $D$ lists the corresponding
+eigenvalues in the same order, $AP=PD$ and $D=P^{-1}AP$.
+
+\exercise[Worked problem]{3}
+Consider the matrix
+\[
+A=\begin{pmatrix}1&0&3\\2&1&2\\3&0&1\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Find $p_A(t)$ and all real eigenvalues with their algebraic multiplicities.
+\par\noindent\textbf{R:} $p_A(t)=(1-t)(t+2)(t-4)$;
+$1,-2,4$ all have multiplicity $1$.
+\item Find a basis of each eigenspace and its dimension.
+\par\noindent\textbf{R:}
+$\mathcal B_{E_1}=\{(0,1,0)\}$,
+$\mathcal B_{E_{-2}}=\{(-1,0,1)\}$,
+$\mathcal B_{E_4}=\{(3,4,3)\}$; all $g(\lambda)=1$.
+\item Find an invertible matrix $P$ and a diagonal matrix $D$ with $P^{-1}AP=D$.\nopagebreak[4]
+\par\noindent\textbf{R:}
+\[
+P=\begin{pmatrix}0&-1&3\\1&0&4\\0&1&3\end{pmatrix},\qquad
+D=\begin{pmatrix}1&0&0\\0&-2&0\\0&0&4\end{pmatrix}.
+\]
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+\section*{Proposed problems}
+
+% Source: Seminar_11_Poza_1, middle matrix.
+\subsection*{Preliminary Theory for Problem 4}
+When the characteristic polynomial splits over $\R$, diagonalization
+is possible exactly when $g(\lambda)=m(\lambda)$ for every eigenvalue.
+Use a basis of each eigenspace to form the columns of $P$.
+
+\exercise[Proposed]{4}
+Consider
+\[
+A=\begin{pmatrix}5&-2&-6\\0&1&0\\2&-1&-2\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Find $p_A(t)$, the eigenvalues, and their algebraic multiplicities.
+\par\noindent\textbf{R:} $p_A(t)=(1-t)^2(2-t)$; $m(1)=2$, $m(2)=1$.
+\item Find bases and dimensions of the eigenspaces.
+\par\noindent\textbf{R:}
+$\mathcal B_{E_1}=\{(1,2,0),(0,-3,1)\}$, $g(1)=2$;
+$\mathcal B_{E_2}=\{(2,0,1)\}$, $g(2)=1$.
+\item Determine whether $A$ is diagonalizable over $\R$. If so, find $P$ and $D$
+with $P^{-1}AP=D$.
+\par\noindent\textbf{R:} $A$ is diagonalizable, with
+\[
+P=\begin{pmatrix}1&0&2\\2&-3&0\\0&1&1\end{pmatrix},\qquad
+D=\operatorname{diag}(1,1,2).
+\]
+\end{enumerate}
+
+% Source: Seminar_11_Poza_2, upper-left matrix.
+\Needspace{11\baselineskip}
+\subsection*{Preliminary Theory for Problem 5}
+Compute $E_\lambda$ by solving the homogeneous system
+$(A-\lambda I_3)v=0$. Eigenspaces for distinct eigenvalues have a direct sum;
+the sum of their dimensions counts the independent eigenvectors available
+for diagonalization.
+
+\exercise[Proposed]{5}
+For the matrix
+\[
+A=\begin{pmatrix}1&-1&-1\\-3&-4&-3\\4&7&6\end{pmatrix},
+\]
+\begin{enumerate}
+\item Find $p_A(t)$ and the eigenvalues with their algebraic multiplicities.
+\par\noindent\textbf{R:} $p_A(t)=(-1-t)(2-t)^2$; $m(-1)=1$, $m(2)=2$.
+\item Find a basis of each eigenspace and its dimension.
+\par\noindent\textbf{R:} $\mathcal B_{E_{-1}}=\{(0,1,-1)\}$, $g(-1)=1$;
+$\mathcal B_{E_2}=\{(-1,0,1)\}$, $g(2)=1$.
+\item Decide whether $A$ is diagonalizable over $\R$.
+\par\noindent\textbf{R:} $A$ is not diagonalizable: at most two
+eigenvectors can be linearly independent.
+\end{enumerate}
+
+% Source: Seminar_11_Poza_2, middle-left matrix.
+\Needspace{11\baselineskip}
+\subsection*{Preliminary Theory for Problem 6}
+An eigenvalue may have algebraic multiplicity greater than one.
+The number of independent eigenvectors for that eigenvalue is
+$g(\lambda)=3-\rank(A-\lambda I_3)$.
+
+\exercise[Proposed]{6}
+For the matrix
+\[
+A=\begin{pmatrix}0&-4&-2\\1&4&1\\0&0&2\end{pmatrix},
+\]
+\begin{enumerate}
+\item Find $p_A(t)$ and the eigenvalues with their algebraic multiplicities.
+\par\noindent\textbf{R:} $p_A(t)=(2-t)^3$; $m(2)=3$.
+\item Find a basis of each eigenspace and its dimension.
+\par\noindent\textbf{R:} $\mathcal B_{E_2}=\{(-2,1,0),(-1,0,1)\}$ and $g(2)=2$.
+\item Decide whether $A$ is diagonalizable over $\R$.
+\par\noindent\textbf{R:} $A$ is not diagonalizable: $g(2)<m(2)$.
+\end{enumerate}
+
+% Source: Seminar_11_Poza_2, lower-left matrix.
+\Needspace{11\baselineskip}
+\subsection*{Preliminary Theory for Problem 7}
+Use the same two steps: factor $p_A(t)$ to find $m(\lambda)$,
+then solve $(A-\lambda I_3)v=0$ to find $g(\lambda)$.
+Compare the two multiplicities before attempting to construct a diagonal form.
+
+\exercise[Proposed]{7}
+For the matrix
+\[
+A=\begin{pmatrix}1&-3&3\\-2&-6&13\\-1&-4&8\end{pmatrix},
+\]
+\begin{enumerate}
+\item Find $p_A(t)$ and the eigenvalues with their algebraic multiplicities.
+\par\noindent\textbf{R:} $p_A(t)=(1-t)^3$; $m(1)=3$.
+\item Find a basis of each eigenspace and its dimension.
+\par\noindent\textbf{R:} $\mathcal B_{E_1}=\{(3,1,1)\}$ and $g(1)=1$.
+\item Decide whether $A$ is diagonalizable over $\R$.
+\par\noindent\textbf{R:} $A$ is not diagonalizable: $g(1)<m(1)$.
+\end{enumerate}
+
+\ifshowsolutions
+\Needspace{10\baselineskip}
+\section*{Solutions to the worked problems}
+
+\answer{1}
+\textbf{(a) Canonical bases.}
+Evaluate $T$ at the three canonical basis vectors of the domain:
+\[
+T(1,0,0)=(1,-1),\qquad T(0,1,0)=(-1,0),\qquad T(0,0,1)=(-1,1).
+\]
+Their coordinate columns in $f$ form the matrix
+\[
+A=M_T^{(f,e)}=\begin{pmatrix}1&-1&-1\\-1&0&1\end{pmatrix}.
+\]
+It has three columns because the domain has dimension $3$, and two rows
+because the codomain has dimension $2$.
+
+\textbf{(b) Bases $e',f'$.}
+First evaluate $T$ on the ordered domain basis $e'$:
+\[
+T(2,0,0)=(2,-2),\qquad T(-1,2,0)=(-3,1),\qquad T(1,1,1)=(-1,0).
+\]
+For an output $w=(u,v)$, its coordinates $(a,b)$ in $f'$
+are determined by
+\[
+(u,v)=a(0,-1)+b(1,2)=(b,-a+2b).
+\]
+Thus $b=u$ and $a=2u-v$. Applying this rule to each output gives
+\[
+[T(e'_1)]_{f'}=\begin{pmatrix}6\\2\end{pmatrix},\qquad
+[T(e'_2)]_{f'}=\begin{pmatrix}-7\\-3\end{pmatrix},\qquad
+[T(e'_3)]_{f'}=\begin{pmatrix}-2\\-1\end{pmatrix}.
+\]
+Assemble these columns in the order of the input basis:
+\[
+\boxed{M_T^{(f',e')}=\begin{pmatrix}6&-7&-2\\2&-3&-1\end{pmatrix}}.
+\]
+
+\textbf{Check using change of bases.}
+The matrices that send new coordinates to canonical coordinates are
+\[
+C_e=\begin{pmatrix}2&-1&1\\0&2&1\\0&0&1\end{pmatrix},\qquad
+C_f=\begin{pmatrix}0&1\\-1&2\end{pmatrix}.
+\]
+The rightmost factor converts input coordinates, and the leftmost factor
+converts output coordinates:
+\[
+[v]_{e'}\xrightarrow{\ C_e\ }[v]_e
+\xrightarrow{\ A\ }[T(v)]_f
+\xrightarrow{\ C_f^{-1}\ }[T(v)]_{f'} .
+\]
+Since $\det C_f=1$,
+$C_f^{-1}=\begin{pmatrix}2&-1\\1&0\end{pmatrix}$; multiplication gives
+\[
+C_f C_f^{-1}
+=\begin{pmatrix}0&1\\-1&2\end{pmatrix}\begin{pmatrix}2&-1\\1&0\end{pmatrix}
+=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+The columns of $AC_e$ are the outputs $T(e'_j)$ in canonical coordinates.
+Converting them to $f'$ gives
+\[
+C_f^{-1}AC_e
+=\begin{pmatrix}2&-1\\1&0\end{pmatrix}
+ \begin{pmatrix}2&-3&-1\\-2&1&0\end{pmatrix}
+=\begin{pmatrix}6&-7&-2\\2&-3&-1\end{pmatrix},
+\]
+as before.
+
+\answer{2}
+Let $B$ be the matrix of $T$ in the canonical basis. In its determinant,
+add row $3$ to row $2$, then expand along column $1$:
+\[
+\det B=\begin{vmatrix}0&2&1\\-1&-6&-4\\1&8&6\end{vmatrix}
+\overset{R_2\leftarrow R_2+R_3}{=}
+\begin{vmatrix}0&2&1\\0&2&2\\1&8&6\end{vmatrix}
+=1\begin{vmatrix}2&1\\2&2\end{vmatrix}=4-2=2.
+\]
+Thus $B$ is invertible.
+
+\textbf{(a) Kernel and its orthogonal complement.}
+Since $B$ is invertible, $Bv=0$ has only the zero solution.
+Thus $\ker T=\{0_{\R^3}\}$, with basis $\varnothing$ and dimension $0$.
+Every vector of $\R^3$ is orthogonal to $0_{\R^3}$, so
+$(\ker T)^\perp=\R^3$, with basis $(e_1,e_2,e_3)$ and dimension $3$.
+
+\textbf{(b) Image and its orthogonal complement.}
+The columns of $B$ span $\R^3$ by invertibility, so
+$\operatorname{im}T=\R^3$, with basis $(e_1,e_2,e_3)$ and dimension $3$.
+A vector orthogonal to the image satisfies $w\cdot e_i=w_i=0$
+for $i=1,2,3$. Thus $(\operatorname{im}T)^\perp=\{0_{\R^3}\}$,
+with basis $\varnothing$ and dimension $0$.
+
+\textbf{(c) Automorphism.}
+Part (a) shows that $T$ is injective, and part (b) shows that it is
+surjective. Thus $T$ is an automorphism of $\R^3$.
+
+\answer{3}
+\textbf{(a) Characteristic polynomial.}
+A nonzero solution of $(A-\lambda I_3)v=0$ exists exactly when
+$A-\lambda I_3$ is singular. Expanding along column $2$ gives
+\[
+\begin{aligned}
+p_A(t)&=\begin{vmatrix}1-t&0&3\\2&1-t&2\\3&0&1-t\end{vmatrix}
+       =(1-t)\begin{vmatrix}1-t&3\\3&1-t\end{vmatrix}\\
+      &=(1-t)\big((1-t)^2-9\big)
+       =(1-t)(t+2)(t-4).
+\end{aligned}
+\]
+The eigenvalues are $1,-2,4$, each with algebraic multiplicity $1$.
+
+\textbf{(b) Eigenspaces.}
+Write $v=(x,y,z)^T$. For each eigenvalue solve $(A-\lambda I_3)v=0$.
+
+\emph{For $\lambda=1$:}
+\[
+(A-I_3)v=0
+\quad\Longleftrightarrow\quad
+\begin{cases}
+3z=0,\\
+2x+2z=0,\\
+3x=0.
+\end{cases}
+\]
+Thus $x=z=0$, with $y$ free. A basis of $E_1$ is $\{v_1\}$ with
+$v_1=(0,1,0)$, and $g(1)=1$.
+
+\emph{For $\lambda=-2$:}
+\[
+(A+2I_3)v=0
+\quad\Longleftrightarrow\quad
+\begin{cases}
+3x+3z=0,\\
+2x+3y+2z=0,\\
+3x+3z=0.
+\end{cases}
+\]
+The first equation gives $x=-z$; substitution in the second gives $3y=0$.
+A basis of $E_{-2}$ is $\{v_{-2}\}$ with $v_{-2}=(-1,0,1)$, and $g(-2)=1$.
+
+\emph{For $\lambda=4$:}
+\[
+(A-4I_3)v=0
+\quad\Longleftrightarrow\quad
+\begin{cases}
+-3x+3z=0,\\
+2x-3y+2z=0,\\
+3x-3z=0.
+\end{cases}
+\]
+The first gives $z=x$; the second then gives $y=4x/3$.
+Taking $x=3$ yields $v_4=(3,4,3)$, so $\{v_4\}$ is a basis of $E_4$
+and $g(4)=1$.
+
+\textbf{(c) Diagonal form.}
+The three eigenvectors belong to distinct eigenvalues, so they are
+linearly independent and form a basis. Put them into the columns of $P$,
+and place the matching eigenvalues on the diagonal of $D$:
+\[
+P=\begin{pmatrix}0&-1&3\\1&0&4\\0&1&3\end{pmatrix},\qquad
+D=\begin{pmatrix}1&0&0\\0&-2&0\\0&0&4\end{pmatrix}.
+\]
+Column by column,
+\[
+AP=(Av_1\ \ Av_{-2}\ \ Av_4)
+  =(v_1\ \ -2v_{-2}\ \ 4v_4)
+  =\begin{pmatrix}0&2&12\\1&0&16\\0&-2&12\end{pmatrix}
+  =PD.
+\]
+Multiplication by $P^{-1}$ on the left gives $P^{-1}AP=D$.
+Here $P$ sends coordinates in the eigenbasis to canonical coordinates.
+
+\Needspace{10\baselineskip}
+\section*{Solutions to the proposed problems}
+
+\answer{4}
+\textbf{(a) Characteristic polynomial.}
+Expansion along row $2$ gives
+\[
+\begin{aligned}
+p_A(t)&=\begin{vmatrix}5-t&-2&-6\\0&1-t&0\\2&-1&-2-t\end{vmatrix}
+       =(1-t)\begin{vmatrix}5-t&-6\\2&-2-t\end{vmatrix}\\
+      &=(1-t)\big((5-t)(-2-t)+12\big)\\
+      &=(1-t)(t^2-3t+2)=(1-t)^2(2-t).
+\end{aligned}
+\]
+Thus $1$ has algebraic multiplicity $2$, and $2$ has multiplicity $1$.
+
+\textbf{(b) Eigenspaces.}
+For $\lambda=1$ the first row of $A-I_3$ is twice the third, and the second
+is zero. Hence the only independent equation is
+$2x-y-3z=0$. With $x=a$, $z=b$,
+\[
+v=(a,2a-3b,b)=a(1,2,0)+b(0,-3,1).
+\]
+The two displayed vectors are independent, as their first and third
+coordinates show. They form a basis of $E_1$, so $g(1)=2$.
+For $\lambda=2$,
+\[
+(A-2I_3)v=0
+\quad\Longleftrightarrow\quad
+\begin{cases}
+3x-2y-6z=0,\\
+-y=0,\\
+2x-y-4z=0.
+\end{cases}
+\]
+The second equation gives $y=0$, and the third gives $x=2z$; the first is
+then satisfied. Thus $E_2=\Span\{(2,0,1)\}$ and $g(2)=1$.
+
+\textbf{(c) Diagonal form.}
+The two eigenspaces have dimensions $2$ and $1$, so their bases together
+form an eigenbasis of $\R^3$. Take
+\[
+P=\begin{pmatrix}1&0&2\\2&-3&0\\0&1&1\end{pmatrix},\qquad
+D=\operatorname{diag}(1,1,2).
+\]
+Indeed, $AP=PD=\begin{pmatrix}1&0&4\\2&-3&0\\0&1&2\end{pmatrix}$,
+so $D=P^{-1}AP$.
+
+\answer{5}
+\textbf{(a) Characteristic polynomial.}
+Subtract column $3$ from column $2$. Then factor $1+t$ from column $2$
+and add row $2$ to row $3$:
+\begin{align*}
+p_A(t)
+&=\begin{vmatrix}1-t&-1&-1\\-3&-4-t&-3\\4&7&6-t\end{vmatrix}
+\overset{C_2\leftarrow C_2-C_3}{=}
+\begin{vmatrix}1-t&0&-1\\-3&-1-t&-3\\4&1+t&6-t\end{vmatrix}\\
+&=(1+t)\begin{vmatrix}1-t&0&-1\\-3&-1&-3\\4&1&6-t\end{vmatrix}
+\overset{R_3\leftarrow R_3+R_2}{=}
+(1+t)\begin{vmatrix}1-t&0&-1\\-3&-1&-3\\1&0&3-t\end{vmatrix}\\
+&=-(1+t)\begin{vmatrix}1-t&-1\\1&3-t\end{vmatrix}
+=-(1+t)\big((1-t)(3-t)+1\big)
+=(-1-t)(2-t)^2.
+\end{align*}
+In the last line we expanded along column $2$.
+Thus $m(-1)=1$ and $m(2)=2$.
+
+\textbf{(b) Eigenspaces.}
+For $\lambda=-1$,
+\[
+(A+I_3)v=0\quad\Longleftrightarrow\quad
+\begin{cases}
+2x-y-z=0,\\
+-3x-3y-3z=0,\\
+4x+7y+7z=0.
+\end{cases}
+\]
+The second equation gives $y+z=-x$, so the first gives $3x=0$.
+Then $y=-z$ and the third is satisfied. Hence
+$E_{-1}=\Span\{(0,1,-1)\}$ and $g(-1)=1$.
+
+For $\lambda=2$,
+\[
+(A-2I_3)v=0\quad\Longleftrightarrow\quad
+\begin{cases}
+-x-y-z=0,\\
+-3x-6y-3z=0,\\
+4x+7y+4z=0.
+\end{cases}
+\]
+The first gives $x+z=-y$, and the second gives $x+z=-2y$.
+Thus $y=0$, $x=-z$, and the third equation is satisfied.
+It follows that $E_2=\Span\{(-1,0,1)\}$ and $g(2)=1$.
+
+\textbf{(c) Diagonalizability.}
+There are only $1+1=2$ independent eigenvectors available,
+so $A$ is not diagonalizable. In particular $g(2)=1<2=m(2)$.
+
+\answer{6}
+\textbf{(a) Characteristic polynomial.}
+Expansion along row $3$ gives
+\[
+\begin{aligned}
+p_A(t)&=\begin{vmatrix}-t&-4&-2\\1&4-t&1\\0&0&2-t\end{vmatrix}
+=(2-t)\begin{vmatrix}-t&-4\\1&4-t\end{vmatrix}\\
+&=(2-t)\big(-t(4-t)+4\big)=(2-t)^3 .
+\end{aligned}
+\]
+The only eigenvalue is $2$, with $m(2)=3$.
+
+\textbf{(b) Eigenspace.}
+For $\lambda=2$ reduce the coefficient matrix of the homogeneous system:
+\[
+A-2I_3=\begin{pmatrix}-2&-4&-2\\1&2&1\\0&0&0\end{pmatrix}
+\overset{R_1\leftarrow R_1+2R_2}{\sim}
+\begin{pmatrix}0&0&0\\1&2&1\\0&0&0\end{pmatrix}.
+\]
+It follows that $x+2y+z=0$. With $y=a$, $z=b$,
+\[
+v=(-2a-b,a,b)=a(-2,1,0)+b(-1,0,1).
+\]
+The two vectors are independent and form a basis of $E_2$.
+In particular, $g(2)=2$.
+
+\textbf{(c) Diagonalizability.}
+Since $g(2)=2<3=m(2)$, the only eigenspace has dimension $2$,
+and there is no eigenbasis of $\R^3$.
+
+\answer{7}
+\textbf{(a) Characteristic polynomial.}
+Expand along row $1$. The coefficient of the middle minor is
+$-(-3)=3$:
+\[
+\begin{aligned}
+p_A(t)&=\begin{vmatrix}1-t&-3&3\\-2&-6-t&13\\-1&-4&8-t\end{vmatrix}\\
+&=(1-t)\begin{vmatrix}-6-t&13\\-4&8-t\end{vmatrix}
+  +3\begin{vmatrix}-2&13\\-1&8-t\end{vmatrix}
+  +3\begin{vmatrix}-2&-6-t\\-1&-4\end{vmatrix}\\
+&=(1-t)(t^2-2t+4)+3(2t-3)+3(2-t)\\
+&=(1-t)(t^2-2t+4)-3(1-t)=(1-t)^3.
+\end{aligned}
+\]
+The only eigenvalue is $1$, and $m(1)=3$.
+
+\textbf{(b) Eigenspace.}
+The equations for $E_1$ are
+\[
+(A-I_3)v=0
+\quad\Longleftrightarrow\quad
+\begin{cases}
+-3y+3z=0,\\
+-2x-7y+13z=0,\\
+-x-4y+7z=0.
+\end{cases}
+\]
+The first gives $z=y$. The third then gives $x=3y$; substituting these
+relations in the second gives $-6y-7y+13y=0$.
+Thus $E_1=\{(3y,y,y):y\in\R\}$, with basis $\{(3,1,1)\}$ and $g(1)=1$.
+
+\textbf{(c) Diagonalizability.}
+As $g(1)=1<3=m(1)$, there is no eigenbasis of $\R^3$ and $A$ is
+not diagonalizable.
+
+\fi

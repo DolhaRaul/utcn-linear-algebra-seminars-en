@@ -1,0 +1,127 @@
+% Compile with pdfLaTeX. Keep the seminar files next to main.tex.
+\documentclass[12pt,a4paper,oneside,openany]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\allowdisplaybreaks[3] % Long row-reduction chains may continue on the next page.
+\usepackage{array,booktabs,tabularx,multicol}
+\usepackage{enumitem,graphicx,tikz,needspace}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,titlesec,microtype}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,
+            urlcolor=MidnightBlue,bookmarksnumbered=true]{hyperref}
+
+% Change ONLY these two values to select one seminar and its audience.
+% Variants: student, student_answers, teacher.
+% Example: seminar 3 + student_answers -> seminar_03_student_answers.tex.
+% Use 0 to include available files for the seminars listed at the end.
+\providecommand{\seminarToPrint}{11}
+\providecommand{\seminarVariant}{student_answers} % student, student_answers, teacher
+
+% Teacher files contain all solutions; both student variants contain worked solutions.
+% student_answers also contains short results after the exercise statements.
+\newif\ifshowsolutions
+\edef\chosenVariant{\seminarVariant}
+\def\teacherVariant{teacher}
+\def\studentVariant{student}
+\def\studentAnswersVariant{student_answers}
+\ifx\chosenVariant\teacherVariant
+  \showsolutionstrue
+\else
+  \ifx\chosenVariant\studentVariant
+    \showsolutionsfalse
+  \else
+    \ifx\chosenVariant\studentAnswersVariant
+      \showsolutionsfalse
+    \else
+      \PackageError{seminars}{Unknown variant: \seminarVariant}
+        {Use student, student_answers, or teacher for \string\seminarVariant.}
+    \fi
+  \fi
+\fi
+
+\definecolor{seminarblue}{HTML}{17466B}
+\definecolor{muted}{HTML}{53616B}
+\hypersetup{pdftitle={Linear Algebra and Geometry: Seminar Problems},
+            pdfauthor={Seminar teaching materials}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{label=(\alph*),leftmargin=9mm,itemsep=3pt,topsep=3pt}
+\setlist[itemize]{leftmargin=8mm,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+
+% Chapters make each seminar easy to find in the PDF bookmarks and contents.
+\renewcommand{\chaptername}{Seminar}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\titleformat{\chapter}[display]{\Huge\bfseries\color{seminarblue}}
+  {Seminar\ \thechapter}{0.45em}{\LARGE}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\titleformat{\section}{\Large\bfseries\color{seminarblue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Linear Algebra and Geometry}
+\fancyhead[R]{\small Seminar~\thechapter}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% Use the exercise number printed in the source PDF (including letters if needed).
+% Optional first argument: source label, e.g. [Solved example] or [Proposed].
+\newcommand{\exercise}[2][]{%
+  \par\Needspace{5\baselineskip}\addvspace{12pt}\noindent
+  {\large\bfseries\color{seminarblue}Problem~#2}%
+  \if\relax\detokenize{#1}\relax\else
+    {\small\color{muted}\quad(#1)}%
+  \fi
+  \par\nobreak\smallskip
+}
+\newcommand{\answer}[1]{%
+  \par\Needspace{5\baselineskip}\addvspace{12pt}\noindent
+  {\large\bfseries\color{seminarblue}Solution to Problem~#1}%
+  \par\nobreak\smallskip
+}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+
+% Build the filename automatically, with a leading zero for seminars 1--9.
+% Set the chapter counter so a separately compiled seminar keeps its number.
+\newcommand{\IncludeSeminar}[1]{%
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \ifnum#1<10
+    \edef\seminarFile{seminar_0#1_\seminarVariant}%
+  \else
+    \edef\seminarFile{seminar_#1_\seminarVariant}%
+  \fi
+  \IfFileExists{\seminarFile.tex}{\input{\seminarFile}}{%
+    \ifnum\seminarToPrint=0
+      \PackageWarning{seminars}{Skipping missing file: \seminarFile.tex}%
+    \else
+      \PackageError{seminars}{Missing file: \seminarFile.tex}
+        {Place that seminar file in the same directory as main.tex.}%
+    \fi
+  }%
+}
+
+\begin{document}
+\ifnum\seminarToPrint=0
+  \tableofcontents
+  \IncludeSeminar{1}
+  \IncludeSeminar{2}
+  \IncludeSeminar{3}
+  % Add \IncludeSeminar{4}, etc., when those seminars are available.
+\else
+  \IncludeSeminar{\seminarToPrint}
+\fi
+
+\end{document}

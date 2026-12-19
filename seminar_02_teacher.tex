@@ -1,0 +1,1006 @@
+% Seminar 2: statements and short preliminary theory precede every solution.
+% Include from main.tex with \input{seminar_02}; use the shared commands there.
+\chapter{Vectors in Space}
+
+\section*{Worked problems: statements}
+
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.1}
+To express a vector as a linear combination, introduce unknown coefficients,
+equate the three Cartesian components, and solve the resulting system.
+The coefficients are unique when the three given vectors form a basis.
+
+\exercise[Worked problem]{1.1}
+Decompose $\vec v=\vec i+3\vec j-5\vec k$ as a linear combination of
+$\vec a=\vec i+2\vec j$, $\vec b=\vec i+2\vec k$, and
+$\vec c=2\vec i-\vec j+\vec k$.
+
+\par\noindent\textbf{Short answer.}\enspace $\vec v=2\vec a-3\vec b+\vec c$.
+
+\Needspace{22\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.2}
+For Cartesian coordinates, $\|\vec u\|=\sqrt{\vec u\cdot\vec u}$,
+$\cos\angle(\vec u,\vec v)=\frac{\vec u\cdot\vec v}{\|\vec u\|\|\vec v\|}$,
+and $\vec u\times\vec v$ is computed by the $3\times3$ determinant.
+The scalar triple product is $(\vec u\times\vec v)\cdot\vec w$.
+The length of the projection of $\vec u$ onto $\vec v$ is
+$|\vec u\cdot\vec v|/\|\vec v\|$; its signed component omits the absolute value.
+
+\exercise[Worked problem]{1.2}
+Let $\vec a=2\vec i-3\vec j+\vec k$,
+$\vec b=\vec j-2\vec k$, and
+$\vec c=\vec i-\vec j+2\vec k$. Calculate:
+\begin{enumerate}
+\item $\vec a+\vec b$.
+\item $\|\vec c\|$.
+\item $\vec b\cdot\vec c$.
+\item $\vec a\times\vec b$.
+\item The angle between $\vec a$ and $\vec b$.
+\item $\vec a\cdot(\vec b+\vec c)$.
+\item $(\vec a\times\vec b)\cdot\vec c$.
+\item The projection of $\vec a$ onto $\vec b$, $\operatorname{pr}_{\vec b}\vec a$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\par\nobreak
+\[
+\begin{aligned}
+\text{(a)}&\ (2,-2,-1),&\text{(b)}&\ \sqrt6,
+&\text{(c)}&\ -5,&\text{(d)}&\ (5,4,2),\\
+\text{(e)}&\ \arccos(-5/\sqrt{70}),&\text{(f)}&\ 2,
+&\text{(g)}&\ 5,&\text{(h)}&\ \sqrt5.
+\end{aligned}
+\]
+In (h), the signed scalar projection is $-\sqrt5$ and the vector
+projection is $-\vec b=(0,-1,2)$.
+
+\Needspace{21\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.3}
+For points $P,Q$, subtract coordinates to get $\overrightarrow{PQ}=Q-P$.
+The area of $ABC$ is $\tfrac12\|\overrightarrow{AB}\times\overrightarrow{AC}\|$;
+the volume of $ABCD$ is
+$\tfrac16|\det(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})|$.
+For a point $P$ and a line through $B,C$,
+$d(P,BC)=\|\overrightarrow{BP}\times\overrightarrow{BC}\|/\|\overrightarrow{BC}\|$.
+Use $V=\tfrac13(\text{base area})(\text{height})$ for the final part.
+
+\exercise[Worked problem]{1.3}
+Consider the points $A(-2,1,0)$, $B(2,0,3)$, $C(-2,0,4)$,
+$D(-4,1,3)$. Determine:
+\begin{enumerate}
+\item The area of triangle $ABC$.
+\item The distance between the point $D$ and the line $BC$.
+\item The angle $\angle(\overrightarrow{AB},\overrightarrow{CD})$.
+\item The volume of tetrahedron $ABCD$.
+\item The height of tetrahedron $ABCD$ with base $ABC$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\par\nobreak
+\[
+\begin{aligned}
+\text{(a)}&\ \sqrt{273}/2,&
+\text{(b)}&\ d(D,BC)=\sqrt{53}/\sqrt{17},\\
+\text{(c)}&\ \arccos(-6/\sqrt{39}),&
+\text{(d)}&\ V=5/3,&
+\text{(e)}&\ h=10/\sqrt{273}.
+\end{aligned}
+\]
+
+\Needspace{13\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.4}
+Three vectors in $\R^3$ are coplanar exactly when their scalar triple
+product vanishes. Place their coordinates in the rows of a determinant,
+compute it as a polynomial in the parameter, and solve the resulting equation.
+
+\exercise[Worked problem]{1.4}
+Consider $\vec u=\vec i-\lambda\vec j+3\vec k$,
+$\vec v=\lambda\vec i-\vec j+\vec k$ and
+$\vec w=3\vec i+\vec j-\vec k$.
+Determine $\lambda\in\R$ such that $\vec u,\vec v,\vec w$ are coplanar.
+
+\par\noindent\textbf{Short answer.}\enspace $\lambda=-3$ or $\lambda=3$.
+
+\Needspace{11\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.5}
+Two vectors are perpendicular exactly when their scalar product is zero.
+Multiply corresponding Cartesian components and solve for the parameter.
+
+\exercise[Worked problem]{1.5}
+Determine $\lambda\in\R$ such that
+$\vec a=\vec i+2\lambda\vec j-(\lambda-1)\vec k$ and
+$\vec b=(3-\lambda)\vec i+\vec j+2\vec k$ are perpendicular.
+
+\par\noindent\textbf{Short answer.}\enspace $\lambda=5$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.6}
+If $\vec u\perp\vec v$, then $\vec u\cdot\vec v=0$.
+Expand using bilinearity, write $\vec u\cdot\vec u=\|\vec u\|^2$, and then
+recover the angle from $\vec u\cdot\vec v=\|\vec u\|\|\vec v\|\cos\theta$.
+
+\exercise[Worked problem]{1.6}
+Determine the angle between $\vec u$ and $\vec v$ if
+$\|\vec u\|=2$, $\|\vec v\|=4$ and
+$(2\vec u+\vec v)\perp(3\vec u-2\vec v)$.
+
+\par\noindent\textbf{Short answer.}\enspace The angle is $\pi$.
+
+\Needspace{20\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.7}
+The diagonals of the parallelogram with edges $\vec a,\vec b$ are
+$\vec a+\vec b$ and $\vec a-\vec b$ (with a chosen orientation).
+Compute lengths and angles from scalar products. Its \emph{parallelogram}
+area is $\|\vec a\times\vec b\|$; do not divide this by $2$.
+
+\exercise[Worked problem]{1.7}
+Let $\vec a=5\vec p-3\vec q$ and $\vec b=\vec p+2\vec q$,
+where $\|\vec p\|=3$, $\|\vec q\|=2$, and the angle between
+$\vec p$ and $\vec q$ is $\pi/3$.
+\begin{enumerate}
+\item Determine the lengths of the two diagonals of the parallelogram
+with edges $\vec a$ and $\vec b$.
+\item Find the angle between those diagonals.
+\item Calculate the area of the parallelogram with edges $\vec a$ and $\vec b$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\par\nobreak
+The diagonal lengths are $2\sqrt{73}$ and $2\sqrt{31}$.\par
+Their chosen oriented angle is
+$\arccos\bigl(67/(2\sqrt{73\cdot31})\bigr)$; the parallelogram area is
+$39\sqrt3$.
+
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.8}
+Three edges of a cube from one vertex have equal lengths and are pairwise
+perpendicular. Once $\vec a\cdot\vec b=0$ and
+$\|\vec a\|=\|\vec b\|=L$, the third edge is
+$\vec c=\pm(\vec a\times\vec b)/L$; there are two possible orientations.
+
+\exercise[Worked problem]{1.8}
+Prove that $\vec a=12\vec i+3\vec j-4\vec k$ and
+$\vec b=3\vec i+4\vec j+12\vec k$ are two of the edges of a cube.
+Determine $\vec c$ such that $\vec c$ is the third edge of this cube.
+
+\par\noindent\textbf{Short answer.}\enspace $\vec c=\pm(4\vec i-12\vec j+3\vec k)$.
+
+\clearpage
+\section*{Proposed problems: statements}
+
+\Needspace{10\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.9}
+Set $\vec v=\alpha\vec v_1+\beta\vec v_2+\gamma\vec v_3$,
+equate coordinates, and solve the three equations for the coefficients.
+
+\exercise[Proposed]{1.9}
+Decompose $\vec v=2\vec i-3\vec j-5\vec k$ as a sum of the vectors
+$\vec v_1=3\vec i+\vec k$, $\vec v_2=-\vec j-\vec k$, and
+$\vec v_3=-\vec i+3\vec k$.
+
+\par\noindent\textbf{Short answer.}\enspace $\vec v=\tfrac25\vec v_1+3\vec v_2-\tfrac45\vec v_3$.
+
+\Needspace{10\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.10}
+Find the coordinates of each vector and match corresponding coefficients
+in $\vec v=\alpha\vec a+\beta\vec b+\gamma\vec c$.
+
+\exercise[Proposed]{1.10}
+Decompose $\vec v=\vec i+\vec j+2\vec k$ as a linear combination of
+$\vec a=2\vec i+\vec j$, $\vec b=-\vec i+3\vec k$, and
+$\vec c=-\vec i+\vec j-\vec k$.
+
+\par\noindent\textbf{Short answer.}\enspace $\vec v=(9\vec a+7\vec b+\vec c)/10$.
+
+\Needspace{13\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.11}
+Three vectors form a basis of $\R^3$ exactly when the determinant of
+their coordinate matrix is nonzero. Then solve the coordinate equation
+for $\vec d$ using those basis vectors.
+
+\exercise[Proposed]{1.11}
+Let $\vec a=2\vec i+\vec j$, $\vec b=-\vec i+3\vec k$, and
+$\vec c=-\vec i+\vec j-\vec k$. Prove that
+$\vec a,\vec b,\vec c$ form a basis of $V_3$. Determine the
+coordinates of $\vec d=2\vec i+\vec j+\vec k$ in this basis.
+
+\par\noindent\textbf{Short answer.}\enspace The determinant of the basis matrix is $-10\ne0$;
+the coordinates of $\vec d$ are $(11/10,3/10,-1/10)$.
+
+\Needspace{15\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.12}
+Subtract point coordinates to obtain displacement vectors. Use a dot
+product for (b), and half the norm of a cross product for triangle area.
+
+\exercise[Proposed]{1.12}
+Consider $A(1,-1,2)$, $B(2,1,0)$, $C(3,2,-6)$. Find:
+\begin{enumerate}
+\item The length of $\overrightarrow{AB}$.
+\item The scalar product $\overrightarrow{AB}\cdot\overrightarrow{BC}$.
+\item The area of triangle $ABC$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\enspace $(\mathrm a)\ 3$, $(\mathrm b)\ 15$,
+$(\mathrm c)\ 3\sqrt{13}/2$.
+
+\Needspace{17\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.13}
+Use componentwise addition, the scalar product, and the cross product.
+For base $\vec v$, the parallelogram height is
+$\|\vec u\times\vec v\|/\|\vec v\|$.
+The tetrahedron volume with edges $\vec u,\vec v,\vec w$ is
+$|\det(\vec u,\vec v,\vec w)|/6$.
+
+\exercise[Proposed]{1.13}
+Consider $\vec u=2\vec i+3\vec j+2\vec k$,
+$\vec v=-\vec i+4\vec j+\vec k$, and
+$\vec w=-2\vec j+2\vec k$. Calculate:
+\begin{enumerate}
+\item $\vec v+\vec w$.
+\item $2\vec u-3\vec w$.
+\item $\vec u\cdot\vec v$.
+\item $\|\vec v\|$.
+\item $\vec u\times\vec w$.
+\item The area of the parallelogram with edges $\vec u$ and $\vec v$.
+\item Its height with $\vec v$ as the base.
+\item The volume of the tetrahedron with edges $\vec u,\vec v,\vec w$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\par\nobreak
+\[
+\begin{aligned}
+\text{(a)}&\ (-1,2,3),&\text{(b)}&\ (4,12,-2),
+&\text{(c)}&\ 12,&\text{(d)}&\ 3\sqrt2,\\
+\text{(e)}&\ (10,-4,-4),&\text{(f)}&\ 9\sqrt2,
+&\text{(g)}&\ 3,&\text{(h)}&\ 5.
+\end{aligned}
+\]
+
+\Needspace{15\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.14}
+Compute $\overrightarrow{AB}$, $\overrightarrow{AC}$ and
+$\overrightarrow{AD}$. The volume is one sixth of the absolute scalar
+triple product, and the distance to plane $ABC$ is this triple product
+divided by $\|\overrightarrow{AB}\times\overrightarrow{AC}\|$.
+
+\exercise[Proposed]{1.14}
+Let $A(0,1,-1)$, $B(1,1,3)$, $C(2,1,-2)$ and $D(3,-1,2)$. Calculate:
+\begin{enumerate}
+\item The volume of tetrahedron $ABCD$.
+\item The distance from $D$ to the plane $ABC$.
+\item $\angle(\overrightarrow{AB},\overrightarrow{CD})$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\enspace $(\mathrm a)\ V=3$, $(\mathrm b)\ d(D,ABC)=2$,
+$(\mathrm c)\ \arccos(17/\sqrt{357})$.
+
+\Needspace{11\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.15}
+For perpendicular vectors, form the dot product of their Cartesian
+coordinates and set it equal to zero.
+
+\exercise[Proposed]{1.15}
+Find $\lambda\in\R$ such that
+$\vec a=2\vec i+3\vec j+(2\lambda-3)\vec k$ and
+$\vec b=(2+3\lambda)\vec i+\lambda\vec j-2\vec k$ are perpendicular.
+
+\par\noindent\textbf{Short answer.}\enspace $\lambda=-2$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.16}
+Expand the dot product in the orthogonality condition, solve for
+$\vec a\cdot\vec b$, and then use
+$\cos\theta=(\vec a\cdot\vec b)/(\|\vec a\|\|\vec b\|)$.
+
+\exercise[Proposed]{1.16}
+Find the angle between $\vec a$ and $\vec b$ if
+$\|\vec a\|=4$, $\|\vec b\|=2$, and
+$(3\vec a+5\vec b)\perp(\vec a-2\vec b)$.
+
+\par\noindent\textbf{Short answer.}\enspace The angle is $0$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.17}
+Check equal lengths and a zero dot product. If the common edge length
+is $L$, use $\vec c=\pm(\vec a\times\vec b)/L$ for the two possibilities.
+
+\exercise[Proposed]{1.17}
+Prove that $\vec a=6\vec i+2\vec j-3\vec k$ and
+$\vec b=-3\vec i+6\vec j-2\vec k$ are two edges of a cube.
+Determine $\vec c$ such that $\vec c$ is the third edge of this cube.
+
+\par\noindent\textbf{Short answer.}\enspace $\vec c=\pm(2\vec i+3\vec j+6\vec k)$.
+
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.18}
+Evaluate the inner cross product in $\vec a\times(\vec b\times\vec c)$
+first. Alternatively use the vector triple-product identity
+$\vec a\times(\vec b\times\vec c)
+=(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c$.
+
+\exercise[Proposed]{1.18}
+For $\vec a=(2,3,1)$, $\vec b=(1,1,-2)$ and
+$\vec c=(-2,1,2)$, calculate:
+\begin{enumerate}
+\item $\vec a\cdot(\vec b+\vec c)$.
+\item $\vec a\times(\vec b+\vec c)$.
+\item $\vec a\cdot(\vec b\times\vec c)$.
+\item $\vec a\times(\vec b\times\vec c)$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\enspace $(\mathrm a)\ 4$, $(\mathrm b)\ (-2,-1,7)$,
+$(\mathrm c)\ 17$, $(\mathrm d)\ (7,-2,-8)$.
+
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.19}
+Use position vectors $\vec a,\vec b,\vec c,\vec d$:
+$\overrightarrow{DA}=\vec a-\vec d$ and similarly for the other sides.
+Expand scalar products, cancel terms, and use the identity in (a) for (b).
+
+\exercise[Proposed]{1.19}
+For four points $A,B,C,D$ in space, prove:
+\begin{enumerate}
+\item $\overrightarrow{DA}\cdot\overrightarrow{BC}
++\overrightarrow{DB}\cdot\overrightarrow{CA}
++\overrightarrow{DC}\cdot\overrightarrow{AB}=0$.
+\item If $\overrightarrow{DA}\perp\overrightarrow{BC}$ and
+$\overrightarrow{DB}\perp\overrightarrow{CA}$, then
+$\overrightarrow{DC}\perp\overrightarrow{AB}$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\enspace The three scalar products in (a) sum to $0$;
+if the first two vanish, the third does too, proving (b).
+
+\Needspace{13\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.20}
+The centroid $G$ has position vector
+$\vec g=(\vec a+\vec b+\vec c)/3$.
+For any point $M$, subtract $\vec m$ from each position vector to get
+$\overrightarrow{MA}$, $\overrightarrow{MB}$ and $\overrightarrow{MC}$.
+
+\exercise[Proposed]{1.20}
+Let $G$ be the weight center (centroid) of triangle $ABC$. Prove:
+\begin{enumerate}
+\item $\overrightarrow{AG}+\overrightarrow{BG}+\overrightarrow{CG}=\vec0$.
+\item For any point $M$,
+$3\overrightarrow{MG}=\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\enspace $\vec g=(\vec a+\vec b+\vec c)/3$ implies both identities.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.21}
+The dot and cross products of nonzero vectors have magnitudes
+$\|\vec a\|\|\vec b\||\cos\theta|$ and
+$\|\vec a\|\|\vec b\|\sin\theta$ respectively.
+Use $\sin^2\theta+\cos^2\theta=1$; check zero vectors separately.
+
+\exercise[Proposed]{1.21}
+Prove Lagrange's identity
+\[
+\|\vec a\times\vec b\|^2+(\vec a\cdot\vec b)^2
+=\|\vec a\|^2\|\vec b\|^2
+\]
+for any vectors $\vec a,\vec b$.
+
+\par\noindent\textbf{Short answer.}\enspace Both sides equal $\|\vec a\|^2\|\vec b\|^2$ by
+$\sin^2\theta+\cos^2\theta=1$ (also when either vector is zero).
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.22}
+Write $\vec w=(x,y,z)$. Perpendicularity to $Oz$ means $z=0$;
+the angle with positive $Ox$ fixes $x/\|\vec w\|=\cos45^\circ$.
+Use the length to obtain $y$ and check both possible signs.
+
+\exercise[Proposed]{1.22}
+Find $\vec w$ such that $\|\vec w\|=3$, $\vec w\perp Oz$ and
+$\vec w$ makes a $45^\circ$ angle with the positive $Ox$ direction.
+
+\par\noindent\textbf{Short answer.}\enspace $\vec w=(3/\sqrt2,\,\pm3/\sqrt2,\,0)$; both signs are possible.
+
+\Needspace{14\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.23}
+The positive $Ox$ direction is represented by $\vec i=(1,0,0)$.
+For two point-defined vectors, subtract endpoint and starting-point
+coordinates before using the cosine formula.
+
+\exercise[Proposed]{1.23}
+Find the angle between:
+\begin{enumerate}
+\item $\vec v=-\frac{\sqrt3}{2}\vec i+\frac12\vec j$ and the $Ox$ axis.
+\item $\overrightarrow{AB}$ and $\overrightarrow{AC}$, where
+$A(3,1,-2)$, $B(2,1,-1)$ and $C(3,0,-1)$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\enspace $(\mathrm a)\ 5\pi/6$ relative to positive $Ox$
+($\pi/6$ for the unoriented axis); $(\mathrm b)\ \pi/3$.
+
+\Needspace{11\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.24}
+The height of a parallelogram on base $\vec v$ is its area divided
+by $\|\vec v\|$, namely
+$h=\|\vec v\times\vec u\|/\|\vec v\|$.
+
+\exercise[Proposed]{1.24}
+Let $\vec v=3\vec i-\vec j+2\vec k$ and
+$\vec u=\vec j-2\vec k$. Find the height of their parallelogram
+with $\vec v$ as the base.
+
+\par\noindent\textbf{Short answer.}\enspace $h=3\sqrt5/\sqrt{14}$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.25}
+Divide the parallelepiped volume $|\vec c\cdot(\vec a\times\vec b)|$
+by its base area $\|\vec a\times\vec b\|$.
+
+\exercise[Proposed]{1.25}
+Let $\vec a=3\vec i-\vec j+2\vec k$,
+$\vec b=\vec j-2\vec k$ and $\vec c=\vec j+4\vec k$.
+Find the height of their parallelepiped on the base with edges
+$\vec a$ and $\vec b$.
+
+\par\noindent\textbf{Short answer.}\enspace $h=6/\sqrt5$.
+
+\Needspace{13\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.26}
+Use the vector triple-product formula or compute the inner cross product
+first. A vector is parallel to the plane $yOz$ exactly when its
+$x$-coordinate is zero (including the zero vector).
+
+\exercise[Proposed]{1.26}
+If $\vec a=3\vec i-\vec j+\alpha\vec k$,
+$\vec b=\vec j+2\vec k$ and $\vec c=3\vec i-\vec k$,
+find $\alpha\in\R$ for which $\vec a\times(\vec b\times\vec c)$
+is parallel to the plane $yOz$.
+
+\par\noindent\textbf{Short answer.}\enspace $\alpha=1/2$.
+
+\Needspace{13\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.27}
+A vector is parallel to the plane $xOy$ exactly when its $z$-coordinate
+is zero. Compute $\vec b\times\vec c$ and then $\vec a\times(\vec b\times\vec c)$.
+
+\exercise[Proposed]{1.27}
+Let $\vec a=\vec i+\vec j+2\vec k$,
+$\vec b=2\vec i-\vec j+\lambda\vec k$, and
+$\vec c=\vec i-2\vec j+\vec k$.
+Find $\lambda\in\R$ such that
+$\vec a\times(\vec b\times\vec c)$ is parallel to the plane $xOy$.
+
+\par\noindent\textbf{Short answer.}\enspace $\lambda=-1$.
+
+\Needspace{13\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.28}
+The vectors are coplanar iff their coordinate determinant is zero.
+Their parallelepiped volume is the absolute value of that determinant;
+substitute the requested value of $m$ \emph{after} computing it.
+
+\exercise[Proposed]{1.28}
+Consider $\vec a=\vec i-m\vec j+3\vec k$,
+$\vec b=m\vec i-\vec j+\vec k$, and
+$\vec c=3\vec i+\vec j-\vec k$.
+Find $m\in\R$ for which these vectors are coplanar.
+For $m=1$, compute the volume of their parallelepiped.
+
+\par\noindent\textbf{Short answer.}\enspace $m=\pm3$; when $m=1$, the volume is $8$.
+
+\Needspace{13\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.29}
+For positions $\vec a,\vec b,\vec c,\vec h$, the altitude conditions
+are $(\vec h-\vec a)\cdot(\vec c-\vec b)=0$ and
+$(\vec h-\vec b)\cdot(\vec a-\vec c)=0$.
+The three opposite side vectors sum to zero; combine the two dot products.
+
+\exercise[Proposed]{1.29}
+In triangle $ABC$, let $AA_1\perp BC$ with $A_1\in BC$,
+and $BB_1\perp AC$ with $B_1\in AC$. If
+$AA_1\cap BB_1=\{H\}$, prove $CH\perp AB$.
+
+\par\noindent\textbf{Short answer.}\enspace Apply Problem 1.19(a) with $D=H$:
+$\overrightarrow{HC}\cdot\overrightarrow{AB}=0$.
+
+\Needspace{16\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.30}
+First use $\vec a\cdot\vec b=\|\vec a\|\|\vec b\|\cos(\pi/3)$.
+Then compute $\vec v^2$, $\vec w^2$, $\vec v\cdot\vec w$.
+The scalar projection length is $|\vec v\cdot\vec w|/\|\vec v\|$;
+the parallelogram area is $\|\vec v\times\vec w\|$.
+
+\exercise[Proposed]{1.30}
+Let $\vec v=3\vec a+2\vec b$, $\vec w=2\vec a-\vec b$,
+$\|\vec a\|=2$, $\|\vec b\|=3$, and
+$\angle(\vec a,\vec b)=\pi/3$.
+\begin{enumerate}
+\item Determine the angle between $\vec v$ and $\vec w$.
+\item Find the projection of $\vec w$ onto $\vec v$.
+\item Find the area of the parallelogram with edges $\vec v,\vec w$.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\enspace $(\mathrm a)\ \arccos\bigl(3/(2\sqrt{39})\bigr)$;
+$(\mathrm b)\ \sqrt3/2$ (scalar projection) or $\vec v/12$
+(vector projection); $(\mathrm c)\ 21\sqrt3$.
+
+\Needspace{17\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.31}
+The parallelogram diagonals are $\vec a+\vec b$ and
+$\vec a-\vec b$. Compute their norms and dot product using
+$\vec m\cdot\vec n=0$. The area is $\|\vec a\times\vec b\|$.
+
+\exercise[Proposed]{1.31}
+Let $\vec a=\vec m+2\vec n$, $\vec b=\vec m-3\vec n$,
+$\|\vec m\|=5$, $\|\vec n\|=3$, and
+$\angle(\vec n,\vec m)=\pi/2$.
+\begin{enumerate}
+\item Find the lengths of both parallelogram diagonals.
+\item Find the angle between those diagonals.
+\item Find the parallelogram area.
+\end{enumerate}
+
+\par\noindent\textbf{Short answer.}\enspace $(\mathrm a)\ \sqrt{109},15$;
+$(\mathrm b)\ \arccos(-3/\sqrt{109})$ for oriented diagonals
+($\arccos(3/\sqrt{109})$ for their unoriented lines);
+$(\mathrm c)\ 75$.
+
+\Needspace{13\baselineskip}
+\subsection*{Preliminary Theory for Problem 1.32}
+Apply $\vec x\times(\vec y\times\vec z)
+=\vec y(\vec x\cdot\vec z)-\vec z(\vec x\cdot\vec y)$
+to each of the three terms. The coefficients of $\vec a,\vec b,\vec c$
+then cancel pairwise.
+
+\exercise[Proposed]{1.32}
+Prove Jacobi's identity
+\[
+\vec a\times(\vec b\times\vec c)
++\vec c\times(\vec a\times\vec b)
++\vec b\times(\vec c\times\vec a)=\vec0
+\]
+for any vectors $\vec a,\vec b,\vec c$.
+
+\par\noindent\textbf{Short answer.}\enspace By the vector triple-product formula, the coefficients
+of $\vec a,\vec b,\vec c$ cancel pairwise; the sum is $\vec0$.
+
+\ifshowsolutions
+\clearpage
+\section*{Solutions to the worked problems}
+
+\answer{1.1}
+Writing $\vec v=\alpha\vec a+\beta\vec b+\gamma\vec c$ and
+matching components gives an equivalent chain of systems:
+\[
+\begin{cases}\alpha+\beta+2\gamma=1,\\2\alpha-\gamma=3,\\2\beta+\gamma=-5\end{cases}
+\sim
+\begin{cases}\beta=-\alpha-1,\\\gamma=2\alpha-3,\\\alpha+\beta+2\gamma=1\end{cases}
+\sim
+\begin{cases}4\alpha=8,\\\beta=-\alpha-1,\\\gamma=2\alpha-3\end{cases}
+\sim
+\begin{cases}\alpha=2,\\\beta=-3,\\\gamma=1.\end{cases}
+\]
+Hence $\boxed{\vec v=2\vec a-3\vec b+\vec c}$.
+
+\answer{1.2}
+In coordinates, $\vec a=(2,-3,1)$, $\vec b=(0,1,-2)$ and
+$\vec c=(1,-1,2)$.
+\begin{enumerate}
+\item $\vec a+\vec b=(2,-3,1)+(0,1,-2)=\boxed{(2,-2,-1)}$.
+\item $\|\vec c\|=\sqrt{1^2+(-1)^2+2^2}=\boxed{\sqrt6}$.
+\item $\vec b\cdot\vec c=0-1-4=\boxed{-5}$.
+\item Expanding the cross-product determinant,
+\[
+\vec a\times\vec b=
+\begin{vmatrix}\vec i&\vec j&\vec k\\2&-3&1\\0&1&-2\end{vmatrix}
+=\boxed{5\vec i+4\vec j+2\vec k}.
+\]
+\item $\vec a\cdot\vec b=-5$, $\|\vec a\|=\sqrt{14}$ and
+$\|\vec b\|=\sqrt5$. Thus
+$\boxed{\theta=\arccos(-5/\sqrt{70})}$.
+\item $\vec b+\vec c=(1,0,0)$, so
+$\vec a\cdot(\vec b+\vec c)=\vec a\cdot(1,0,0)=\boxed2$.
+\item $(\vec a\times\vec b)\cdot\vec c
+=(5,4,2)\cdot(1,-1,2)=5-4+4=\boxed5$.
+\item The \emph{length} of the projection in the course's convention is
+$|\vec a\cdot\vec b|/\|\vec b\|=5/\sqrt5=\boxed{\sqrt5}$.
+For clarity, the signed scalar component is $-\sqrt5$, and the
+vector projection is
+$\frac{\vec a\cdot\vec b}{\|\vec b\|^2}\vec b
+=-\vec b=(0,-1,2)$.
+\end{enumerate}
+
+\answer{1.3}
+First calculate the displacement vectors:
+\[
+\begin{aligned}
+\overrightarrow{AB}&=(4,-1,3), &\overrightarrow{AC}&=(0,-1,4),\\
+\overrightarrow{BC}&=(-4,0,1), &\overrightarrow{BD}&=(-6,1,0),\\
+\overrightarrow{CD}&=(-2,1,-1), &\overrightarrow{AD}&=(-2,0,3).
+\end{aligned}
+\]
+\begin{enumerate}
+\item The cross product is
+$\overrightarrow{AB}\times\overrightarrow{AC}=(-1,-16,-4)$.
+Therefore $[ABC]=\frac12\sqrt{1+256+16}=\boxed{\sqrt{273}/2}$.
+\item The \emph{specified point is $D$}:
+$\overrightarrow{BD}\times\overrightarrow{BC}=(1,6,4)$.
+Thus $\boxed{d(D,BC)=\sqrt{53}/\sqrt{17}}$.
+\item $\overrightarrow{AB}\cdot\overrightarrow{CD}=-12$,
+$\|\overrightarrow{AB}\|=\sqrt{26}$ and
+$\|\overrightarrow{CD}\|=\sqrt6$. Hence
+$\boxed{\theta=\arccos(-6/\sqrt{39})}$.
+\item The scalar triple product is
+\[\det(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})=-10.\]
+Consequently $\boxed{V_{ABCD}=|-10|/6=5/3}$.
+\item As $V_{ABCD}=\frac13[ABC]h$,
+$h=\frac{3(5/3)}{\sqrt{273}/2}=\boxed{10/\sqrt{273}}$.
+\end{enumerate}
+
+\answer{1.4}
+The scalar triple product gives
+\[
+\vec u,\vec v,\vec w\text{ coplanar}
+\iff\begin{vmatrix}1&-\lambda&3\\\lambda&-1&1\\3&1&-1\end{vmatrix}=0
+\iff 9-\lambda^2=0
+\iff\boxed{\lambda\in\{-3,3\}}.
+\]
+
+\answer{1.5}
+\[
+\vec a\perp\vec b
+\iff(1,2\lambda,1-\lambda)\cdot(3-\lambda,1,2)=0
+\iff3-\lambda+2\lambda+2-2\lambda=0
+\iff\boxed{\lambda=5}.
+\]
+
+\answer{1.6}
+Put $s=\vec u\cdot\vec v$. Expanding the given orthogonality,
+\[
+0=(2\vec u+\vec v)\cdot(3\vec u-2\vec v)
+=6\|\vec u\|^2-s-2\|\vec v\|^2
+=24-s-32=-8-s.
+\]
+Thus $s=-8$ and $\cos\theta=-8/(2\cdot4)=-1$;
+$\boxed{\theta=\pi}$.
+
+\answer{1.7}
+Because $\vec p\cdot\vec q=3\cdot2\cos(\pi/3)=3$, the
+oriented diagonals are
+$\vec d_1=\vec a+\vec b=6\vec p-\vec q$ and
+$\vec d_2=\vec a-\vec b=4\vec p-5\vec q$.
+\begin{enumerate}
+\item
+\[
+\|\vec d_1\|^2=36(9)-12(3)+4=292,
+\qquad
+\|\vec d_2\|^2=16(9)-40(3)+25(4)=124.
+\]
+Hence their lengths are $\boxed{2\sqrt{73},\ 2\sqrt{31}}$.
+\item
+$\vec d_1\cdot\vec d_2=24(9)-34(3)+5(4)=134$,
+so $\boxed{\theta=\arccos\bigl(67/(2\sqrt{73\cdot31})\bigr)}$.
+\item By bilinearity and antisymmetry,
+$\vec a\times\vec b=(5\vec p-3\vec q)\times(\vec p+2\vec q)
+=13(\vec p\times\vec q)$. Therefore the \emph{parallelogram}
+area is
+$\boxed{13(3)(2)\sin(\pi/3)=39\sqrt3}$.
+\end{enumerate}
+
+\answer{1.8}
+$\|\vec a\|^2=144+9+16=169=\|\vec b\|^2=9+16+144$ and
+$\vec a\cdot\vec b=36+12-48=0$; the first two edges are
+perpendicular and both have length $13$. Their cross product is
+\[
+\vec a\times\vec b=
+\begin{vmatrix}\vec i&\vec j&\vec k\\12&3&-4\\3&4&12\end{vmatrix}
+=(52,-156,39)=13(4,-12,3).
+\]
+Thus both possible third-edge orientations are
+$\boxed{\vec c=\pm(4\vec i-12\vec j+3\vec k)}$.
+
+\clearpage
+\section*{Solutions to the proposed problems}
+
+\answer{1.9}
+Set $\vec v=\alpha\vec v_1+\beta\vec v_2+\gamma\vec v_3$.
+Equating components and substituting $\beta=3$ gives
+\[
+\begin{cases}3\alpha-\gamma=2,\\-\beta=-3,\\\alpha-\beta+3\gamma=-5\end{cases}
+\sim
+\begin{cases}3\alpha-\gamma=2,\\\beta=3,\\\alpha+3\gamma=-2\end{cases}
+\sim
+\begin{cases}\alpha=\frac25,\\\beta=3,\\\gamma=-\frac45.\end{cases}
+\]
+Hence $\boxed{\vec v=\tfrac25\vec v_1+3\vec v_2-\tfrac45\vec v_3}$.
+
+\answer{1.10}
+For $\vec v=\alpha\vec a+\beta\vec b+\gamma\vec c$,
+\[
+\begin{cases}2\alpha-\beta-\gamma=1,\\\alpha+\gamma=1,\\3\beta-\gamma=2\end{cases}
+\sim
+\begin{cases}3\alpha-\beta=2,\\\gamma=1-\alpha,\\3\beta-\gamma=2\end{cases}
+\sim
+\begin{cases}\beta=3\alpha-2,\\\gamma=1-\alpha,\\10\alpha=9\end{cases}
+\sim
+\begin{cases}\alpha=\frac9{10},\\\beta=\frac7{10},\\\gamma=\frac1{10}.\end{cases}
+\]
+Thus $\boxed{\vec v=(9\vec a+7\vec b+\vec c)/10}$.
+
+\answer{1.11}
+The columns of the basis matrix are $\vec a,\vec b,\vec c$ and
+\[
+\det\begin{pmatrix}2&-1&-1\\1&0&1\\0&3&-1\end{pmatrix}=-10\ne0.
+\]
+They therefore form a basis. Write
+$\vec d=\alpha\vec a+\beta\vec b+\gamma\vec c$ and equate components:
+\[
+\begin{cases}2\alpha-\beta-\gamma=2,\\\alpha+\gamma=1,\\3\beta-\gamma=1\end{cases}
+\sim
+\begin{cases}3\alpha-\beta=3,\\\gamma=1-\alpha,\\3\beta+\alpha=2\end{cases}
+\sim
+\begin{cases}\alpha=\frac{11}{10},\\\beta=\frac3{10},\\\gamma=-\frac1{10}.\end{cases}
+\]
+The coordinates of $\vec d$ in this basis are
+$\boxed{(11/10,\,3/10,\,-1/10)}$.
+
+\answer{1.12}
+Here $\overrightarrow{AB}=(1,2,-2)$,
+$\overrightarrow{BC}=(1,1,-6)$ and $\overrightarrow{AC}=(2,3,-8)$.
+\begin{enumerate}
+\item $\|\overrightarrow{AB}\|=\sqrt{1+4+4}=\boxed3$.
+\item $\overrightarrow{AB}\cdot\overrightarrow{BC}=1+2+12=\boxed{15}$.
+\item $\overrightarrow{AB}\times\overrightarrow{AC}=(-10,4,-1)$;
+$[ABC]=\frac12\sqrt{100+16+1}=\boxed{3\sqrt{13}/2}$.
+\end{enumerate}
+
+\answer{1.13}
+With $\vec u=(2,3,2)$, $\vec v=(-1,4,1)$ and $\vec w=(0,-2,2)$:
+\begin{enumerate}
+\item $\vec v+\vec w=(-1,4,1)+(0,-2,2)=\boxed{(-1,2,3)}$.
+\item $2\vec u-3\vec w=(4,6,4)-(0,-6,6)=\boxed{(4,12,-2)}$.
+\item $\vec u\cdot\vec v=-2+12+2=\boxed{12}$.
+\item $\|\vec v\|=\sqrt{1+16+1}=\boxed{3\sqrt2}$.
+\item $\vec u\times\vec w
+=\begin{vmatrix}\vec i&\vec j&\vec k\\2&3&2\\0&-2&2\end{vmatrix}
+=\boxed{(10,-4,-4)}$.
+\item $\vec u\times\vec v=(-5,-4,11)$; the area is
+$\boxed{\sqrt{25+16+121}=9\sqrt2}$.
+\item Dividing area by the base length gives
+$\boxed{h=9\sqrt2/(3\sqrt2)=3}$.
+\item $\vec w\cdot(\vec u\times\vec v)
+=(0,-2,2)\cdot(-5,-4,11)=30$, hence
+$\boxed{V=30/6=5}$.
+\end{enumerate}
+
+\answer{1.14}
+$\overrightarrow{AB}=(1,0,4)$, $\overrightarrow{AC}=(2,0,-1)$,
+$\overrightarrow{AD}=(3,-2,3)$ and $\overrightarrow{CD}=(1,-2,4)$.
+Their base cross product is
+$\overrightarrow{AB}\times\overrightarrow{AC}=(0,9,0)$.
+\begin{enumerate}
+\item The triple product is $(0,9,0)\cdot(3,-2,3)=-18$;
+$\boxed{V=18/6=3}$.
+\item The plane $ABC$ is $y=1$. Hence
+$\boxed{d(D,ABC)=|-1-1|=2}$; equivalently $18/\|(0,9,0)\|=2$.
+\item The dot product is $\overrightarrow{AB}\cdot\overrightarrow{CD}=17$;
+their lengths are $\sqrt{17}$ and $\sqrt{21}$. Thus
+$\boxed{\theta=\arccos(17/\sqrt{17\cdot21})}$.
+\end{enumerate}
+
+\answer{1.15}
+\[
+0=\vec a\cdot\vec b=2(2+3\lambda)+3\lambda
+-2(2\lambda-3)=10+5\lambda
+\iff\boxed{\lambda=-2}.
+\]
+
+\answer{1.16}
+By bilinearity,
+\[
+0=(3\vec a+5\vec b)\cdot(\vec a-2\vec b)
+=3\|\vec a\|^2-\vec a\cdot\vec b-10\|\vec b\|^2
+=48-\vec a\cdot\vec b-40.
+\]
+Consequently $\vec a\cdot\vec b=8=\|\vec a\|\|\vec b\|$, so
+$\boxed{\theta=0}$.
+
+\answer{1.17}
+$\|\vec a\|^2=36+4+9=49=9+36+4=\|\vec b\|^2$ and
+$\vec a\cdot\vec b=-18+12+6=0$. Their common length is $7$,
+and
+\[
+\vec a\times\vec b
+=\begin{vmatrix}\vec i&\vec j&\vec k\\6&2&-3\\-3&6&-2\end{vmatrix}
+=(14,21,42).
+\]
+The possible third edges are
+$\boxed{\vec c=\pm(2\vec i+3\vec j+6\vec k)}$.
+
+\answer{1.18}
+First $\vec b+\vec c=(-1,2,0)$ and $\vec b\times\vec c=(4,2,3)$.
+\begin{enumerate}
+\item $\vec a\cdot(\vec b+\vec c)=(2,3,1)\cdot(-1,2,0)
+=\boxed4$.
+\item $\vec a\times(\vec b+\vec c)
+=(2,3,1)\times(-1,2,0)=\boxed{(-2,-1,7)}$.
+\item $\vec a\cdot(\vec b\times\vec c)
+=(2,3,1)\cdot(4,2,3)=\boxed{17}$.
+\item $\vec a\times(\vec b\times\vec c)
+=(2,3,1)\times(4,2,3)=\boxed{(7,-2,-8)}$.
+\end{enumerate}
+
+\answer{1.19}
+Let $\vec a,\vec b,\vec c,\vec d$ be the position vectors of the points.
+Then
+\[
+\begin{aligned}
+&\overrightarrow{DA}\cdot\overrightarrow{BC}
++\overrightarrow{DB}\cdot\overrightarrow{CA}
++\overrightarrow{DC}\cdot\overrightarrow{AB}\\
+&=(\vec a-\vec d)\cdot(\vec c-\vec b)
++(\vec b-\vec d)\cdot(\vec a-\vec c)
++(\vec c-\vec d)\cdot(\vec b-\vec a)=0,
+\end{aligned}
+\]
+since each pair of terms cancels (including those involving $\vec d$).
+If the first two dot products vanish by the two given
+perpendicularities, the identity forces the third to vanish, which is
+$\overrightarrow{DC}\perp\overrightarrow{AB}$.
+
+\answer{1.20}
+Let $\vec g=(\vec a+\vec b+\vec c)/3$.
+\begin{enumerate}
+\item
+$\overrightarrow{AG}+\overrightarrow{BG}+\overrightarrow{CG}
+=(\vec g-\vec a)+(\vec g-\vec b)+(\vec g-\vec c)
+=3\vec g-(\vec a+\vec b+\vec c)=\vec0$.
+\item For any $M$ with position vector $\vec m$,
+$\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}
+=\vec a+\vec b+\vec c-3\vec m
+=3(\vec g-\vec m)=3\overrightarrow{MG}$.
+\end{enumerate}
+
+\answer{1.21}
+For nonzero vectors at angle $\theta$,
+\[
+\begin{aligned}
+\|\vec a\times\vec b\|^2+(\vec a\cdot\vec b)^2
+&=\|\vec a\|^2\|\vec b\|^2\sin^2\theta
++\|\vec a\|^2\|\vec b\|^2\cos^2\theta\\
+&=\|\vec a\|^2\|\vec b\|^2.
+\end{aligned}
+\]
+If one vector is zero, both sides are zero as well.
+
+\answer{1.22}
+Write $\vec w=(x,y,z)$. The conditions give
+$z=0$, $x/3=\cos45^\circ=1/\sqrt2$, and
+$x^2+y^2=9$. Consequently
+$x=3/\sqrt2$ and $y^2=9/2$; there are \emph{two} solutions:
+$\boxed{\vec w=(3/\sqrt2,\,\pm3/\sqrt2,\,0)}$.
+
+\answer{1.23}
+\begin{enumerate}
+\item $\|\vec v\|=1$ and $\vec v\cdot\vec i=-\sqrt3/2$.
+The angle with the \emph{positive} $Ox$ direction is
+$\boxed{5\pi/6}$. If ``angle with the axis'' means the smaller
+unoriented angle with either direction of the line $Ox$, it is $\pi/6$.
+\item $\overrightarrow{AB}=(-1,0,1)$ and
+$\overrightarrow{AC}=(0,-1,1)$. Thus
+$\cos\theta=1/(\sqrt2\sqrt2)=1/2$, so $\boxed{\theta=\pi/3}$.
+\end{enumerate}
+
+\answer{1.24}
+$\vec v=(3,-1,2)$ and $\vec u=(0,1,-2)$, so
+$\vec v\times\vec u=(0,6,3)$.
+The parallelogram area is $\sqrt{0+36+9}=3\sqrt5$,
+while its chosen base has length $\|\vec v\|=\sqrt{14}$.
+Therefore $\boxed{h=3\sqrt5/\sqrt{14}}$.
+
+\answer{1.25}
+For $\vec a=(3,-1,2)$, $\vec b=(0,1,-2)$ and $\vec c=(0,1,4)$,
+$\vec a\times\vec b=(0,6,3)$.
+The base area is $3\sqrt5$, and the parallelepiped volume is
+$|\vec c\cdot(\vec a\times\vec b)|=|(0,1,4)\cdot(0,6,3)|=18$.
+Hence $\boxed{h=18/(3\sqrt5)=6/\sqrt5}$.
+
+\answer{1.26}
+The inner cross product and then the outer one give
+\[
+\vec b\times\vec c=(0,1,2)\times(3,0,-1)=(-1,6,-3),
+\]
+\[
+\vec a\times(\vec b\times\vec c)
+=(3,-1,\alpha)\times(-1,6,-3)
+=(3-6\alpha,\,9-\alpha,\,17).
+\]
+Parallelism to $yOz$ means $3-6\alpha=0$, so
+$\boxed{\alpha=1/2}$.
+
+\answer{1.27}
+Compute each cross product in order:
+\[
+\vec b\times\vec c=(2,-1,\lambda)\times(1,-2,1)
+=(2\lambda-1,\,\lambda-2,\,-3),
+\]
+\[
+\vec a\times(\vec b\times\vec c)
+=(1,1,2)\times(2\lambda-1,\lambda-2,-3)
+=(1-2\lambda,\,4\lambda+1,\,-\lambda-1).
+\]
+Parallelism to $xOy$ requires $-\lambda-1=0$; hence
+$\boxed{\lambda=-1}$.
+
+\answer{1.28}
+\[
+\det(\vec a,\vec b,\vec c)
+=\begin{vmatrix}1&-m&3\\m&-1&1\\3&1&-1\end{vmatrix}
+=9-m^2.
+\]
+Coplanarity is equivalent to $9-m^2=0$, giving
+$\boxed{m=\pm3}$. For $m=1$, the parallelepiped volume is
+$\boxed{|9-1|=8}$.
+
+\answer{1.29}
+Apply the identity from Problem 1.19(a) to $D=H$:
+\[
+\overrightarrow{HA}\cdot\overrightarrow{BC}
++\overrightarrow{HB}\cdot\overrightarrow{CA}
++\overrightarrow{HC}\cdot\overrightarrow{AB}=0.
+\]
+The first two terms are zero because $H$ belongs to the respective
+altitudes $AA_1$ and $BB_1$. Therefore
+$\overrightarrow{HC}\cdot\overrightarrow{AB}=0$, proving
+$CH\perp AB$.
+
+\answer{1.30}
+From the given angle,
+$\vec a\cdot\vec b=2\cdot3\cos(\pi/3)=3$.
+Expand with $\vec v=3\vec a+2\vec b$, $\vec w=2\vec a-\vec b$:
+\[
+\|\vec v\|^2=9(4)+12(3)+4(9)=108,\qquad
+\|\vec w\|^2=4(4)-4(3)+9=13,
+\quad \vec v\cdot\vec w=9.
+\]
+\begin{enumerate}
+\item $\boxed{\theta=\arccos\bigl(9/\sqrt{108\cdot13}\bigr)
+=\arccos\bigl(3/(2\sqrt{39})\bigr)}$.
+\item The scalar projection length of $\vec w$ onto $\vec v$ is
+$\boxed{9/\sqrt{108}=\sqrt3/2}$. Its vector projection, if required,
+is $\frac{\vec w\cdot\vec v}{\|\vec v\|^2}\vec v
+=\boxed{\vec v/12}$.
+\item Since
+$\vec v\times\vec w=(3\cdot(-1)-2\cdot2)(\vec a\times\vec b)
+=-7(\vec a\times\vec b)$ and
+$\|\vec a\times\vec b\|=2\cdot3\sin(\pi/3)=3\sqrt3$,
+the area is $\boxed{21\sqrt3}$.
+\end{enumerate}
+
+\answer{1.31}
+$\vec m\cdot\vec n=0$ and the two oriented diagonals are
+$\vec d_1=\vec a+\vec b=2\vec m-\vec n$ and
+$\vec d_2=\vec a-\vec b=5\vec n$.
+\begin{enumerate}
+\item $\|\vec d_1\|^2=4(25)+9=109$ and
+$\|\vec d_2\|^2=25(9)=225$. Their lengths are
+$\boxed{\sqrt{109},\ 15}$.
+\item $\vec d_1\cdot\vec d_2=-5\|\vec n\|^2=-45$,
+so $\boxed{\theta=\arccos(-3/\sqrt{109})}$ for the chosen diagonal
+directions. The smaller angle between the undirected diagonal lines
+is $\arccos(3/\sqrt{109})$.
+\item $\vec a\times\vec b
+=(\vec m+2\vec n)\times(\vec m-3\vec n)
+=-5\vec m\times\vec n$; as $\vec m\perp\vec n$,
+the parallelogram area is $\boxed{5\cdot5\cdot3=75}$.
+\end{enumerate}
+
+\answer{1.32}
+Expanding each triple vector product by Gibbs' formula yields
+\[
+\begin{aligned}
+\vec a\times(\vec b\times\vec c)
+  &=(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c,\\
+\vec c\times(\vec a\times\vec b)
+  &=(\vec c\cdot\vec b)\vec a-(\vec c\cdot\vec a)\vec b,\\
+\vec b\times(\vec c\times\vec a)
+  &=(\vec b\cdot\vec a)\vec c-(\vec b\cdot\vec c)\vec a.
+\end{aligned}
+\]
+Add the three displayed expressions; by symmetry of the dot product,
+the coefficients of $\vec a$, $\vec b$ and $\vec c$ cancel in pairs.
+The result is $\vec0$, as required.
+\fi

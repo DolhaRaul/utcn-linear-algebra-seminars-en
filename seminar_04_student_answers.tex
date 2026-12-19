@@ -1,0 +1,628 @@
+\chapter{Orthogonal Projections and Distances in Space}
+
+% I.n: Seminar4_1.jpeg; II.n: Seminar4_2.jpeg. Source numbers retained.
+% I.10(b) uses the unnumbered second pair at the bottom of the first image.
+
+\section*{Worked problems}
+
+\par\addvspace{8pt}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Preliminary Theory for Problem I.7}
+For $P:\mathbf n\cdot X+d=0$, $\mathbf n\ne\mathbf0$, the orthogonal foot of
+$M$ and its reflection in $P$ are
+\[
+H=M-\frac{\mathbf n\cdot M+d}{\|\mathbf n\|^2}\mathbf n,
+\qquad M'=2H-M.
+\]
+The segment $MM'$ is normal to $P$, and $H$ is its midpoint. Check that
+$H\in P$ and $M-H$ is parallel to $\mathbf n$.
+
+\exercise[Worked problem]{I.7}
+Determine the point symmetric to $M(1,1,1)$ with respect to
+\[
+P:\quad x+y-2z-6=0.
+\]
+\par\noindent\textbf{R:} $M'=(3,3,-3)$.
+\end{minipage}
+\par\medskip
+
+\par\addvspace{8pt}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Preliminary Theory for Problem I.8}
+For $d:X=Q+t\mathbf v$, the orthogonal projection $H=Q+t_0\mathbf v$ of
+$M$ satisfies $(M-H)\cdot\mathbf v=0$. Hence
+\[
+t_0=\frac{(M-Q)\cdot\mathbf v}{\|\mathbf v\|^2}.
+\]
+The result is a point. Verify both $H\in d$ and $(M-H)\perp\mathbf v$.
+
+\exercise[Worked problem]{I.8}
+Determine the orthogonal projection of $M(-1,-1,2)$ onto
+\[
+d:\quad\begin{cases}x=t+2,\\y=2t-1,\\z=3t+1,\end{cases}\quad t\in\R.
+\]
+\par\noindent\textbf{R:} $H=(2,-1,1)$.
+\end{minipage}
+\par\medskip
+
+\par\addvspace{8pt}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Preliminary Theory for Problem I.9}
+Orthogonal projection onto $P:\mathbf n\cdot X+d=0$ maps a point $A$ and
+a direction $\mathbf v$ to
+\[
+A'=A-\frac{\mathbf n\cdot A+d}{\|\mathbf n\|^2}\mathbf n,
+\qquad
+\mathbf v'=\mathbf v-\frac{\mathbf v\cdot\mathbf n}{\|\mathbf n\|^2}\mathbf n.
+\]
+If $\mathbf v'\ne\mathbf0$, the projected line is $X=A'+t\mathbf v'$.
+An intersection point of the original line with $P$ is fixed by projection
+and can replace $A'$. If $\mathbf v'=\mathbf0$, the image is a single point.
+
+\exercise[Worked problem]{I.9}
+Write the equations of the orthogonal projection of
+\[
+d:\quad\frac{x-3}{2}=\frac{y+1}{-2}=z-3
+\]
+onto the plane $P:\ x-3y+z+9=0$.
+\par\noindent\textbf{R:} $d':\ (x,y,z)=(-1,3,1)+s(13,5,2)$, $s\in\R$.
+\end{minipage}
+\par\medskip
+
+\par\addvspace{8pt}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Preliminary Theory for Problem I.10}
+Let $d_1:X=P_1+t\mathbf u$, $d_2:X=P_2+s\mathbf v$, and
+$\mathbf w=P_2-P_1$. If $\mathbf n=\mathbf u\times\mathbf v\ne\mathbf0$,
+the lines are skew exactly when $\mathbf w\cdot\mathbf n\ne0$, and
+\[
+\operatorname{dist}(d_1,d_2)=\frac{|\mathbf w\cdot\mathbf n|}{\|\mathbf n\|}.
+\]
+For the common perpendicular, find $A=P_1+t\mathbf u$ and $B=P_2+s\mathbf v$
+such that $(B-A)\cdot\mathbf u=(B-A)\cdot\mathbf v=0$.
+Then its equation is $X=A+r\mathbf n$, $r\in\R$.
+
+\exercise[Worked problem]{I.10}
+For each of the following pairs, prove that the lines are skew, compute their
+distance, and write the equations of their common perpendicular.
+\begin{enumerate}
+\item
+\[
+d_1:\ \begin{cases}x=3t-7,\\y=-2t+4,\\z=3t+4,\end{cases}\ t\in\R,
+\qquad
+d_2:\ x-1=\frac{y+3}{2}=\frac{z+12}{-1}.
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=8mm]
+\item Prove that $d_1,d_2$ are skew.
+\par\noindent\textbf{R:} Skew.
+\item Compute $\operatorname{dist}(d_1,d_2)$.
+\par\noindent\textbf{R:} $101/\sqrt{29}$.
+\item Determine their common perpendicular $\ell$.
+\par\noindent\textbf{R:} $\ell:\ (x,y,z)=\dfrac1{29}(-218,126,101)+r(-2,3,4)$, $r\in\R$.
+\end{enumerate}
+\end{enumerate}
+
+\end{minipage}
+\par\medskip
+
+\Needspace{18\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+
+\begin{enumerate}[start=2]
+\item
+\[
+d_1:\ \frac{x-1}{2}=y+2=\frac{z-2}{-1},
+\qquad
+d_2:\ \begin{cases}x=2,\\y=2t-1,\\z=t+1,\end{cases}\ t\in\R.
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=8mm]
+\item Prove that $d_1,d_2$ are skew.
+\par\noindent\textbf{R:} Skew.
+\item Compute $\operatorname{dist}(d_1,d_2)$.
+\par\noindent\textbf{R:} $3/\sqrt{29}$.
+\item Determine their common perpendicular $\ell$.
+\par\noindent\textbf{R:} $\ell:\ (x,y,z)=\dfrac1{29}(67,-39,39)+r(3,-2,4)$, $r\in\R$.
+\end{enumerate}
+\end{enumerate}
+\end{minipage}
+\par\medskip
+
+\par\addvspace{8pt}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Preliminary Theory for Problem II.2}
+For $d:X=Q+t\mathbf v$ and $P:\mathbf n\cdot X+d_0=0$, first impose
+$\mathbf n\cdot\mathbf v=0$. If $Q\notin P$, the line is strictly parallel
+to the plane. Its distance is the point--plane distance
+\[
+\operatorname{dist}(d,P)=\operatorname{dist}(Q,P)
+=\frac{|\mathbf n\cdot Q+d_0|}{\|\mathbf n\|}.
+\]
+The value is independent of the chosen point on the parallel line.
+
+\exercise[Worked problem]{II.2}
+Let
+\[
+P:\ (\lambda-1)x-y+3z-5=0,
+\qquad
+d:\ \begin{cases}x=2t-1,\\y=-t+2,\\z=t-2,\end{cases}\ t\in\R.
+\]
+\begin{enumerate}
+\item Determine $\lambda\in\R$ such that $d$ is parallel to $P$.
+\par\noindent\textbf{R:} $\lambda=-1$; the line is strictly parallel to the plane.
+\item For this value, compute $\operatorname{dist}(d,P)$ by evaluating the
+distance from a point of $d$ to $P$.
+\par\noindent\textbf{R:} $\operatorname{dist}(d,P)=11/\sqrt{14}$.
+\end{enumerate}
+\end{minipage}
+\par\medskip
+
+\par\addvspace{8pt}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Preliminary Theory for Problem II.6(c)}
+For a point $A$ and a line $d:X=Q+t\mathbf v$, the cross-product formula is
+\[
+\operatorname{dist}(A,d)=\frac{\|\mathbf v\times(A-Q)\|}{\|\mathbf v\|}.
+\]
+The numerator is the parallelogram area; dividing by the base length gives
+the perpendicular height. Use a point $Q$ actually lying on $d$.
+
+\exercise[Worked problem]{II.6(c)}
+Compute the distance from $A(1,-2,4)$ to
+\[
+d_1:\quad\frac{x-1}{2}=\frac{y-2}{2}=\frac{z+1}{-1}.
+\]
+\par\noindent\textbf{R:} $\operatorname{dist}(A,d_1)=10\sqrt2/3$.
+\end{minipage}
+\par\medskip
+
+\clearpage
+\section*{Proposed problems}
+
+\par\addvspace{8pt}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Preliminary Theory for Problem II.5}
+A line $X=Q+t\mathbf v$ lies in $P:\mathbf n\cdot X+d=0$ exactly when
+$\mathbf n\cdot Q+d=0$ and $\mathbf n\cdot\mathbf v=0$.
+These are independent conditions on a fixed point and the direction.
+Use parametric equations if a direction component vanishes; never divide by zero.
+
+\exercise[Proposed]{II.5}
+Determine $\alpha,\beta\in\R$ such that the line
+\[
+d:\quad\frac{x-\beta}{1}=\frac{y-1}{4}=\frac{z+2}{\alpha-1}
+\]
+is contained in $P:\ 2x-3y+5z+13=0$.
+\par\noindent\textbf{R:} $\alpha=3$, $\beta=0$.
+\end{minipage}
+\par\medskip
+
+\par\addvspace{8pt}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Preliminary Theory for Problem II.7}
+Parallel lines have proportional nonzero direction vectors. Check whether their
+fixed-point displacement is also parallel to that direction: if so, they coincide.
+For distinct parallel lines, choose $Q\in d_2$ and compute
+\[
+\operatorname{dist}(d_1,d_2)=\operatorname{dist}(Q,d_1)
+=\frac{\|\mathbf v\times(Q-P)\|}{\|\mathbf v\|},\quad P\in d_1.
+\]
+The skew-line triple-product ratio cannot be used when the direction cross product vanishes.
+
+\exercise[Proposed]{II.7}
+Prove that the lines
+\[
+d_1:\quad\frac{x-3}{2}=\frac{y-4}{-1}=z-5,
+\qquad
+d_2:\quad\begin{cases}x=3-2t,\\y=t+1,\\z=1-t,\end{cases}\quad t\in\R
+\]
+are parallel and compute their distance.
+\par\noindent\textbf{R:} Distinct parallel lines; $\operatorname{dist}(d_1,d_2)=\sqrt{149/6}$.
+\end{minipage}
+\par\medskip
+
+\clearpage
+\section*{Solutions to the worked problems}
+
+\answer{I.7}
+The normal is $\mathbf n=(1,1,-2)$. Compute the two scalars in the foot formula:
+\[
+\|\mathbf n\|^2=1^2+1^2+(-2)^2=6,
+\qquad \mathbf n\cdot M-6=1+1-2-6=-6.
+\]
+Then
+\begin{align*}
+H&=(1,1,1)-\frac{-6}{6}(1,1,-2)\\
+ &=(1,1,1)+(1,1,-2)\\
+ &=(2,2,-1).
+\end{align*}
+Reflection uses the midpoint relation $M'=2H-M$:
+\begin{align*}
+M'&=2(2,2,-1)-(1,1,1)\\
+  &=(4-1,4-1,-2-1)\\
+  &=\boxed{(3,3,-3)}.
+\end{align*}
+\textbf{Checks.} The foot lies in the plane because
+$2+2-2(-1)-6=0$. Moreover
+\[
+M-H=(-1,-1,2)=-\mathbf n,
+\qquad M'-H=(1,1,-2)=\mathbf n.
+\]
+Thus the two points are on opposite sides at equal distances along the normal.
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.85]
+\filldraw[fill=blue!8,draw=blue!50] (-1.4,-0.25)--(0.8,-0.25)--(1.4,0.35)--(-0.8,0.35)--cycle;
+\draw[thick] (0,-1.4)--(0,1.6);
+\fill (0,-1.4) circle (2pt) node[right] {$M$};
+\fill (0,0) circle (2pt) node[right] {$H$};
+\fill (0,1.4) circle (2pt) node[right] {$M'$};
+\draw (-0.08,-0.7)--(0.08,-0.7);
+\draw (-0.08,0.7)--(0.08,0.7);
+\node at (-0.9,0.05) {$P$};
+\node[font=\small] at (0,-1.95) {Reflection across a plane (schematic).};
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\answer{I.8}
+Write $Q=(2,-1,1)$ and $\mathbf v=(1,2,3)$.
+A point on the line is $H(t)=(2+t,-1+2t,1+3t)$, so
+\[
+M-H(t)=(-3-t,-2t,1-3t).
+\]
+Use the defining perpendicularity condition:
+\begin{align*}
+(M-H(t))\cdot\mathbf v=0
+&\quad\Longleftrightarrow\quad (-3-t)+2(-2t)+3(1-3t)=0\\
+&\quad\Longleftrightarrow\quad -3-t-4t+3-9t=0\\
+&\quad\Longleftrightarrow\quad -14t=0\\
+&\quad\Longleftrightarrow\quad t=0.
+\end{align*}
+Substitute this parameter in all three coordinates:
+\[
+H=(2+0,-1+2\cdot0,1+3\cdot0)=\boxed{(2,-1,1)}.
+\]
+\textbf{Checks.} $t=0$ proves membership. Also
+\[
+M-H=(-3,0,1),\qquad (-3,0,1)\cdot(1,2,3)=-3+0+3=0.
+\]
+The projection formula gives the same parameter since
+$(M-Q)\cdot\mathbf v=0$ and $\|\mathbf v\|^2=14$.
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.9]
+\draw[thick,->] (-2,0)--(2.4,0) node[right] {$d$};
+\fill (0,0) circle (2pt) node[below] {$H$};
+\fill (0,1.8) circle (2pt) node[right] {$M$};
+\draw[dashed] (0,0)--(0,1.8);
+\draw (0.18,0)--(0.18,0.18)--(0,0.18);
+\node[font=\small] at (0,-0.7) {The perpendicular foot on a line (schematic).};
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\answer{I.9}
+The original line is
+\[
+(x,y,z)=(3,-1,3)+t(2,-2,1),\qquad t\in\R.
+\]
+The plane normal is $\mathbf n=(1,-3,1)$, with $\|\mathbf n\|^2=1+9+1=11$.
+
+\textbf{1. Find a fixed point of the projection.}
+Substitute the original line in the plane equation:
+\begin{align*}
+(3+2t)-3(-1-2t)+(3+t)+9=0
+&\quad\Longleftrightarrow\quad 3+2t+3+6t+3+t+9=0\\
+&\quad\Longleftrightarrow\quad 18+9t=0\\
+&\quad\Longleftrightarrow\quad t=-2.
+\end{align*}
+Thus the intersection point is
+\[
+J=(3-4,-1+4,3-2)=(-1,3,1).
+\]
+Since $J\in P$, its projection is $J$ itself.
+
+\textbf{2. Project the direction.}
+With $\mathbf v=(2,-2,1)$, compute
+\[
+\mathbf v\cdot\mathbf n=2+6+1=9.
+\]
+Therefore
+\begin{align*}
+\mathbf v'&=(2,-2,1)-\frac9{11}(1,-3,1)\\
+&=\left(\frac{22-9}{11},\frac{-22+27}{11},\frac{11-9}{11}\right)\\
+&=\frac1{11}(13,5,2)\ne\mathbf0.
+\end{align*}
+Any nonzero multiple is an equivalent direction. Use $(13,5,2)$ to obtain
+\[
+\boxed{d':\ (x,y,z)=(-1,3,1)+s(13,5,2),\quad s\in\R}.
+\]
+The symmetric equation is
+\[
+\boxed{\frac{x+1}{13}=\frac{y-3}{5}=\frac{z-1}{2}}.
+\]
+\textbf{Checks.} At $J$, $-1-9+1+9=0$. The direction lies in the plane
+since $13-3\cdot5+2=0$.
+Moreover $\mathbf v-\mathbf v'=\frac9{11}\mathbf n$, so the displacement
+removed from the direction is normal to $P$, as required for orthogonal projection.
+
+\clearpage
+\answer{I.10}
+\textbf{(a) First pair.}
+Use independent parameters for the two lines:
+\[
+P_1=(-7,4,4),\quad \mathbf u=(3,-2,3),\qquad
+P_2=(1,-3,-12),\quad \mathbf v=(1,2,-1).
+\]
+The displacement between the fixed points is
+\[
+\mathbf w=P_2-P_1=(1+7,-3-4,-12-4)=(8,-7,-16).
+\]
+
+\textbf{(i) Skewness.} Compute the cross product component by component:
+\begin{align*}
+\mathbf u\times\mathbf v
+&=\bigl((-2)(-1)-3\cdot2,\ 3\cdot1-3(-1),\ 3\cdot2-(-2)1\bigr)\\
+&=(2-6,3+3,6+2)\\
+&=(-4,6,8)=2(-2,3,4).
+\end{align*}
+Take the simpler common normal $\mathbf n=(-2,3,4)$. It is nonzero, and
+\[
+\mathbf w\cdot\mathbf n=8(-2)+(-7)3+(-16)4=-16-21-64=-101\ne0.
+\]
+The nonzero triple product proves that the lines are not coplanar: they are skew.
+
+\textbf{(ii) Distance.} Scaling the cross product does not change the distance ratio.
+Since $\|\mathbf n\|=\sqrt{4+9+16}=\sqrt{29}$,
+\[
+\boxed{\operatorname{dist}(d_1,d_2)=\frac{|-101|}{\sqrt{29}}=\frac{101}{\sqrt{29}}}.
+\]
+
+\Needspace{20\baselineskip}
+\textbf{(iii) Common perpendicular.} Let
+\[
+A=P_1+t\mathbf u,\qquad B=P_2+s\mathbf v.
+\]
+Their displacement is
+\[
+B-A=(8+s-3t,-7+2s+2t,-16-s-3t).
+\]
+Taking its dot products with the directions gives
+\begin{align*}
+(B-A)\cdot\mathbf u
+&=3(8+s-3t)-2(-7+2s+2t)+3(-16-s-3t)\\
+&=24+3s-9t+14-4s-4t-48-3s-9t\\
+&=-10-22t-4s,\\
+(B-A)\cdot\mathbf v
+&=(8+s-3t)+2(-7+2s+2t)-(-16-s-3t)\\
+&=8+s-3t-14+4s+4t+16+s+3t\\
+&=10+4t+6s.
+\end{align*}
+Set both quantities equal to zero and divide the equations by their nonzero
+scalar factors. The resulting system is
+\[
+\begin{cases}11t+2s=-5,\\2t+3s=-5.\end{cases}
+\]
+Reduce its augmented matrix, showing the result after each operation:
+\[
+\begin{aligned}
+\left[\begin{array}{cc|c}11&2&-5\\2&3&-5\end{array}\right]
+&\overset{R_2\leftarrow11R_2}{\sim}
+\left[\begin{array}{cc|c}11&2&-5\\22&33&-55\end{array}\right]\\[7pt]
+&\overset{R_2\leftarrow R_2-2R_1}{\sim}
+\left[\begin{array}{cc|c}11&2&-5\\0&29&-45\end{array}\right]\\[7pt]
+&\overset{R_2\leftarrow R_2/29}{\sim}
+\left[\begin{array}{cc|c}11&2&-5\\0&1&-45/29\end{array}\right]\\[7pt]
+&\overset{R_1\leftarrow R_1-2R_2}{\sim}
+\left[\begin{array}{cc|c}11&0&-55/29\\0&1&-45/29\end{array}\right]\\[7pt]
+&\overset{R_1\leftarrow R_1/11}{\sim}
+\left[\begin{array}{cc|c}1&0&-5/29\\0&1&-45/29\end{array}\right].
+\end{aligned}
+\]
+Thus $t=-5/29$ and $s=-45/29$. Substituting in the two lines,
+\begin{align*}
+A&=(-7,4,4)-\frac5{29}(3,-2,3)
+ =\frac1{29}(-203-15,116+10,116-15)\\
+ &=\frac1{29}(-218,126,101),\\
+B&=(1,-3,-12)-\frac{45}{29}(1,2,-1)
+ =\frac1{29}(29-45,-87-90,-348+45)\\
+ &=\frac1{29}(-16,-177,-303).
+\end{align*}
+The common perpendicular is therefore
+\[
+\boxed{\ell:\ (x,y,z)=\frac1{29}(-218,126,101)+r(-2,3,4),\quad r\in\R}.
+\]
+Equivalently,
+\[
+\begin{cases}x=-218/29-2r,\\y=126/29+3r,\\z=101/29+4r,\end{cases}\quad r\in\R.
+\]
+\textbf{Checks.} $A\in d_1$, $B\in d_2$, and
+\[
+B-A=\frac1{29}(202,-303,-404)=-\frac{101}{29}\mathbf n.
+\]
+Hence $\ell$ contains both endpoints. Its direction is orthogonal to both lines:
+\[
+\mathbf n\cdot\mathbf u=-6-6+12=0,\qquad
+\mathbf n\cdot\mathbf v=-2+6-4=0.
+\]
+Also $\|B-A\|=(101/29)\sqrt{29}=101/\sqrt{29}$, agreeing with (ii).
+
+\clearpage
+\textbf{(b) Second pair.}
+Here take
+\[
+P_1=(1,-2,2),\quad\mathbf u=(2,1,-1),\qquad
+P_2=(2,-1,1),\quad\mathbf v=(0,2,1).
+\]
+Thus $\mathbf w=P_2-P_1=(1,1,-1)$.
+
+\textbf{(i) Skewness.} Compute
+\begin{align*}
+\mathbf n=\mathbf u\times\mathbf v
+&=\bigl(1\cdot1-(-1)2,\ (-1)0-2\cdot1,\ 2\cdot2-1\cdot0\bigr)\\
+&=(1+2,0-2,4-0)=(3,-2,4).
+\end{align*}
+Then
+\[
+\mathbf w\cdot\mathbf n=3-2-4=-3\ne0,
+\]
+so the lines are skew.
+
+\textbf{(ii) Distance.} Since $\|\mathbf n\|=\sqrt{9+4+16}=\sqrt{29}$,
+\[
+\boxed{\operatorname{dist}(d_1,d_2)=\frac{|-3|}{\sqrt{29}}=\frac3{\sqrt{29}}}.
+\]
+
+\Needspace{20\baselineskip}
+\textbf{(iii) Common perpendicular.} With $A=P_1+t\mathbf u$ and
+$B=P_2+s\mathbf v$,
+\[
+B-A=(1-2t,1+2s-t,-1+s+t).
+\]
+The orthogonality equations follow from
+\begin{align*}
+(B-A)\cdot\mathbf u
+&=2(1-2t)+(1+2s-t)-(-1+s+t)\\
+&=2-4t+1+2s-t+1-s-t=4+s-6t,\\
+(B-A)\cdot\mathbf v
+&=2(1+2s-t)+(-1+s+t)\\
+&=2+4s-2t-1+s+t=1+5s-t.
+\end{align*}
+Setting both equal to zero yields
+\[
+\begin{cases}6t-s=4,\\t-5s=1.\end{cases}
+\]
+Again display every elementary operation:
+\[
+\begin{aligned}
+\left[\begin{array}{cc|c}6&-1&4\\1&-5&1\end{array}\right]
+&\overset{R_1\leftrightarrow R_2}{\sim}
+\left[\begin{array}{cc|c}1&-5&1\\6&-1&4\end{array}\right]\\[7pt]
+&\overset{R_2\leftarrow R_2-6R_1}{\sim}
+\left[\begin{array}{cc|c}1&-5&1\\0&29&-2\end{array}\right]\\[7pt]
+&\overset{R_2\leftarrow R_2/29}{\sim}
+\left[\begin{array}{cc|c}1&-5&1\\0&1&-2/29\end{array}\right]\\[7pt]
+&\overset{R_1\leftarrow R_1+5R_2}{\sim}
+\left[\begin{array}{cc|c}1&0&19/29\\0&1&-2/29\end{array}\right].
+\end{aligned}
+\]
+Thus $t=19/29$ and $s=-2/29$. Substitution gives
+\begin{align*}
+A&=(1,-2,2)+\frac{19}{29}(2,1,-1)
+ =\frac1{29}(29+38,-58+19,58-19)\\
+ &=\frac1{29}(67,-39,39),\\
+B&=(2,-1,1)-\frac2{29}(0,2,1)
+ =\frac1{29}(58,-29-4,29-2)\\
+ &=\frac1{29}(58,-33,27).
+\end{align*}
+Therefore
+\[
+\boxed{\ell:\ (x,y,z)=\frac1{29}(67,-39,39)+r(3,-2,4),\quad r\in\R}.
+\]
+Equivalently,
+\[
+\begin{cases}x=67/29+3r,\\y=-39/29-2r,\\z=39/29+4r,\end{cases}\quad r\in\R.
+\]
+\textbf{Checks.} The endpoint difference is
+\[
+B-A=\frac1{29}(-9,6,-12)=-\frac3{29}\mathbf n.
+\]
+Thus $\ell$ meets both lines. Moreover
+$\mathbf n\cdot\mathbf u=6-2-4=0$ and
+$\mathbf n\cdot\mathbf v=-4+4=0$.
+The endpoint distance is $(3/29)\sqrt{29}=3/\sqrt{29}$.
+
+\clearpage
+\answer{II.2}
+\textbf{(a) Parallelism.} At $t=0$ the line has point $Q=(-1,2,-2)$,
+and its direction is $\mathbf v=(2,-1,1)$.
+The plane normal is $\mathbf n_\lambda=(\lambda-1,-1,3)$.
+Impose direction--normal orthogonality:
+\begin{align*}
+\mathbf n_\lambda\cdot\mathbf v=0
+&\quad\Longleftrightarrow\quad 2(\lambda-1)+(-1)(-1)+3\cdot1=0\\
+&\quad\Longleftrightarrow\quad 2\lambda-2+1+3=0\\
+&\quad\Longleftrightarrow\quad 2\lambda+2=0\\
+&\quad\Longleftrightarrow\quad \boxed{\lambda=-1}.
+\end{align*}
+The corresponding plane is
+\[
+P:\ -2x-y+3z-5=0,\qquad \mathbf n=(-2,-1,3).
+\]
+Evaluate its left-hand side at $Q$:
+\[
+-2(-1)-2+3(-2)-5=2-2-6-5=-11\ne0.
+\]
+Thus $Q\notin P$ and the line is strictly parallel, rather than contained.
+
+\textbf{(b) Explicit point--plane distance.} Use $Q=(-1,2,-2)$:
+\begin{align*}
+\operatorname{dist}(Q,P)
+&=\frac{|-2(-1)-2+3(-2)-5|}{\sqrt{(-2)^2+(-1)^2+3^2}}\\
+&=\frac{|2-2-6-5|}{\sqrt{4+1+9}}\\
+&=\boxed{\frac{11}{\sqrt{14}}}.
+\end{align*}
+The same value is the line--plane distance:
+\[
+\boxed{\operatorname{dist}(d,P)=\operatorname{dist}(Q,P)=\frac{11}{\sqrt{14}}}.
+\]
+\textbf{Check for every point of the line.} Substitution gives
+\begin{align*}
+-2(2t-1)-(-t+2)+3(t-2)-5
+&=-4t+2+t-2+3t-6-5\\
+&=-11.
+\end{align*}
+The numerator is constant for all $t$, confirming that every point of the line
+is at the same distance from the plane.
+
+\clearpage
+\answer{II.6(c)}
+Read the fixed point and direction from the symmetric equation:
+\[
+Q=(1,2,-1),\qquad \mathbf v=(2,2,-1).
+\]
+The displacement is
+\[
+A-Q=(1-1,-2-2,4-(-1))=(0,-4,5).
+\]
+Compute the cross product explicitly:
+\begin{align*}
+\mathbf v\times(A-Q)
+&=\bigl(2\cdot5-(-1)(-4),\ (-1)0-2\cdot5,\ 2(-4)-2\cdot0\bigr)\\
+&=(10-4,0-10,-8-0)\\
+&=(6,-10,-8).
+\end{align*}
+Its norm and the direction norm are
+\[
+\|\mathbf v\times(A-Q)\|=\sqrt{36+100+64}=\sqrt{200}=10\sqrt2,
+\qquad \|\mathbf v\|=\sqrt{4+4+1}=3.
+\]
+Therefore
+\[
+\boxed{\operatorname{dist}(A,d_1)=\frac{10\sqrt2}{3}}.
+\]
+\textbf{Independent projection check.} The foot parameter is
+\[
+t_0=\frac{(A-Q)\cdot\mathbf v}{\|\mathbf v\|^2}
+=\frac{0-8-5}{9}=-\frac{13}{9}.
+\]
+Hence
+\[
+H=Q-\frac{13}{9}\mathbf v
+=\left(1-\frac{26}{9},2-\frac{26}{9},-1+\frac{13}{9}\right)
+=\left(-\frac{17}{9},-\frac89,\frac49\right).
+\]
+Then $A-H=(26,-10,32)/9$ and
+\[
+(A-H)\cdot\mathbf v=\frac{52-20-32}{9}=0,
+\qquad
+\|A-H\|^2=\frac{676+100+1024}{81}=\frac{200}{9}.
+\]
+Thus $\|A-H\|=10\sqrt2/3$, as above.
+

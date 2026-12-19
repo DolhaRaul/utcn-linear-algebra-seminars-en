@@ -1,0 +1,636 @@
+\chapter{Affine Subspaces, Distances and Orthogonal Projections}
+
+\section*{Worked problems}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 1}
+A linear manifold (affine subspace) is a translate $L=p_0+V_L$ of a vector
+subspace. Replace the constants in its equations by zero to find its
+\emph{director subspace} $V_L$. In a finite-dimensional Euclidean space,
+\[
+d(x,p_0+U)=\|(I-P_U)(x-p_0)\|,\qquad
+d(p_0+U,q_0+W)=d(p_0-q_0,U+W).
+\]
+If $(U+W)^\perp=\Span\{n\}$, the latter distance is
+$|n\cdot(p_0-q_0)|/\|n\|$.
+For independent $b_1,\ldots,b_k$, write
+$G(b_1,\ldots,b_k)=\det(b_i\cdot b_j)$; then
+\[
+d(x,\Span\{b_1,\ldots,b_k\})^2
+=\frac{G(b_1,\ldots,b_k,x)}{G(b_1,\ldots,b_k)}.
+\]
+
+\exercise[Worked problem]{1}
+In $\R^4$ with the canonical inner product, consider
+\[
+L=\left\{(x,y,z,t):
+\begin{array}{r}x+y+t=2,\\x-2y+z=3\end{array}\right\},\quad
+K=\left\{(x,y,z,t):
+\begin{array}{r}y+z-t=1,\\2x-y+z+t=3\end{array}\right\}.
+\]
+Let $w=(2,1,3,-1)$.
+\begin{enumerate}
+\item Find the director subspaces $V_L$ and $V_K$.
+\par\noindent\textbf{R:}
+$V_L=\{x+y+t=0,\ x-2y+z=0\}$ and
+$V_K=\{y+z-t=0,\ 2x-y+z+t=0\}$ in $\R^4$; both have dimension $2$.
+\item Find bases of $V_L$, $V_K$ and $V_L+V_K$.
+\par\noindent\textbf{R:} One choice is
+\[
+\begin{gathered}
+v_1=(1,0,-1,-1),\quad v_2=(0,1,2,-1),\\
+u_1=(-1,-1,1,0),\quad u_2=(0,1,0,1),\\
+\mathcal B_{V_L}=(v_1,v_2),\quad
+\mathcal B_{V_K}=(u_1,u_2),\quad
+\mathcal B_{V_L+V_K}=(v_1,v_2,u_1).
+\end{gathered}
+\]
+\item Determine $d(L,K)$.
+\par\noindent\textbf{R:} $d(L,K)=2/\sqrt7$.
+\item Determine $d(w,L)$ and $d(w,K)$.
+\par\noindent\textbf{R:} $d(w,L)=0$, $d(w,K)=\sqrt7$.
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 2}
+For lines $d_1=p_1+\Span\{a\}$ and $d_2=p_2+\Span\{b\}$ with independent
+directions, set $r=p_2-p_1$. Their distance is the component of $r$ perpendicular
+to $\Span\{a,b\}$:
+\[
+d(d_1,d_2)^2=\frac{G(a,b,r)}{G(a,b)}.
+\]
+In $\R^3$, equivalently,
+$d(d_1,d_2)=|r\cdot(a\times b)|/\|a\times b\|$.
+A nonzero numerator also proves that the lines are not coplanar.
+
+\exercise[Worked problem]{2}
+In Euclidean $\R^3$, calculate the distance between
+\[
+d_1:\quad\frac{x-1}{-5}=y-2=z,
+\qquad
+d_2:\quad\begin{cases}x+2z=4,\\y=0.\end{cases}
+\]
+\par\noindent\textbf{R:} $d(d_1,d_2)=3/\sqrt{14}$; the lines are skew.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 3}
+For $H=p_0+W$, project the displacement $r=X-p_0$ onto $W$, then add $p_0$
+to obtain the foot on $H$. If the columns of $A$ form a basis of $W$, the
+coefficients of $P_Wr=Ac$ solve $A^TAc=A^Tr$.
+If $n$ is normal to the plane, the component of a vector $v$ along $n$ is
+$\frac{v\cdot n}{n\cdot n}n$. Subtracting it leaves the component in $W$.
+The perpendicular line through a point $X$ consists of the points $X-tn$.
+\exercise[Worked problem]{3}
+In Euclidean $\R^3$, let $H:x+2y+2z=3$ and $M=(4,0,4)$.
+\begin{enumerate}
+\item Write $H=p_0+W$ and give bases of $W$ and $W^\perp$.
+\par\noindent\textbf{R:} $p_0=(3,0,0)$,
+$W=\Span\{(-2,1,0),(-2,0,1)\}$,
+$W^\perp=\Span\{(1,2,2)\}$.
+\item Use the normal equations to find the orthogonal projection $Q$ of $M$
+onto $H$, and calculate $d(M,H)$.
+\par\noindent\textbf{R:} $Q=(3,-2,2)$ and $d(M,H)=3$.
+\item Find, in two ways each, the projection matrix $P_W$ and the coordinates of the orthogonal projection of $x=(x_1,x_2,x_3)$ onto $H$.
+\par\noindent\textbf{R:} With $s=x_1+2x_2+2x_3$, the matrix and the projected point are
+\[
+P_W=\frac19\begin{pmatrix}8&-2&-2\\-2&5&-4\\-2&-4&5\end{pmatrix},\qquad
+Q=\left(x_1+\frac{3-s}{9},\ x_2+\frac{2(3-s)}{9},\ x_3+\frac{2(3-s)}{9}\right).
+\]
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 4}
+For $L=p_0+\Span\{a\}$, put $r=x-p_0$. Then
+\[
+\pi_L(x)=p_0+\frac{r\cdot a}{a\cdot a}a,\qquad
+d(x,L)^2=\|r\|^2-\frac{(r\cdot a)^2}{a\cdot a}.
+\]
+For a hyperplane $K=\{x:n\cdot x=\gamma\}$, use
+$d(x,K)=|n\cdot x-\gamma|/\|n\|$.
+If $a\cdot n=0$, the line is parallel to the hyperplane and every point of the
+line has the same distance to it.
+
+\exercise[Worked problem]{4}
+In $\R^4$ with the canonical inner product, consider
+\[
+L=\left\{(x,y,z,t):
+\begin{array}{r}x+z+t=1,\\x+y+z=2,\\x-y+t=2\end{array}\right\},\qquad
+K=\{(x,y,z,t):2x+y+2z+t=4\}.
+\]
+\begin{enumerate}
+\item Find the distance from $v=(1,0,1,0)$ to $L$ and from $u=(1,2,1,-2)$ to $K$.
+\par\noindent\textbf{R:} $d(v,L)=\sqrt{78}/3$, $d(u,K)=0$.
+\item Find $d(L,K)$.
+\par\noindent\textbf{R:} $d(L,K)=1/\sqrt{10}$.
+\end{enumerate}
+
+\Needspace{17\baselineskip}
+\section*{Proposed problems}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 5}
+Obtain director subspaces from the homogeneous equations. To compute the sum,
+combine their basis columns and determine the rank.
+For an affine space $S=\{x:Bx=c\}$ with independent equation rows, the normal
+residual and projection are
+\[
+r_\perp=B^T(BB^T)^{-1}(Bx-c),\qquad
+\pi_S(x)=x-r_\perp,\qquad d(x,S)=\|r_\perp\|.
+\]
+The formula follows from $r_\perp\in\operatorname{row}(B)$ and
+$B(x-r_\perp)=c$.
+
+\exercise[Proposed]{5}
+In Euclidean $\R^4$, consider
+\[
+L=\left\{(x,y,z,t):\begin{array}{r}x+z+t=1,\\x+y+z=2\end{array}\right\},\quad
+K=\left\{(x,y,z,t):\begin{array}{r}y+t=3,\\x+t=4\end{array}\right\},
+\]
+and let $X=(0,-1,0,2)$.
+\begin{enumerate}
+\item Find bases of $V_L$, $V_K$ and $V_L+V_K$.
+\par\noindent\textbf{R:} One choice is
+\[
+\begin{gathered}
+\mathcal B_{V_L}=((-1,0,1,0),(-1,1,0,1)),\\
+\mathcal B_{V_K}=((-1,-1,0,1),(0,0,1,0)).
+\end{gathered}
+\]
+These four vectors together form a basis of $V_L+V_K=\R^4$.
+\item Calculate $d(X,L)$ and $d(X,K)$.
+\par\noindent\textbf{R:} $d(X,L)=\sqrt{210}/5$,
+$d(X,K)=2\sqrt6/3$.
+\item Calculate $d(L,K)$.
+\par\noindent\textbf{R:} $d(L,K)=0$; the manifolds intersect.
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 6}
+Before computing a distance, check whether the two sets intersect.
+If $H=\{x:n\cdot x=\gamma\}$ and $V=\Span\{b_1,\ldots,b_k\}$, then either
+every $n\cdot b_i=0$ or at least one is nonzero. In the latter case a suitable
+multiple of that generator belongs to $H$, so $H\cap V\ne\varnothing$.
+
+\exercise[Proposed]{6}
+In Euclidean $\R^4$, let
+\[
+H=\{(x,y,z,t):x-y-3z+t=2\}
+\]
+and
+\[
+V=\Span\{(1,-2,0,1),(1,0,1,-1),(1,4,-1,3)\}.
+\]
+Determine $d(H,V)$.
+\par\noindent\textbf{R:} $d(H,V)=0$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 7}
+For an affine space defined by independent orthogonal normal vectors
+$n_i\cdot x=\gamma_i$, subtract each normal residual:
+\[
+\pi_S(x)=x-\sum_i\frac{n_i\cdot x-\gamma_i}{\|n_i\|^2}n_i.
+\]
+Orthogonality of the normals makes these corrections independent.
+The direction space is the simultaneous orthogonal complement of the normals.
+
+\exercise[Proposed]{7}
+In Euclidean $\R^4$, consider
+\[
+S=\{(x,y,z,t):x+y+z+t=2,\ x-y+z-t=0\},\qquad M=(2,0,0,0).
+\]
+\begin{enumerate}
+\item Give an orthonormal basis of the director subspace of $S$.
+\par\noindent\textbf{R:}
+$\bigl((1,0,-1,0)/\sqrt2,\ (0,1,0,-1)/\sqrt2\bigr)$.
+\item Find the orthogonal projection $Q$ of $M$ onto $S$ and $d(M,S)$.
+\par\noindent\textbf{R:} $Q=(3/2,1/2,-1/2,1/2)$ and $d(M,S)=1$.
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 8}
+For $d=p_0+\Span\{a\}$, the projection parameter is
+$s=((M-p_0)\cdot a)/(a\cdot a)$.
+The projection is $Q=p_0+sa$, and the distance is $\|M-Q\|$.
+Verify $(M-Q)\cdot a=0$.
+
+\exercise[Proposed]{8}
+In Euclidean $\R^3$, let
+\[
+d:(x,y,z)=(1,-1,2)+s(1,2,2),\quad s\in\R,\qquad M=(4,1,0).
+\]
+Find the orthogonal projection $Q$ of $M$ onto $d$ and the distance $d(M,d)$.
+\par\noindent\textbf{R:} $Q=(4/3,-1/3,8/3)$ and $d(M,d)=4$.
+
+\ifshowsolutions
+\Needspace{9\baselineskip}
+\section*{Solutions to the worked problems}
+
+\answer{1}
+\textbf{(a)--(b) Director subspaces and bases.}
+In the homogeneous equations for $V_L$, set $x=a$ and $y=b$. They give
+$t=-a-b$ and $z=-a+2b$. Hence
+\[
+V_L=\{(a,b,-a+2b,-a-b):a,b\in\R\}
+=\Span\{v_1,v_2\}.
+\]
+The first two coordinates show that these generators are independent.
+For $V_K$, its first equation gives $y=-z+t$; substitution in the second gives
+\[
+2x-(-z+t)+z+t=0,\qquad 2x+2z=0,\qquad x=-z.
+\]
+With $z=c,t=d$, this yields
+\[
+V_K=\{(-c,-c+d,c,d):c,d\in\R\}=\Span\{u_1,u_2\}.
+\]
+The third and fourth coordinates show independence. Convenient particular
+points are
+\[
+p_0=(0,0,3,2)\in L,\qquad q_0=(2,1,0,0)\in K.
+\]
+Thus $L=p_0+V_L$ and $K=q_0+V_K$.
+Since $u_2=-v_1-u_1$, the sum is spanned by $v_1,v_2,u_1$.
+These three are independent: in
+$a v_1+b v_2+c u_1=0$, the fourth coordinate gives $a=-b$,
+the second gives $b=c$, and the first then gives $-2b=0$.
+Thus $a=b=c=0$ and $\dim(V_L+V_K)=3$.
+
+\textbf{(c) Distance between the affine subspaces.}
+Take $n=(2,-1,1,1)$. Direct checks give
+\[
+n\cdot v_1=2-1-1=0,\quad
+n\cdot v_2=-1+2-1=0,\quad
+n\cdot u_1=-2+1+1=0.
+\]
+Consequently $(V_L+V_K)^\perp=\Span\{n\}$, because the sum has codimension $1$.
+To see why this determines the distance, every difference of a point of $L$
+and a point of $K$ belongs to
+\[
+L-K=(p_0-q_0)+(V_L+V_K).
+\]
+Its component parallel to $V_L+V_K$ can be cancelled by a suitable vector of
+that subspace. Its perpendicular component is fixed. Therefore
+\[
+d(L,K)=\|P_{(V_L+V_K)^\perp}(p_0-q_0)\|
+=\frac{|n\cdot(p_0-q_0)|}{\|n\|}.
+\]
+Here
+\[
+p_0-q_0=(-2,-1,3,2),\quad
+n\cdot(p_0-q_0)=-4+1+3+2=2,\quad \|n\|^2=7.
+\]
+Thus $\boxed{d(L,K)=2/\sqrt7}$.
+
+\textbf{(d) Distances from $w$.}
+Substitution gives
+\[
+2+1-1=2,\qquad2-2\cdot1+3=3.
+\]
+Thus $w\in L$, so $d(w,L)=0$.
+For $K$, set $r=w-q_0=(0,0,3,-1)$. The Gram matrices of its director basis and
+of the augmented list are
+\[
+\begin{pmatrix}u_1\cdot u_1&u_1\cdot u_2\\u_2\cdot u_1&u_2\cdot u_2\end{pmatrix}
+=\begin{pmatrix}3&-1\\-1&2\end{pmatrix},\qquad
+\begin{pmatrix}3&-1&3\\-1&2&-1\\3&-1&10\end{pmatrix}.
+\]
+The determinant of the first is $3\cdot2-(-1)^2=5$.
+For the second, subtract the first row from the third:
+\[
+\begin{vmatrix}3&-1&3\\-1&2&-1\\3&-1&10\end{vmatrix}
+\overset{R_3\leftarrow R_3-R_1}{=}
+\begin{vmatrix}3&-1&3\\-1&2&-1\\0&0&7\end{vmatrix}
+=7\begin{vmatrix}3&-1\\-1&2\end{vmatrix}=35.
+\]
+Hence
+\[
+d(w,K)^2=\frac{35}{5}=7,\qquad\boxed{d(w,K)=\sqrt7}.
+\]
+As a geometric check, $Q=(1,0,1,0)$ satisfies both equations of $K$, and
+$w-Q=(1,1,2,-1)$ has scalar product zero with $u_1$ and $u_2$.
+Thus $Q$ is the nearest point of $K$, and $\|w-Q\|=\sqrt7$.
+
+\answer{2}
+Introduce one parameter on each line:
+\[
+d_1:(x,y,z)=(1,2,0)+s(-5,1,1),\qquad
+d_2:(x,y,z)=(4,0,0)+t(-2,0,1).
+\]
+Thus $a=(-5,1,1)$, $b=(-2,0,1)$ and $r=(3,-2,0)$.
+The scalar products are
+\[
+a^2=27,\quad b^2=5,\quad r^2=13,\quad
+a\cdot b=11,\quad a\cdot r=-17,\quad b\cdot r=-6,
+\]
+where $a^2$ denotes $a\cdot a$, and similarly for the other vectors.
+Therefore
+\[
+G(a,b)=\begin{vmatrix}27&11\\11&5\end{vmatrix}=135-121=14>0.
+\]
+Expand the augmented Gram determinant along its first row:
+\begin{align*}
+G(a,b,r)
+&=\begin{vmatrix}27&11&-17\\11&5&-6\\-17&-6&13\end{vmatrix}\\
+&=27\begin{vmatrix}5&-6\\-6&13\end{vmatrix}
+-11\begin{vmatrix}11&-6\\-17&13\end{vmatrix}
+-17\begin{vmatrix}11&5\\-17&-6\end{vmatrix}\\
+&=27(65-36)-11(143-102)-17(-66+85)\\
+&=783-451-323=9.
+\end{align*}
+It follows that
+\[
+\boxed{d(d_1,d_2)=\sqrt{\frac9{14}}=\frac3{\sqrt{14}}}.
+\]
+For an independent geometric check,
+\[
+a\times b=(1,3,2),\qquad r\cdot(a\times b)=3-6=-3.
+\]
+This nonzero scalar triple product proves that the lines are skew, and its
+absolute value divided by $\sqrt{1+9+4}$ gives the same distance.
+
+\answer{3}
+\textbf{(a) Direction and normal.}
+The point $p_0=(3,0,0)$ is on $H$. Its homogeneous equation is
+$x+2y+2z=0$, so
+\[
+(x,y,z)=y(-2,1,0)+z(-2,0,1).
+\]
+These two generators are independent. The vector $n=(1,2,2)$ is orthogonal
+to both, so $W^\perp=\Span\{n\}$.
+
+\textbf{(b) Algebraic projection.}
+Write $r=M-p_0=(1,0,4)$ and
+\[
+A=\begin{pmatrix}-2&-2\\1&0\\0&1\end{pmatrix},\quad
+A^TA=\begin{pmatrix}5&4\\4&5\end{pmatrix},\quad
+A^Tr=\begin{pmatrix}-2\\2\end{pmatrix}.
+\]
+The residual $r-Ac$ must be perpendicular to both columns of $A$.
+Thus $A^T(r-Ac)=0$, which gives the normal equations.
+Reduce their augmented matrix, one operation at a time:
+\begin{align*}
+\left[\begin{array}{rr|r}5&4&-2\\4&5&2\end{array}\right]&\overset{R_2\leftarrow R_2-\frac{4}{5}R_1}{\sim}\left[\begin{array}{rr|r}5&4&-2\\0&\frac{9}{5}&\frac{18}{5}\end{array}\right]\\[3pt]
+&\overset{R_2\leftarrow \frac{5}{9}R_2}{\sim}\left[\begin{array}{rr|r}5&4&-2\\0&1&2\end{array}\right]\\[3pt]
+&\overset{R_1\leftarrow R_1-4R_2}{\sim}\left[\begin{array}{rr|r}5&0&-10\\0&1&2\end{array}\right]\\[3pt]
+&\overset{R_1\leftarrow \frac{1}{5}R_1}{\sim}\left[\begin{array}{rr|r}1&0&-2\\0&1&2\end{array}\right].\end{align*}
+
+Hence $c_1=-2$, $c_2=2$, and
+\[
+Ac=-2(-2,1,0)+2(-2,0,1)=(0,-2,2),\qquad
+Q=p_0+Ac=(3,-2,2).
+\]
+Verify both defining properties:
+\[
+3+2(-2)+2\cdot2=3,\qquad M-Q=(1,2,2)=n\perp W.
+\]
+For every $Y\in H$, the vectors $M-Q$ and $Q-Y$ are perpendicular. Pythagoras gives
+\[
+\|M-Y\|^2=\|M-Q\|^2+\|Q-Y\|^2\ge\|M-Q\|^2=9.
+\]
+Equality occurs at $Y=Q$, so $Q$ is the unique nearest point and $d(M,H)=3$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\fill[blue!6] (-2.7,-.35)--(1.7,-.35)--(2.7,.35)--(-1.7,.35)--cycle;
+\draw[blue!50!black] (-2.7,-.35)--(1.7,-.35)--(2.7,.35)--(-1.7,.35)--cycle;
+\draw[thick,->] (0,0)--(0,2.2) node[midway,right] {$M-Q=n$};
+\draw (0,.18)--(.18,.18)--(.18,0);
+\fill (0,0) circle (1.7pt) node[below=5pt] {$Q=(3,-2,2)$};
+\fill (0,2.2) circle (1.7pt) node[above] {$M=(4,0,4)$};
+\node at (1.9,-.7) {$H$};
+\node at (0,-1.1) {Schematic normal section; $d(M,H)=3$.};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(c) The projection matrix: two methods.}
+
+\emph{1. Use the basis matrix from (b).} For any vector $x$, the normal equations give $c=(A^TA)^{-1}A^Tx$. Since its projection is $Ac$, the projection matrix is $P_W=A(A^TA)^{-1}A^T$. Here
+\[
+A=\begin{pmatrix}-2&-2\\1&0\\0&1\end{pmatrix},\qquad
+A^TA=\begin{pmatrix}5&4\\4&5\end{pmatrix},\qquad
+(A^TA)^{-1}=\frac{1}{25-16}\begin{pmatrix}5&-4\\-4&5\end{pmatrix}.
+\]
+Multiplying first on the left and then on the right gives
+\[
+P_W=\frac19\begin{pmatrix}-2&-2\\5&-4\\-4&5\end{pmatrix}
+\begin{pmatrix}-2&1&0\\-2&0&1\end{pmatrix}
+=\frac19\begin{pmatrix}8&-2&-2\\-2&5&-4\\-2&-4&5\end{pmatrix}.
+\]
+
+\emph{2. Subtract the normal component.} Write $x=(x_1,x_2,x_3)$, $n=(1,2,2)$ and $s=x\cdot n=x_1+2x_2+2x_3$. Since $\R^3=W\oplus W^\perp$ and $W^\perp=\Span\{n\}$, subtract the projection onto $n$ from $x$. As $n\cdot n=9$,
+\[
+P_Wx=x-\frac{s}{9}n
+=\frac19\begin{pmatrix}9x_1-s\\9x_2-2s\\9x_3-2s\end{pmatrix}
+=\frac19\begin{pmatrix}8x_1-2x_2-2x_3\\-2x_1+5x_2-4x_3\\-2x_1-4x_2+5x_3\end{pmatrix}.
+\]
+Reading the coefficients of $x_1,x_2,x_3$ in each coordinate gives the same three rows of $P_W$.
+
+\textbf{The projected point on $H$: two methods.}
+
+\emph{1. Translate, project, and translate back.} Take $p_0=(3,0,0)\in H$. The vector $x-p_0$ starts at the chosen point of the plane. Project this displacement onto $W$ and add $p_0$:
+\[
+Q=p_0+P_W(x-p_0)=\begin{pmatrix}3\\0\\0\end{pmatrix}
++\frac19\begin{pmatrix}8&-2&-2\\-2&5&-4\\-2&-4&5\end{pmatrix}\begin{pmatrix}x_1-3\\x_2\\x_3\end{pmatrix}
+=\frac19\begin{pmatrix}8x_1-2x_2-2x_3+3\\-2x_1+5x_2-4x_3+6\\-2x_1-4x_2+5x_3+6\end{pmatrix}.
+\]
+
+\emph{2. Intersect the perpendicular line with $H$.} On the normal line through $x$, a point has coordinates $(x_1+t,x_2+2t,x_3+2t)$. For this point to lie on $H$ we need
+\[
+(x_1+t)+2(x_2+2t)+2(x_3+2t)=3
+\quad\Longleftrightarrow\quad s+9t=3
+\quad\Longleftrightarrow\quad t=(3-s)/9.
+\]
+Substitution gives the coordinates of the foot:
+\[
+Q=\left(x_1+\frac{3-s}{9},\ x_2+\frac{2(3-s)}9,\ x_3+\frac{2(3-s)}9\right).
+\]
+Expanding $s$ gives the three coordinates from the matrix method. For $M=(4,0,4)$, $s=12$ and $t=-1$, so $Q=M-n=(3,-2,2)$, as in (b).
+
+\answer{4}
+First parametrize $L$. Reduce its augmented matrix:
+\begin{align*}
+\left[\begin{array}{rrrr|r}1&0&1&1&1\\1&1&1&0&2\\1&-1&0&1&2\end{array}\right]&\overset{R_2\leftarrow R_2-R_1}{\sim}\left[\begin{array}{rrrr|r}1&0&1&1&1\\0&1&0&-1&1\\1&-1&0&1&2\end{array}\right]\\[3pt]
+&\overset{R_3\leftarrow R_3-R_1}{\sim}\left[\begin{array}{rrrr|r}1&0&1&1&1\\0&1&0&-1&1\\0&-1&-1&0&1\end{array}\right]\\[3pt]
+&\overset{R_3\leftarrow R_3+R_2}{\sim}\left[\begin{array}{rrrr|r}1&0&1&1&1\\0&1&0&-1&1\\0&0&-1&-1&2\end{array}\right]\\[3pt]
+&\overset{R_3\leftarrow -1R_3}{\sim}\left[\begin{array}{rrrr|r}1&0&1&1&1\\0&1&0&-1&1\\0&0&1&1&-2\end{array}\right]\\[3pt]
+&\overset{R_1\leftarrow R_1-R_3}{\sim}\left[\begin{array}{rrrr|r}1&0&0&0&3\\0&1&0&-1&1\\0&0&1&1&-2\end{array}\right].\end{align*}
+
+The final system gives $x=3$, $y-t=1$, $z+t=-2$. Thus
+\[
+L=\{(3,1+s,-2-s,s):s\in\R\}
+=p_0+\Span\{a\},
+\quad p_0=(3,1,-2,0),\quad a=(0,1,-1,1).
+\]
+
+\textbf{(a) Point-to-manifold distances.}
+For $v$, put $r=v-p_0=(-2,-1,3,0)$. Compute
+\[
+r\cdot a=-1-3=-4,\qquad a\cdot a=3,\qquad r\cdot r=14.
+\]
+The nearest point is
+\[
+Q=p_0-\frac43a=(3,-\tfrac13,-\tfrac23,-\tfrac43).
+\]
+It belongs to $L$ by construction, and $(v-Q)\cdot a=0$.
+Therefore
+\[
+d(v,L)^2=14-\frac{(-4)^2}{3}=\frac{26}{3},\qquad
+\boxed{d(v,L)=\frac{\sqrt{78}}3}.
+\]
+For $K$, the normal is $n=(2,1,2,1)$, with $\|n\|^2=10$.
+Substitution of $u$ gives $2+2+2-2=4$, so $u\in K$ and $d(u,K)=0$.
+
+\textbf{(b) Distance from the line to the hyperplane.}
+Since
+\[
+n\cdot a=1-2+1=0,\qquad n\cdot p_0=6+1-4=3,
+\]
+every point $p_0+sa$ of $L$ has scalar product $3$ with $n$.
+Thus its distance to $K$ is always
+\[
+\frac{|3-4|}{\sqrt{10}}=\frac1{\sqrt{10}}.
+\]
+The minimum is attained: $p_0+n/10$ is in $K$ because its scalar product with
+$n$ is $3+10/10=4$, and its distance from $p_0$ is $1/\sqrt{10}$.
+Hence $\boxed{d(L,K)=1/\sqrt{10}}$.
+
+\Needspace{9\baselineskip}
+\section*{Solutions to the proposed problems}
+
+\answer{5}
+\textbf{(a) Direction spaces.}
+For $V_L$, set $z=a,t=b$. The equations give $x=-a-b,y=b$, so
+\[
+V_L=\Span\{(-1,0,1,0),(-1,1,0,1)\}.
+\]
+For $V_K$, set $t=c,z=d$. They give $x=-c,y=-c$, so
+\[
+V_K=\Span\{(-1,-1,0,1),(0,0,1,0)\}.
+\]
+In each pair the free coordinates prove independence.
+Combine these columns and reduce:
+\begin{align*}
+\begin{pmatrix}-1&-1&-1&0\\0&1&-1&0\\1&0&0&1\\0&1&1&0\end{pmatrix}&\overset{R_3\leftarrow R_3+R_1}{\sim}\begin{pmatrix}-1&-1&-1&0\\0&1&-1&0\\0&-1&-1&1\\0&1&1&0\end{pmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3+R_2}{\sim}\begin{pmatrix}-1&-1&-1&0\\0&1&-1&0\\0&0&-2&1\\0&1&1&0\end{pmatrix}\\[3pt]
+&\overset{R_4\leftarrow R_4-R_2}{\sim}\begin{pmatrix}-1&-1&-1&0\\0&1&-1&0\\0&0&-2&1\\0&0&2&0\end{pmatrix}\\[3pt]
+&\overset{R_3\leftrightarrow R_4}{\sim}\begin{pmatrix}-1&-1&-1&0\\0&1&-1&0\\0&0&2&0\\0&0&-2&1\end{pmatrix}.\end{align*}
+
+There are four nonzero pivots, so the combined columns are independent and
+$V_L+V_K=\R^4$.
+
+\textbf{(b) Distances by normal residuals.}
+For $L$, use
+\[
+B=\begin{pmatrix}1&0&1&1\\1&1&1&0\end{pmatrix},\quad
+c=\begin{pmatrix}1\\2\end{pmatrix},\quad
+BX-c=\begin{pmatrix}1\\-3\end{pmatrix},\quad
+BB^T=\begin{pmatrix}3&2\\2&3\end{pmatrix}.
+\]
+Solve $BB^T\lambda=BX-c$:
+\begin{align*}
+\left[\begin{array}{rr|r}3&2&1\\2&3&-3\end{array}\right]&\overset{R_2\leftarrow R_2-\frac{2}{3}R_1}{\sim}\left[\begin{array}{rr|r}3&2&1\\0&\frac{5}{3}&- \frac{11}{3}\end{array}\right]\\[3pt]
+&\overset{R_2\leftarrow \frac{3}{5}R_2}{\sim}\left[\begin{array}{rr|r}3&2&1\\0&1&- \frac{11}{5}\end{array}\right]\\[3pt]
+&\overset{R_1\leftarrow R_1-2R_2}{\sim}\left[\begin{array}{rr|r}3&0&\frac{27}{5}\\0&1&- \frac{11}{5}\end{array}\right]\\[3pt]
+&\overset{R_1\leftarrow \frac{1}{3}R_1}{\sim}\left[\begin{array}{rr|r}1&0&\frac{9}{5}\\0&1&- \frac{11}{5}\end{array}\right].\end{align*}
+
+Hence $\lambda=(9/5,-11/5)^T$ and
+\[
+r_\perp=B^T\lambda=\tfrac15(-2,-11,-2,9),\qquad
+Q_L=X-r_\perp=\tfrac15(2,6,2,1).
+\]
+The two equations of $L$ hold at $Q_L$:
+$(2+2+1)/5=1$ and $(2+6+2)/5=2$.
+Also, $r_\perp$ is a combination of the normal rows of $B$, so it is
+perpendicular to $V_L$. Consequently
+\[
+d(X,L)^2=\frac{4+121+4+81}{25}=\frac{42}{5},\qquad
+\boxed{d(X,L)=\frac{\sqrt{210}}5}.
+\]
+For $K$, the corresponding quantities are
+\[
+C=\begin{pmatrix}0&1&0&1\\1&0&0&1\end{pmatrix},\quad
+c_K=\begin{pmatrix}3\\4\end{pmatrix},\quad
+CX-c_K=\begin{pmatrix}-2\\-2\end{pmatrix},\quad
+CC^T=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+Solve $CC^T\mu=CX-c_K$:
+\begin{align*}
+\left[\begin{array}{rr|r}2&1&-2\\1&2&-2\end{array}\right]&\overset{R_2\leftarrow R_2-\frac{1}{2}R_1}{\sim}\left[\begin{array}{rr|r}2&1&-2\\0&\frac{3}{2}&-1\end{array}\right]\\[3pt]
+&\overset{R_2\leftarrow \frac{2}{3}R_2}{\sim}\left[\begin{array}{rr|r}2&1&-2\\0&1&- \frac{2}{3}\end{array}\right]\\[3pt]
+&\overset{R_1\leftarrow R_1-R_2}{\sim}\left[\begin{array}{rr|r}2&0&- \frac{4}{3}\\0&1&- \frac{2}{3}\end{array}\right]\\[3pt]
+&\overset{R_1\leftarrow \frac{1}{2}R_1}{\sim}\left[\begin{array}{rr|r}1&0&- \frac{2}{3}\\0&1&- \frac{2}{3}\end{array}\right].\end{align*}
+
+Thus $\mu=(-2/3,-2/3)^T$ and
+\[
+s_\perp=C^T\mu=(-\tfrac23,-\tfrac23,0,-\tfrac43),\qquad
+Q_K=X-s_\perp=(\tfrac23,-\tfrac13,0,\tfrac{10}3).
+\]
+The point $Q_K$ satisfies $y+t=3,x+t=4$, and the residual is perpendicular
+to $V_K$. Hence
+\[
+d(X,K)^2=\frac{4+4+16}{9}=\frac83,\qquad
+\boxed{d(X,K)=\frac{2\sqrt6}3}.
+\]
+
+\textbf{(c) Mutual distance.}
+Since $V_L+V_K=\R^4$, the distance formula gives
+$d(L,K)=d(p_0-q_0,\R^4)=0$ for any $p_0\in L,q_0\in K$.
+There is also an explicit common point: $(3,2,-3,1)$ satisfies all four equations.
+
+\answer{6}
+The normal of $H$ is $n=(1,-1,-3,1)$. For the first generator $b_1=(1,-2,0,1)$,
+\[
+n\cdot b_1=1+2+0+1=4.
+\]
+Therefore $q=b_1/2=(1/2,-1,0,1/2)$ lies in $V$ and satisfies
+\[
+n\cdot q=2.
+\]
+Thus $q\in H\cap V$. A common point realizes distance zero, so $d(H,V)=0$.
+
+\answer{7}
+\textbf{(a)} Add the homogeneous equations to get $2x+2z=0$; subtract them to
+get $2y+2t=0$. Thus the director subspace is
+\[
+W=\{(x,y,-x,-y):x,y\in\R\}
+=\Span\{(1,0,-1,0),(0,1,0,-1)\}.
+\]
+The two displayed generators are orthogonal and have norm $\sqrt2$.
+Their normalizations give the stated orthonormal basis.
+
+\textbf{(b)} The normals $n_1=(1,1,1,1)$ and $n_2=(1,-1,1,-1)$ satisfy
+\[
+n_1\cdot n_2=1-1+1-1=0,\qquad \|n_1\|^2=\|n_2\|^2=4.
+\]
+At $M$ the equation residuals are $n_1\cdot M-2=0$ and $n_2\cdot M=2$.
+Thus
+\[
+M-Q=\frac04n_1+\frac24n_2=\tfrac12(1,-1,1,-1),\qquad
+Q=(\tfrac32,\tfrac12,-\tfrac12,\tfrac12).
+\]
+Check $Q\in S$:
+\[
+\tfrac32+\tfrac12-\tfrac12+\tfrac12=2,\qquad
+\tfrac32-\tfrac12-\tfrac12-\tfrac12=0.
+\]
+Since $M-Q\in W^\perp$, this is the orthogonal projection and
+$d(M,S)=\|n_2/2\|=1$.
+
+\answer{8}
+Here $p_0=(1,-1,2)$, $a=(1,2,2)$ and $M-p_0=(3,2,-2)$.
+The projection parameter is
+\[
+s=\frac{(3,2,-2)\cdot(1,2,2)}{1+4+4}
+=\frac{3+4-4}{9}=\frac13.
+\]
+Therefore
+\[
+Q=p_0+\tfrac13a=(\tfrac43,-\tfrac13,\tfrac83),\qquad
+M-Q=(\tfrac83,\tfrac43,-\tfrac83).
+\]
+The scalar product $(M-Q)\cdot a=(8+8-16)/3=0$ verifies perpendicularity.
+Thus $Q$ is the nearest point on the line, and
+\[
+d(M,d)=\sqrt{\frac{64+16+64}{9}}=\sqrt{16}=4.
+\]
+
+\fi

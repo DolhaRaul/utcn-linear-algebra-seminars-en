@@ -1,0 +1,403 @@
+\chapter{Inner Product Identities, Orthogonality and Orthonormal Bases}
+
+\section*{Worked problems}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 1}
+Let $V$ be an inner product space over $\R$ or $\C$, with induced norm
+$\|u\|=\sqrt{\langle u,u\rangle}$. Cauchy--Schwarz gives
+$|\langle u,v\rangle|\le\|u\|\|v\|$.
+For nonnegative quantities, an inequality is equivalent to the inequality
+between their squares. Check nonnegativity before squaring.
+
+\exercise[Worked problem]{1}
+Let $V$ be an inner product space over $\R$ or $\C$.
+Suppose $u,v\in V$, $\|u\|\le1$ and $\|v\|\le1$. Prove that
+\[
+\sqrt{1-\|u\|^2}\sqrt{1-\|v\|^2}\le1-|\langle u,v\rangle|.
+\]
+\par\noindent\textbf{R:} The inequality holds over both $\R$ and $\C$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 2}
+The norm induced by an inner product satisfies the parallelogram law:
+\[
+\|u+v\|^2+\|u-v\|^2=2\bigl(\|u\|^2+\|v\|^2\bigr).
+\]
+It is valid in real and complex inner product spaces. The identity is a property
+of inner product norms; it is not an axiom of an arbitrary norm.
+
+\exercise[Worked problem]{2}
+Suppose $u,v$ belong to an inner product space and
+\[
+\|u\|=3,\qquad\|u+v\|=4,\qquad\|u-v\|=6.
+\]
+Find $\|v\|$.
+\par\noindent\textbf{R:} $\|v\|=\sqrt{17}$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 3}
+In a \emph{real} inner product space, the inner product is bilinear and symmetric.
+Use $\|x\|^2=\langle x,x\rangle$ and expand both slots.
+In the complex case conjugate symmetry replaces symmetry, so expansions must
+retain conjugates; here the hypothesis is explicitly real.
+
+\exercise[Worked problem]{3}
+Let $V$ be a real inner product space. Prove that, for every $u,v\in V$,
+\[
+\langle u,v\rangle=\frac{\|u+v\|^2-\|u-v\|^2}{4}.
+\]
+\par\noindent\textbf{R:} The stated real polarization identity holds.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 4}
+Recall the parallelogram law and the homogeneity of the induced norm:
+\[
+\|a+b\|^2+\|a-b\|^2=2\|a\|^2+2\|b\|^2,
+\qquad\|\lambda a\|^2=|\lambda|^2\|a\|^2.
+\]
+The midpoint of $u$ and $v$ is $(u+v)/2$.
+
+\exercise[Worked problem]{4}
+Suppose $u,v,w$ belong to an inner product space. Prove that
+\[
+\left\|w-\frac{u+v}{2}\right\|^2
+=\frac{\|w-u\|^2+\|w-v\|^2}{2}-\frac{\|u-v\|^2}{4}.
+\]
+\par\noindent\textbf{R:} The identity holds for every $u,v,w$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 5}
+An inner product on a real vector space is positive definite, symmetric and
+bilinear. In particular, $B(\lambda x,y)=\lambda B(x,y)$ for \emph{every} real
+scalar, including negative ones, and $B(x+y,z)=B(x,z)+B(y,z)$.
+One explicit counterexample to an axiom is sufficient to disprove the claim.
+
+\exercise[Worked problem]{5}
+Show that the function $B:\R^2\times\R^2\to\R$ defined by
+\[
+B\bigl((x_1,x_2),(y_1,y_2)\bigr)=|x_1y_1|+|x_2y_2|
+\]
+is not an inner product on $\R^2$.
+\par\noindent\textbf{R:} It is not an inner product: real homogeneity and additivity fail.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 6}
+In this problem use the canonical inner product $\langle x,y\rangle=\sum_i x_i y_i$.
+Gram--Schmidt subtracts projections onto the preceding orthogonal vectors:
+\[
+u_1=v_1,\qquad u_j=v_j-\sum_{i<j}\frac{\langle v_j,u_i\rangle}{\|u_i\|^2}u_i.
+\]
+Discard a zero residual if it occurs; normalize nonzero residuals by $e_i=u_i/\|u_i\|$.
+To find $S^\perp$, impose $\langle x,u_i\rangle=0$ for a basis of $S$.
+In $\R^n$, $\dim S+\dim S^\perp=n$.
+
+\exercise[Worked problem]{6}
+In $\R^4$ with the canonical inner product, let $S=\Span\{v_1,v_2,v_3\}$, where
+\[
+v_1=(1,-1,1,1),\quad v_2=(1,-2,-2,3),\quad v_3=(-5,2,-2,5).
+\]
+\begin{enumerate}
+\item Apply Gram--Schmidt to construct an orthogonal basis of $S$, then normalize it.
+\par\noindent\textbf{R:} One orthogonal basis is $(u_1,u_2,u_3)$ with
+\[
+u_1=(1,-1,1,1),\quad u_2=(0,-1,-3,2),\quad u_3=(-2,1,1,2).
+\]
+An orthonormal basis is $(u_1/2,u_2/\sqrt{14},u_3/\sqrt{10})$; $\dim S=3$.
+\item Find a basis and an orthonormal basis of $S^\perp$.
+\par\noindent\textbf{R:} $S^\perp=\Span\{(7,9,-1,3)\}$;
+an orthonormal basis is $\{(7,9,-1,3)/(2\sqrt{35})\}$.
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 7}
+For a homogeneous system $Ax=0$ in $\R^n$, first find a basis of $\ker A$ by
+Gaussian elimination and free parameters. Then apply Gram--Schmidt to that basis.
+A parametrization gives generators; independence must also be checked.
+For an orthogonal list, normalization divides each vector by its own norm.
+
+\exercise[Worked problem]{7}
+Let $S$ be the solution subspace of the following system in $\R^5$, with the
+canonical inner product:
+\[
+\begin{cases}
+x+y+z-t=0,\\x+2y+3z+w=0,\\x-y-3z-3t-2w=0.
+\end{cases}
+\]
+Find an orthonormal basis of $S$.
+\par\noindent\textbf{R:} $\dim S=3$; one orthonormal basis is
+\[
+\left\{\frac{(1,-1,0,0,1)}{\sqrt3},\quad
+\frac{(0,-1,1,0,-1)}{\sqrt3},\quad
+\frac{(3,1,-1,3,-2)}{2\sqrt6}\right\}.
+\]
+
+\Needspace{17\baselineskip}
+\section*{Proposed problems}
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 8}
+Recall the Gram--Schmidt formula from Problem 6. The vectors produced must be
+nonzero and pairwise orthogonal. Dividing by their lengths gives an orthonormal
+basis of the same span.
+
+\exercise[Proposed]{8}
+In $\R^4$ with the canonical inner product, apply Gram--Schmidt to
+\[
+v_1=(1,2,2,-1),\quad v_2=(1,1,-5,3),\quad v_3=(3,2,8,-7).
+\]
+Find an orthogonal basis of their span and normalize it.
+\par\noindent\textbf{R:} An orthogonal basis is $(u_1,u_2,u_3)$, where
+\[
+u_1=(1,2,2,-1),\quad u_2=(2,3,-3,2),\quad u_3=(2,-1,-1,-2).
+\]
+An orthonormal basis is $(u_1/\sqrt{10},u_2/\sqrt{26},u_3/\sqrt{10})$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 9}
+For $S=\ker A$ in a Euclidean space, $S^\perp$ is the row space of $A$.
+Use a basis of the kernel and independent original rows of $A$; check that the
+dimensions add to the ambient dimension. In particular, every proposed basis
+vector of $S$ must satisfy every original equation.
+
+\exercise[Proposed]{9}
+In $\R^4$ with the canonical inner product, let $S$ be the solution set of
+\[
+\begin{cases}x+y-z+t=0,\\x-y-z+2t=0,\\x+3y-z=0.\end{cases}
+\]
+Find a basis of $S$ and a basis of $S^\perp$.
+\par\noindent\textbf{R:}
+\[
+\mathcal B_S=\{(1,0,1,0),(-3,1,0,2)\},\quad
+\mathcal B_{S^\perp}=\{(1,1,-1,1),(1,-1,-1,2)\}.
+\]
+Both dimensions are $2$.
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 10}
+An orthogonal family of nonzero vectors is independent. To extend it, find its
+orthogonal complement by solving the equations of orthogonality, then
+orthogonalize a basis of that complement. Four nonzero orthogonal vectors in
+$\R^4$ form an orthogonal basis.
+
+\exercise[Proposed]{10}
+In $\R^4$ with the canonical inner product, verify that
+\[
+v_1=(2,-1,3,1),\qquad v_2=(-1,2,1,1)
+\]
+are orthogonal, and extend them to an orthogonal basis of $\R^4$.
+\par\noindent\textbf{R:} One extension is
+\[
+\{(2,-1,3,1),(-1,2,1,1),(-1,-1,0,1),(-3,-1,3,-4)\}.
+\]
+
+\Needspace{12\baselineskip}
+\subsection*{Preliminary Theory for Problem 11}
+For a hyperplane $U=\{x\in\R^n:n_0\cdot x=0\}$ with $n_0\ne0$, its orthogonal complement
+is $\Span\{n_0\}$ and $\dim U=n-1$.
+To construct an orthonormal basis of $U$, find mutually orthogonal nonzero
+solutions and normalize them. The number of vectors must equal $\dim U$.
+
+\exercise[Proposed]{11}
+In $\R^4$ with the canonical inner product, let
+\[
+U=\{(x,y,z,t):2x-y-z+3t=0\}.
+\]
+Find an orthonormal basis of $U$ and an orthonormal basis of $U^\perp$.
+\par\noindent\textbf{R:}
+\[
+\mathcal E_U=\left\{\frac{(0,1,-1,0)}{\sqrt2},
+\frac{(1,1,1,0)}{\sqrt3},\frac{(2,-1,-1,-2)}{\sqrt{10}}\right\},
+\]
+\[
+\mathcal E_{U^\perp}=\{(2,-1,-1,3)/\sqrt{15}\}.
+\]
+
+\Needspace{9\baselineskip}
+\section*{Solutions to the worked problems}
+
+\answer{1}
+Set $a=\|u\|$ and $b=\|v\|$. Then $0\le a,b\le1$, and Cauchy--Schwarz gives
+\[
+0\le1-ab\le1-|\langle u,v\rangle|.
+\]
+It remains to prove $\sqrt{1-a^2}\sqrt{1-b^2}\le1-ab$.
+Both sides are nonnegative. Their squared difference is
+\begin{align*}
+(1-ab)^2-(1-a^2)(1-b^2)
+&=(1-2ab+a^2b^2)-(1-a^2-b^2+a^2b^2)\\
+&=a^2-2ab+b^2=(a-b)^2\ge0.
+\end{align*}
+Taking nonnegative square roots and then using Cauchy--Schwarz yields
+\[
+\sqrt{1-a^2}\sqrt{1-b^2}\le1-ab\le1-|\langle u,v\rangle|.
+\]
+All square roots and comparisons are justified by $a,b\in[0,1]$.
+
+\answer{2}
+Apply the parallelogram law before substituting the given lengths:
+\[
+\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2.
+\]
+Thus
+\[
+4^2+6^2=2\cdot3^2+2\|v\|^2,
+\qquad52=18+2\|v\|^2.
+\]
+Subtracting $18$ and dividing by $2$ gives
+\[
+\|v\|^2=\frac{52-18}{2}=17.
+\]
+Since a norm is nonnegative, $\boxed{\|v\|=\sqrt{17}}$.
+
+\answer{3}
+Expand using bilinearity and symmetry:
+\begin{align*}
+\|u+v\|^2
+&=\langle u+v,u+v\rangle\\
+&=\langle u,u\rangle+\langle u,v\rangle
++\langle v,u\rangle+\langle v,v\rangle\\
+&=\|u\|^2+2\langle u,v\rangle+\|v\|^2,\\[3pt]
+\|u-v\|^2
+&=\langle u-v,u-v\rangle\\
+&=\langle u,u\rangle-\langle u,v\rangle
+-\langle v,u\rangle+\langle v,v\rangle\\
+&=\|u\|^2-2\langle u,v\rangle+\|v\|^2.
+\end{align*}
+Subtract the second identity from the first:
+\[
+\|u+v\|^2-\|u-v\|^2=4\langle u,v\rangle.
+\]
+Dividing by $4$ gives the required formula. The real hypothesis justifies
+$\langle v,u\rangle=\langle u,v\rangle$.
+
+\answer{4}
+Put $a=w-u$ and $b=w-v$. Then
+\[
+a+b=2w-u-v,\qquad a-b=v-u.
+\]
+The parallelogram law gives
+\[
+\|2w-u-v\|^2+\|v-u\|^2
+=2\|w-u\|^2+2\|w-v\|^2.
+\]
+Since $2w-u-v=2\bigl(w-(u+v)/2\bigr)$ and $\|v-u\|=\|u-v\|$,
+\[
+4\left\|w-\frac{u+v}{2}\right\|^2
+=2\|w-u\|^2+2\|w-v\|^2-\|u-v\|^2.
+\]
+Divide every term by $4$ to obtain the stated identity.
+
+\answer{5}
+Take $e=(1,0)$. Then $B(e,e)=1$, but
+\[
+B(-e,e)=|(-1)\cdot1|+|0\cdot0|=1
+\ne-1=-B(e,e).
+\]
+Thus the homogeneity axiom fails for the real scalar $-1$.
+There is also an explicit failure of additivity:
+\[
+B(e+(-e),e)=B(0,e)=0,
+\qquad B(e,e)+B(-e,e)=1+1=2.
+\]
+Although $B(x,x)=x_1^2+x_2^2$ is positive definite, positivity alone does not
+make $B$ an inner product.
+
+\answer{6}
+\textbf{(a) Gram--Schmidt.}
+Set $u_1=v_1$, with $\|u_1\|^2=4$.
+The first projection coefficient is
+\[
+\langle v_2,u_1\rangle=1+2-2+3=4,
+\qquad u_2=v_2-u_1=(0,-1,-3,2),\quad\|u_2\|^2=14.
+\]
+For the third vector,
+\[
+\langle v_3,u_1\rangle=-5-2-2+5=-4,\qquad
+\langle v_3,u_2\rangle=-2+6+10=14.
+\]
+Subtract the projections successively:
+\begin{align*}
+v_3-\frac{-4}{4}u_1&=v_3+u_1=(-4,1,-1,6),\\
+(v_3+u_1)-\frac{14}{14}u_2&=(-4,2,2,4)=2(-2,1,1,2).
+\end{align*}
+Rescaling the last nonzero residual, choose $u_3=(-2,1,1,2)$.
+Direct checks give
+\[
+u_1\cdot u_2=1-3+2=0,\quad
+u_1\cdot u_3=-2-1+1+2=0,\quad
+u_2\cdot u_3=-1-3+4=0.
+\]
+Their squared norms are $4,14,10$. Each new vector was obtained by subtracting
+combinations of the preceding ones, so the span is unchanged. Nonzero orthogonal
+vectors are independent. Therefore
+\[
+\boxed{\mathcal E_S=(u_1/2,u_2/\sqrt{14},u_3/\sqrt{10}),\qquad\dim S=3.}
+\]
+\textbf{(b) The orthogonal complement.}
+Writing a candidate as $(x,y,z,t)$, the equations are
+\[
+\begin{cases}x-y+z+t=0,\\-y-3z+2t=0,\\-2x+y+z+2t=0.\end{cases}
+\]
+The coefficient matrix reduces as follows; the right-hand side remains zero.
+\begin{align*}
+\begin{pmatrix}1&-1&1&1\\0&-1&-3&2\\-2&1&1&2\end{pmatrix}&\overset{R_3\leftarrow R_3+2R_1}{\sim}\begin{pmatrix}1&-1&1&1\\0&-1&-3&2\\0&-1&3&4\end{pmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3-R_2}{\sim}\begin{pmatrix}1&-1&1&1\\0&-1&-3&2\\0&0&6&2\end{pmatrix}.\end{align*}
+
+Back-substitution gives $z=-t/3$, $y=-3z+2t=3t$ and
+$x=y-z-t=7t/3$. Write $t=3s$ to describe all solutions:
+\[
+(x,y,z,t)=s(7,9,-1,3),\qquad s\in\R.
+\]
+The nonzero generator has squared norm $49+81+1+9=140$.
+Thus
+\[
+\boxed{\mathcal B_{S^\perp}=\{(7,9,-1,3)\},\qquad
+\mathcal E_{S^\perp}=\{(7,9,-1,3)/(2\sqrt{35})\}.}
+\]
+The dimension check is $3+1=4$.
+
+\answer{7}
+Reduce the coefficient matrix; the right-hand side remains zero:
+\begin{align*}
+\begin{pmatrix}1&1&1&-1&0\\1&2&3&0&1\\1&-1&-3&-3&-2\end{pmatrix}&\overset{R_2\leftarrow R_2-R_1}{\sim}\begin{pmatrix}1&1&1&-1&0\\0&1&2&1&1\\1&-1&-3&-3&-2\end{pmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3-R_1}{\sim}\begin{pmatrix}1&1&1&-1&0\\0&1&2&1&1\\0&-2&-4&-2&-2\end{pmatrix}\\[3pt]
+&\overset{R_3\leftarrow R_3+2R_2}{\sim}\begin{pmatrix}1&1&1&-1&0\\0&1&2&1&1\\0&0&0&0&0\end{pmatrix}.\end{align*}
+
+The remaining equations give
+\[
+y=-2z-t-w,\qquad x=-y-z+t=z+2t+w.
+\]
+Hence all solutions are
+\[
+(x,y,z,t,w)=z(1,-2,1,0,0)+t(2,-1,0,1,0)+w(1,-1,0,0,1).
+\]
+The free coordinates $z,t,w$ show that these three generators are independent.
+For simpler Gram--Schmidt arithmetic, order them as
+\[
+v_1=(1,-1,0,0,1),\quad v_2=(1,-2,1,0,0),\quad v_3=(2,-1,0,1,0).
+\]
+Take $u_1=v_1$. Its squared norm is $3$, and $v_2\cdot u_1=3$, so
+\[
+u_2=v_2-u_1=(0,-1,1,0,-1),\qquad\|u_2\|^2=3.
+\]
+Next, $v_3\cdot u_1=3$ and $v_3\cdot u_2=1$. Subtract the two projections:
+\[
+v_3-u_1=(1,0,0,1,-1),
+\]
+\[
+v_3-u_1-\tfrac13u_2=(1,\tfrac13,-\tfrac13,1,-\tfrac23)
+=\tfrac13(3,1,-1,3,-2).
+\]
+Choose the rescaled residual $u_3=(3,1,-1,3,-2)$.
+The Gram matrix of this list is
+\[
+(u_i\cdot u_j)_{i,j=1}^3=\operatorname{diag}(3,3,24).
+\]
+For example, $u_1\cdot u_3=3-1-2=0$ and
+$u_2\cdot u_3=-1-1+2=0$; the other off-diagonal product also vanishes.
+The span has been preserved and the three vectors are nonzero. Normalize:
+\[
+\boxed{\mathcal E_S=\{u_1/\sqrt3,\ u_2/\sqrt3,\ u_3/(2\sqrt6)\}.}
+\]
+

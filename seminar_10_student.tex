@@ -1,0 +1,496 @@
+% Seminarul 10 -- Inginerie Electrica, anul I, UTCN.
+% Surse: D. Cimpean, An Invitation to Linear Algebra and Analytic Geometry,
+% ed. a II-a, 2024, sect. 5.4--5.6, pp. 69--77; ex. 5.6 (p. 80), 5.11 (p. 81).
+% Curs5-6_7_Spatii cu produs scalar_Var lin(1).pdf (teoria varietatilor liniare,
+% determinantul Gram si distantele);
+% S9_29.11.2024_Sp cu prod scalar_Var lin_Distante.pdf: ex. 1, 2 si 5.
+% M10.1 = ex. 1 din model; M10.5 = ex. 5 din model.
+% Ex. 5.6 este reluat din seminarul 9; la 5.11 b) calculul distantei este tema.
+% Fragment pentru main.tex existent; selectorul gestioneaza numarul capitolului.
+\chapter{\texorpdfstring{Variet\u{a}\textcommabelow{t}i liniare. Determinantul Gram. Distan\textcommabelow{t}e}%
+  {Varietati liniare. Determinantul Gram. Distante}}
+
+\^{I}n tot seminarul lucr\u{a}m \^{i}n $\R^n$ cu produsul scalar canonic
+$(u|v)=\sum_{i=1}^n u_i v_i$ \textcommabelow{s}i norma $\|u\|=\sqrt{(u|u)}$.
+
+\section*{Exerci\textcommabelow{t}ii pentru seminar: enun\textcommabelow{t}uri}
+
+\prelimtheory{5.6}
+Pentru un sistem de generatori, verific\u{a}m mai \^{i}nt\^{a}i dac\u{a} exist\u{a} vectori
+redundan\textcommabelow{t}i \textcommabelow{s}i putem extrage o baz\u{a} \^{i}nainte de Gram--Schmidt.
+Dac\u{a} aplic\u{a}m procedeul \^{i}ntregului sistem, un vector rezultat nul se
+elimin\u{a}; normaliz\u{a}m numai vectorii nenuli. Num\u{a}rul vectorilor din baza
+ortonormal\u{a} final\u{a} este dimensiunea subspa\textcommabelow{t}iului, care poate fi mai mic\u{a}
+dec\^{a}t num\u{a}rul generatorilor ini\textcommabelow{t}iali.
+
+\exercise[Cartea, cap. 5, p. 80]{5.6}
+Determina\textcommabelow{t}i o baz\u{a} ortonormal\u{a} a subspa\textcommabelow{t}iului $U\subset\R^4$ generat de
+\[
+ v_1=(1,-1,1,-1),\qquad
+ v_2=(5,1,1,1),\qquad
+ v_3=(-3,-3,1,-3).
+\]
+Preciza\textcommabelow{t}i \textcommabelow{s}i dimensiunea lui $U$.
+\shortanswer{$\dim U=2$, iar o baz\u{a} ortonormal\u{a} este
+\[
+ \left\{\frac{(1,-1,1,-1)}{2},\quad
+ \frac{(2,1,0,1)}{\sqrt6}\right\}.
+\]}
+
+\clearpage
+\prelimtheory{M10.1}
+O varietate liniar\u{a} este o mul\textcommabelow{t}ime $L=v_0+V_L$, cu $V_L$ subspa\textcommabelow{t}iu
+vectorial (numit subspa\textcommabelow{t}iu director). Dac\u{a} un sistem $AX=b$ este
+compatibil, alegem o solu\textcommabelow{t}ie particular\u{a} $v_0$ \textcommabelow{s}i ob\textcommabelow{t}inem
+$V_L=\ker A$, $\dim L=\dim V_L$. Pentru $b=0$, mul\textcommabelow{t}imea solu\textcommabelow{t}iilor
+este chiar subspa\textcommabelow{t}iul $\ker A$. O varietate liniar\u{a} este subspa\textcommabelow{t}iu
+dac\u{a} \textcommabelow{s}i numai dac\u{a} \^{i}l con\textcommabelow{t}ine pe $0$.
+
+Dac\u{a} $L_1=a+U$, $L_2=b+W$, atunci, folosind o baz\u{a}
+$(e_1,\ldots,e_k)$ a lui $U+W$,
+\[
+ \begin{gathered}
+ G(e_1,\ldots,e_k)=\det\bigl[(e_i|e_j)\bigr]_{i,j=1}^k,\\
+ d(L_1,L_2)=d(a-b,U+W)
+ =\sqrt{\frac{G(e_1,\ldots,e_k,a-b)}{G(e_1,\ldots,e_k)}}.
+ \end{gathered}
+\]
+\^{I}ntr-adev\u{a}r, diferen\textcommabelow{t}ele punctelor au forma
+$(a+u)-(b+w)=a-b+(u-w)$, iar $U-W=U+W$, fiindc\u{a} $-W=W$.
+Extragem o baz\u{a} a sumei \^{i}nainte de a aplica formula, pentru ca
+numitorul s\u{a} fie nenul. Dac\u{a} variet\u{a}\textcommabelow{t}ile au un punct comun, distan\textcommabelow{t}a
+este $0$. \^{I}n dimensiune finit\u{a}, distan\textcommabelow{t}a dintre dou\u{a} variet\u{a}\textcommabelow{t}i liniare
+nevide este atins\u{a}.
+
+\exercise[Modelul S9, ex. 1, pp. 1--4]{M10.1}
+Se dau urm\u{a}toarele mul\textcommabelow{t}imi \^{i}n $\R^3$:
+\[
+ D:\begin{cases}x+y+z=0\\2x-3z=0,\end{cases}
+ \qquad
+ L:\begin{cases}x-2y+z=3\\x-y=0,\end{cases}
+ \qquad P:5x-2y+z=0.
+\]
+\begin{enumerate}
+\item[a)] Care dintre mul\textcommabelow{t}imi sunt subspa\textcommabelow{t}ii vectoriale? Argumenta\textcommabelow{t}i.
+\item[b)] Determina\textcommabelow{t}i c\^{a}te o baz\u{a} \textcommabelow{s}i dimensiunea subspa\textcommabelow{t}iilor de la a).
+Scrie\textcommabelow{t}i \textcommabelow{s}i $L=v_0+V_L$, preciz\^{a}nd o baz\u{a} \textcommabelow{s}i dimensiunea lui $V_L$.
+\item[c)] Determina\textcommabelow{t}i o baz\u{a} ortonormal\u{a} a subspa\textcommabelow{t}iului de dimensiune $2$.
+\item[d)] Determina\textcommabelow{t}i complementul ortogonal $D^\perp$, o baz\u{a} \textcommabelow{s}i dimensiunea sa.
+\item[e)] Determina\textcommabelow{t}i $d(L,P)$, dac\u{a} exist\u{a}. Argumenta\textcommabelow{t}i.
+\item[f)] Determina\textcommabelow{t}i $d(D,L)$ folosind determinantul Gram.
+\end{enumerate}
+\shortanswer{a) $D,P$ sunt subspa\textcommabelow{t}ii; $L$ este varietate liniar\u{a}, dar nu subspa\textcommabelow{t}iu.
+  \par b) $B_D=\{(3,-5,2)\}$, $\dim D=1$;
+  $B_P=\{(1,0,-5),(0,1,2)\}$, $\dim P=2$;
+  $L=(0,0,3)+V_L$, $B_{V_L}=\{(1,1,1)\}$, $\dim L=\dim V_L=1$.
+  \par c) $\left\{(1,0,-5)/\sqrt{26},\ (5,13,1)/\sqrt{195}\right\}$.
+  \par d) $D^\perp=\{(x,y,z)\mid 3x-5y+2z=0\}$,
+  $B_{D^\perp}=\{(2,0,-3),(0,2,5)\}$, $\dim D^\perp=2$.
+  \par e) $d(L,P)=0$; intersec\textcommabelow{t}ia este punctul $(-3/4,-3/4,9/4)$.
+  \quad f) $d(D,L)=24/\sqrt{114}$.}
+
+\clearpage
+\prelimtheory{5.11}
+Dac\u{a} $L$ este subspa\textcommabelow{t}iu \textcommabelow{s}i $K=u_0+V_K$, distan\textcommabelow{t}a se reduce la
+distan\textcommabelow{t}a dintre vectorul $u_0$ \textcommabelow{s}i subspa\textcommabelow{t}iul $L+V_K$.
+Cu o baz\u{a} $(e_1,\ldots,e_k)$ a sumei,
+\[
+ d(L,K)=d(u_0,L+V_K)
+       =\sqrt{\frac{G(e_1,\ldots,e_k,u_0)}{G(e_1,\ldots,e_k)}}.
+\]
+Dintr-un sistem de generatori al sumei p\u{a}str\u{a}m doar vectorii liniar
+independen\textcommabelow{t}i. \^{I}n $\R^n$, pentru $A=[\,e_1\ \cdots\ e_k\,]$,
+$G(e_1,\ldots,e_k)=\det(A^TA)$; dac\u{a} $k=n$, acesta este $(\det A)^2$.
+
+\exercise[Cartea, p. 81, a)--b); modelul S9, ex. 2]{5.11}
+Fie subspa\textcommabelow{t}iul \textcommabelow{s}i varietatea liniar\u{a} din $\R^4$
+\[
+ \begin{aligned}
+ L&=\operatorname{Span}\{(2,1,0,1),(0,2,1,-1),(2,-1,-1,2)\},\\
+ K&=\{(x,y,z,t)\in\R^4\mid x-y+z+t=1,\ x+t=4,\ x+y-2z=0\}.
+ \end{aligned}
+\]
+\begin{enumerate}
+\item[a)] Scrie\textcommabelow{t}i $K=u_0+V_K$. Determina\textcommabelow{t}i baze \textcommabelow{s}i dimensiuni pentru
+$L$, $V_K$ \textcommabelow{s}i $L+V_K$.
+\item[b)] \textbf{Tem\u{a}.} Calcula\textcommabelow{t}i $d(L,K)$ cu formula determinantului Gram.
+\end{enumerate}
+\shortanswer{a) Not\^{a}nd $l_1=(2,1,0,1)$, $l_2=(0,2,1,-1)$ \textcommabelow{s}i
+  $w=(1,1,1,-1)$, avem $B_L=\{l_1,l_2\}$, $\dim L=2$;
+  $K=(4,10,7,0)+V_K$, $B_{V_K}=\{w\}$, $\dim K=\dim V_K=1$;
+  $B_{L+V_K}=\{l_1,l_2,w\}$, $\dim(L+V_K)=3$.
+  \quad b) \textbf{Tem\u{a}:} $d(L,K)=7/2$.}
+
+\clearpage
+\prelimtheory{M10.5}
+Pentru un hiperplan $H$ de ecua\textcommabelow{t}ie $(X|n)+c=0$, unde $n\ne 0$,
+subspa\textcommabelow{t}iul director este $V_H=n^\perp$. Dac\u{a} dreapta
+$D=a+\operatorname{Span}\{d\}$ are $(d|n)=0$, atunci direc\textcommabelow{t}ia sa este
+con\textcommabelow{t}inut\u{a} \^{i}n $V_H$: fie $D\subset H$, fie $D$ \textcommabelow{s}i $H$ sunt disjuncte
+\textcommabelow{s}i paralele. \^{I}n ambele situa\textcommabelow{t}ii,
+\[
+ d(D,H)=d(a,H)=\frac{|(a|n)+c|}{\|n\|}.
+\]
+Dac\u{a} $(d|n)\ne0$, dreapta intersecteaz\u{a} hiperplanul, iar distan\textcommabelow{t}a
+este nul\u{a}.
+
+\exercise[Modelul S9, ex. 5, pp. 10--11 ale PDF-ului]{M10.5}
+Se dau, \^{i}n $\R^3$, dreapta $D$ \textcommabelow{s}i planele $P,Q$:
+\[
+ D:\begin{cases}x=1+3t\\y=5+t\\z=7-t,\end{cases}
+ \quad t\in\R;\qquad
+ \begin{aligned}
+  &P:x-y+2z+2=0,\\
+  &Q:3x-y+7z=0.
+ \end{aligned}
+\]
+\begin{enumerate}
+\item[a)] Determina\textcommabelow{t}i $d(D,P)$, dac\u{a} exist\u{a}. Argumenta\textcommabelow{t}i.
+\item[b)] Indica\textcommabelow{t}i care dintre mul\textcommabelow{t}imi sunt subspa\textcommabelow{t}ii vectoriale. Justifica\textcommabelow{t}i.
+\item[c)] Identifica\textcommabelow{t}i variet\u{a}\textcommabelow{t}ile liniare \textcommabelow{s}i scrie\textcommabelow{t}i subspa\textcommabelow{t}iile lor
+directoare, indic\^{a}nd c\^{a}te o baz\u{a}.
+\item[d)] Determina\textcommabelow{t}i dimensiunile structurilor considerate.
+\end{enumerate}
+\shortanswer{a) $d(D,P)=12/\sqrt6=2\sqrt6$;
+  b) doar $Q$ este subspa\textcommabelow{t}iu vectorial.
+  \par c) $D=(1,5,7)+V_D$, $B_{V_D}=\{(3,1,-1)\}$;
+  $P=(-2,0,0)+V_P$, $B_{V_P}=\{(1,1,0),(-2,0,1)\}$;
+  $Q=V_Q$, $B_{V_Q}=\{(1,3,0),(0,7,1)\}$.
+  \par d) $\dim D=1$, $\dim P=\dim Q=2$.}
+
+\Needspace{4\baselineskip}
+\section*{Exerci\textcommabelow{t}ii pentru acas\u{a}: enun\textcommabelow{t}uri}
+Pentru acas\u{a} r\u{a}m\^{a}ne subpunctul \textbf{5.11 b)} (calculul distan\textcommabelow{t}ei
+cu determinantul Gram), enun\textcommabelow{t}at mai sus.
+
+
+\clearpage
+\section*{Rezolv\u{a}rile exerci\textcommabelow{t}iilor pentru seminar}
+
+\answer{5.6}
+\textbf{1. Extragerea unei baze a subspa\textcommabelow{t}iului.}
+Observ\u{a}m rela\textcommabelow{t}ia
+\[
+ 2v_1-v_2=(2,-2,2,-2)-(5,1,1,1)=(-3,-3,1,-3)=v_3.
+\]
+Astfel, $U=\operatorname{Span}\{v_1,v_2\}$.
+Vectorii $v_1,v_2$ sunt independen\textcommabelow{t}i: \^{i}n rela\textcommabelow{t}ia
+$\lambda v_1+\mu v_2=0$, coordonatele a doua \textcommabelow{s}i a treia dau
+\[
+ -\lambda+\mu=0,\qquad\lambda+\mu=0,
+\]
+de unde $\lambda=\mu=0$. Deci $\dim U=2$.
+
+\textbf{2. Gram--Schmidt \textcommabelow{s}i normalizarea.}
+Punem $u_1=v_1=(1,-1,1,-1)$, cu $\|u_1\|^2=4$. Calcul\u{a}m
+\[
+ (v_2|u_1)=5-1+1-1=4,
+\]
+astfel \^{i}nc\^{a}t
+\[
+ u_2=v_2-\frac{4}{4}u_1=(4,2,0,2),\qquad
+ \|u_2\|^2=16+4+0+4=24.
+\]
+Verific\u{a}m $(u_1|u_2)=4-2+0-2=0$. Normalizarea d\u{a}
+\[
+ q_1=\frac{u_1}{2}=\frac{(1,-1,1,-1)}2,\qquad
+ q_2=\frac{u_2}{\sqrt{24}}=\frac{(2,1,0,1)}{\sqrt6}.
+\]
+Cei doi vectori au normele egale cu $1$, sunt ortogonali \textcommabelow{s}i genereaz\u{a}
+acela\textcommabelow{s}i subspa\textcommabelow{t}iu ca $v_1,v_2$. A\textcommabelow{s}adar,
+\[
+ \boxed{B_U=\left\{\frac{(1,-1,1,-1)}2,
+                      \frac{(2,1,0,1)}{\sqrt6}\right\},\qquad\dim U=2.}
+\]
+
+\textbf{Aplicarea procedeului \^{i}ntregului sistem de generatori.}
+Coeficien\textcommabelow{t}ii de la al treilea pas ar fi
+\[
+ \frac{(v_3|u_1)}{\|u_1\|^2}=\frac{4}{4}=1,\qquad
+ \frac{(v_3|u_2)}{\|u_2\|^2}=\frac{-24}{24}=-1.
+\]
+Prin urmare,
+\[
+ u_3=v_3-u_1+u_2=v_3-v_1+(v_2-v_1)=0.
+\]
+Acest vector nul reflect\u{a} dependen\textcommabelow{t}a liniar\u{a} a generatorilor ini\textcommabelow{t}iali.
+\^{I}l elimin\u{a}m \textcommabelow{s}i normaliz\u{a}m numai vectorii nenuli $u_1,u_2$.
+
+\clearpage
+\answer{M10.1}
+
+\textbf{a)--b) Subspa\textcommabelow{t}ii, baze, dimensiuni \textcommabelow{s}i subspa\textcommabelow{t}iu director.}
+
+Pentru $D$ \textcommabelow{s}i $P$ sistemele sunt omogene; mul\textcommabelow{t}imile solu\textcommabelow{t}iilor
+sunt nuclee ale unor aplica\textcommabelow{t}ii liniare, deci subspa\textcommabelow{t}ii ale lui $\R^3$.
+
+Din ecua\textcommabelow{t}iile lui $D$, aleg\^{a}nd $z=2s$, ob\textcommabelow{t}inem
+\[
+ 2x-3z=0\ \Longrightarrow\ x=3s,\qquad
+ x+y+z=0\ \Longrightarrow\ y=-5s.
+\]
+Rezult\u{a} $D=\operatorname{Span}\{d\}$, unde $d=(3,-5,2)\ne0$;
+$B_D=\{d\}$, $\dim D=1$.
+
+Pentru $P$, alegem $x=a$, $y=b$ \textcommabelow{s}i ob\textcommabelow{t}inem $z=-5a+2b$. Atunci
+\[
+ P=\{(a,b,-5a+2b)\mid a,b\in\R\}
+   =\operatorname{Span}\{p_1,p_2\},
+ \quad p_1=(1,0,-5),\quad p_2=(0,1,2).
+\]
+Vectorii $p_1,p_2$ sunt independen\textcommabelow{t}i (primele dou\u{a} coordonate
+formeaz\u{a} matricea unitate). Deci $B_P=\{p_1,p_2\}$ \textcommabelow{s}i $\dim P=2$.
+
+\^{I}n schimb, $(0,0,0)\notin L$, deoarece $0-2\cdot0+0\ne3$.
+Din $x-y=0$ rezult\u{a} $x=y=r$, iar prima ecua\textcommabelow{t}ie d\u{a} $z=3+r$.
+Prin urmare,
+\[
+ L=\{(r,r,3+r)\mid r\in\R\}
+   =(0,0,3)+\operatorname{Span}\{(1,1,1)\}.
+\]
+Astfel $L$ este o varietate liniar\u{a}, dar nu este subspa\textcommabelow{t}iu.
+Lu\u{a}m $v_0=(0,0,3)\in L$ \textcommabelow{s}i $w=(1,1,1)$. Subspa\textcommabelow{t}iul director
+$V_L$ se poate determina \textcommabelow{s}i din sistemul omogen asociat:
+\[
+ V_L=\left\{(x,y,z)\in\R^3\ \middle|\
+ \begin{cases}x-2y+z=0\\x-y=0\end{cases}\right\}
+ =\operatorname{Span}\{w\}.
+\]
+Prin urmare $B_{V_L}=\{w\}$, $\dim V_L=\dim L=1$.
+
+\Needspace{16\baselineskip}
+\textbf{c) O baz\u{a} ortonormal\u{a} \^{i}n planul $P$.}
+Din b) avem baza $(p_1,p_2)$. Aplic\u{a}m Gram--Schmidt:
+\[
+ \begin{aligned}
+ u_1&=p_1=(1,0,-5),\qquad (u_1|u_1)=26,\\
+ (p_2|u_1)&=-10,\\
+ u_2&=p_2-\frac{(p_2|u_1)}{(u_1|u_1)}u_1
+     =(0,1,2)+\frac5{13}(1,0,-5)\\
+     &=\frac1{13}(5,13,1).
+ \end{aligned}
+\]
+Normele sunt $\|u_1\|=\sqrt{26}$ \textcommabelow{s}i $\|u_2\|=\sqrt{195}/13$.
+Cum $\bigl((1,0,-5)\mid(5,13,1)\bigr)=5-5=0$, ob\textcommabelow{t}inem baza
+ortonormal\u{a}
+\[
+ \boxed{\left\{\frac{(1,0,-5)}{\sqrt{26}},
+                  \frac{(5,13,1)}{\sqrt{195}}\right\}.}
+\]
+
+\Needspace{12\baselineskip}
+\textbf{d) Complementul ortogonal $D^\perp$.}
+Pentru $v=(x,y,z)$, deoarece $D$ este generat de $d=(3,-5,2)$,
+\[
+ v\in D^\perp\quad\Longleftrightarrow\quad(v|d)=0
+ \quad\Longleftrightarrow\quad 3x-5y+2z=0.
+\]
+Alegem $x=2a$, $y=2b$, de unde $z=-3a+5b$. Astfel
+\[
+ D^\perp=\operatorname{Span}\{(2,0,-3),(0,2,5)\}.
+\]
+Cei doi vectori sunt independen\textcommabelow{t}i; $\dim D^\perp=2=3-\dim D$.
+\^{I}n particular $\R^3=D\oplus D^\perp$.
+
+\Needspace{16\baselineskip}
+\textbf{e) Distan\textcommabelow{t}a $d(L,P)$.}
+Pun\^{a}nd $X=(r,r,3+r)\in L$ \^{i}n ecua\textcommabelow{t}ia lui $P$, ob\textcommabelow{t}inem
+\[
+ 5r-2r+3+r=0\quad\Longleftrightarrow\quad r=-\frac34.
+\]
+A\textcommabelow{s}adar $L\cap P=\{(-3/4,-3/4,9/4)\}$, deci distan\textcommabelow{t}a, care este
+bine definit\u{a} pentru aceste mul\textcommabelow{t}imi nevide, este $\boxed{d(L,P)=0}$.
+
+Verific\u{a}m \textcommabelow{s}i cu teorema despre distan\textcommabelow{t}a dintre variet\u{a}\textcommabelow{t}i:
+$P=0+P$, deci
+\[
+ d(L,P)=d(v_0,V_L+P).
+\]
+Suma este generat\u{a} de $w,p_1,p_2$. Avem
+\[
+ \det[\,w\ p_1\ p_2\,]
+ =\begin{vmatrix}1&1&0\\1&0&1\\1&-5&2\end{vmatrix}
+ =5-1=4\ne0.
+\]
+Ace\textcommabelow{s}ti trei vectori formeaz\u{a} o baz\u{a} a lui $\R^3$, deci
+$V_L+P=\R^3$, care \^{i}l con\textcommabelow{t}ine pe $v_0$.
+Echivalent, \^{i}n formula Gram num\u{a}r\u{a}torul
+$G(w,p_1,p_2,v_0)$ este nul (patru vectori din $\R^3$),
+iar numitorul $G(w,p_1,p_2)=4^2=16$ este nenul.
+
+\Needspace{18\baselineskip}
+\textbf{f) Distan\textcommabelow{t}a $d(D,L)$.}
+Avem $D=0+D$ \textcommabelow{s}i $L=v_0+V_L$, deci
+\[
+ d(D,L)=d(v_0,D+V_L).
+\]
+O baz\u{a} a sumei este $(d,w)$, fiindc\u{a} vectorii sunt nenuli \textcommabelow{s}i
+$(d|w)=3-5+2=0$. Produsele scalare sunt
+\[
+ \begin{aligned}
+ (d|d)&=38,& (w|w)&=3,& (v_0|v_0)&=9,\\
+ (d|w)&=0,& (d|v_0)&=6,& (w|v_0)&=3 .
+ \end{aligned}
+\]
+Determinantul Gram din numitor este
+\[
+ G(d,w)=\begin{vmatrix}38&0\\0&3\end{vmatrix}=114.
+\]
+Determinantul Gram din num\u{a}r\u{a}tor este
+\[
+ \begin{aligned}
+ G(d,w,v_0)&=\begin{vmatrix}38&0&6\\0&3&3\\6&3&9\end{vmatrix}\\
+ &=38(3\cdot9-3^2)+6(0\cdot3-3\cdot6)\\
+ &=684-108=576.
+ \end{aligned}
+\]
+Aplic\^{a}nd formula distan\textcommabelow{t}ei,
+\[
+ \boxed{d(D,L)=\sqrt{\frac{576}{114}}=\frac{24}{\sqrt{114}}.}
+\]
+Distan\textcommabelow{t}a este strict pozitiv\u{a}, deci dreptele nu se intersecteaz\u{a}.
+Direc\textcommabelow{t}iile lor sunt independente, a\textcommabelow{s}adar sunt necoplanare.
+
+\clearpage
+\answer{5.11 a)}
+Not\u{a}m $l_1=(2,1,0,1)$, $l_2=(0,2,1,-1)$,
+$l_3=(2,-1,-1,2)$.
+
+\textbf{1. Baza lui $L$.}
+Avem $l_3=l_1-l_2$. Din primele dou\u{a} coordonate ale lui
+$a l_1+b l_2=0$ ob\textcommabelow{t}inem $2a=0$ \textcommabelow{s}i $a+2b=0$, adic\u{a} $a=b=0$.
+Deci $B_L=\{l_1,l_2\}$, $\dim L=2$.
+
+\textbf{2. Punctul de transla\textcommabelow{t}ie \textcommabelow{s}i subspa\textcommabelow{t}iul director al lui $K$.}
+Rezolv\u{a}m sistemul din defini\textcommabelow{t}ia lui $K$, aleg\^{a}nd $t=s\in\R$.
+A doua ecua\textcommabelow{t}ie d\u{a} $x=4-s$, iar prima, dup\u{a} \^{i}nlocuirea lui
+$x+t=4$, devine $-y+z=-3$, adic\u{a} $y=z+3$.
+Din a treia ecua\textcommabelow{t}ie:
+\[
+ (4-s)+(z+3)-2z=0
+ \quad\Longrightarrow\quad z=7-s,\qquad y=10-s.
+\]
+Toate solu\textcommabelow{t}iile sunt
+\[
+ (4-s,10-s,7-s,s)=(4,10,7,0)-s(1,1,1,-1).
+\]
+Lu\^{a}nd $u_0=(4,10,7,0)$ \textcommabelow{s}i $w=(1,1,1,-1)$, rezult\u{a}
+\[
+ \boxed{K=u_0+V_K,\qquad V_K=\operatorname{Span}\{w\},
+ \qquad \dim V_K=\dim K=1.}
+\]
+Verificarea direct\u{a} a lui $u_0$ \^{i}n sistem d\u{a} $4-10+7+0=1$,
+$4+0=4$, $4+10-2\cdot7=0$. Vectorul $w$ satisface sistemul
+omogen asociat.
+
+\textbf{3. Baza sumei $L+V_K$.}
+Punem cei trei generatori pe coloane:
+\[
+ A=[\,l_1\ l_2\ w\,]=
+ \begin{pmatrix}2&0&1\\1&2&1\\0&1&1\\1&-1&-1\end{pmatrix}.
+\]
+Minorul format din primele trei linii este
+\[
+ \begin{vmatrix}2&0&1\\1&2&1\\0&1&1\end{vmatrix}
+ =2(2-1)+1=3\ne0.
+\]
+Deci $\rank A=3$ \textcommabelow{s}i
+\[
+ \boxed{B_{L+V_K}=\{l_1,l_2,w\},\qquad\dim(L+V_K)=3.}
+\]
+Pentru subpunctul b) vom folosi baza g\u{a}sit\u{a} \^{i}n
+\[
+ d(L,K)=\sqrt{\frac{G(l_1,l_2,w,u_0)}{G(l_1,l_2,w)}}.
+\]
+
+\clearpage
+\answer{M10.5}
+
+\textbf{a) Distan\textcommabelow{t}a $d(D,P)$ prin metoda geometric\u{a}.}
+Din ecua\textcommabelow{t}iile parametrice ale lui $D$ citim un punct
+$a=(1,5,7)\in D$ (pentru parametrul nul) \textcommabelow{s}i vectorul director
+$d=(3,1,-1)$. Un vector normal la $P$ este $n=(1,-1,2)$.
+\[
+ (d|n)=3-1-2=0.
+\]
+A\textcommabelow{s}adar direc\textcommabelow{t}ia lui $D$ este paralel\u{a} cu planul $P$. Punctul $a$
+nu apar\textcommabelow{t}ine lui $P$, deoarece $1-5+2\cdot7+2=12\ne0$.
+Dreapta \textcommabelow{s}i planul sunt deci paralele \textcommabelow{s}i disjuncte; distan\textcommabelow{t}a de la
+orice punct al dreptei la plan are aceea\textcommabelow{s}i valoare. Rezult\u{a}
+\[
+ \boxed{d(D,P)=d(a,P)=
+ \frac{|1-5+2\cdot7+2|}{\sqrt{1+(-1)^2+2^2}}=\frac{12}{\sqrt6}
+ =2\sqrt6.}
+\]
+
+\textbf{b) Subspa\textcommabelow{t}iile vectoriale.}
+Planul $Q$ este mul\textcommabelow{t}imea solu\textcommabelow{t}iilor unei ecua\textcommabelow{t}ii omogene, deci este
+subspa\textcommabelow{t}iu vectorial.
+\^{I}n schimb $0\notin P$, deoarece ecua\textcommabelow{t}ia ar da $2=0$.
+Nici $0\notin D$: pentru $y=0$ parametrul ar trebui s\u{a} fie $-5$,
+dar atunci $x=1+3(-5)=-14\ne0$.
+Prin urmare doar $Q$ este subspa\textcommabelow{t}iu.
+
+\textbf{c)--d) Variet\u{a}\textcommabelow{t}ile liniare, subspa\textcommabelow{t}iile directoare \textcommabelow{s}i dimensiunile.}
+Cele trei mul\textcommabelow{t}imi sunt variet\u{a}\textcommabelow{t}i liniare; $Q$ este cazul cu
+punct de transla\textcommabelow{t}ie nul.
+
+Ecua\textcommabelow{t}iile dreptei se scriu
+\[
+ (x,y,z)=(1,5,7)+t(3,1,-1),\qquad t\in\R .
+\]
+Prin urmare $D=a+V_D$, $V_D=\operatorname{Span}\{d\}$ \textcommabelow{s}i
+$\dim D=\dim V_D=1$.
+Echivalent, omogenizarea ecua\textcommabelow{t}iilor carteziene $x-3y=-14$,
+$y+z=12$ conduce la $x-3y=0$, $y+z=0$, cu acela\textcommabelow{s}i subspa\textcommabelow{t}iu director.
+
+\^{I}n cazul lui $P$, aleg\^{a}nd $y=r$, $z=s$, g\u{a}sim $x=-2+r-2s$,
+de unde
+\[
+ (x,y,z)=(-2,0,0)+r(1,1,0)+s(-2,0,1).
+\]
+Punem $p_0=(-2,0,0)$, $p_1=(1,1,0)$, $p_2=(-2,0,1)$.
+Atunci $P=p_0+V_P$, $V_P=\operatorname{Span}\{p_1,p_2\}$.
+Coordonatele a doua \textcommabelow{s}i a treia ale lui $p_1,p_2$ asigur\u{a}
+independen\textcommabelow{t}a lor, deci $\dim P=\dim V_P=2$.
+
+Pentru $Q$, ecua\textcommabelow{t}ia $3x-y+7z=0$ d\u{a} $y=3x+7z$.
+Cu $x=r$, $z=s$, ob\textcommabelow{t}inem
+\[
+ (x,y,z)=r(1,3,0)+s(0,7,1).
+\]
+Prin urmare $Q=0+V_Q$, $V_Q=Q$,
+$B_{V_Q}=\{(1,3,0),(0,7,1)\}$ \textcommabelow{s}i $\dim Q=\dim V_Q=2$,
+cei doi vectori fiind independen\textcommabelow{t}i prin prima \textcommabelow{s}i a treia coordonat\u{a}.
+
+\Needspace{19\baselineskip}
+\textbf{Verificarea subpunctului a) prin determinantul Gram.}
+Deoarece $d=p_1-p_2$, avem $V_D\subseteq V_P$ \textcommabelow{s}i deci
+$V_D+V_P=V_P$. Folosim baza $(p_1,p_2)$ a sumei
+\textcommabelow{s}i diferen\textcommabelow{t}a punctelor de transla\textcommabelow{t}ie
+\[
+ h=a-p_0=(1,5,7)-(-2,0,0)=(3,5,7).
+\]
+Formula din curs devine
+\[
+ d(D,P)=d(h,V_D+V_P)=
+ \sqrt{\frac{G(p_1,p_2,h)}{G(p_1,p_2)}}.
+\]
+Din produsele scalare ob\textcommabelow{t}inem
+\[
+ \begin{aligned}
+ (p_1|p_1)&=2,& (p_2|p_2)&=5,& (p_1|p_2)&=-2,\\
+ (p_1|h)&=8,& (p_2|h)&=1,& (h|h)&=83.
+ \end{aligned}
+\]
+Calcul\u{a}m
+\[
+ \begin{aligned}
+ G(p_1,p_2)&=\begin{vmatrix}2&-2\\-2&5\end{vmatrix}=6,\\
+ G(p_1,p_2,h)&=\begin{vmatrix}2&-2&8\\-2&5&1\\8&1&83\end{vmatrix}\\
+ &=2(415-1)+2(-166-8)+8(-2-40)\\
+ &=828-348-336=144.
+ \end{aligned}
+\]
+Prin urmare $\boxed{d(D,P)=\sqrt{144/6}=2\sqrt6}$,
+\^{i}n acord cu prima metod\u{a}.
